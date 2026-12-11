@@ -226,4 +226,4 @@ choices.addEventListener('change',paint);$('#proof-extra').addEventListener('inp
 function hashCase(){const h=location.hash.slice(1);if(h.startsWith('case-')&&projects.some(p=>p.id===h.slice(5)))openCase(h.slice(5))}window.addEventListener('hashchange',hashCase);hashCase();
 // Focused, reliable theme/motion controls. Respect the user's OS preference.
 const mq=matchMedia('(prefers-reduced-motion: reduce)');function motionLabel(){const reduced=mq.matches||document.body.dataset.motion==='off';$('#film-scrub').disabled=reduced;$('#motion').setAttribute('title',mq.matches?'System reduced-motion preference is active':'Toggle decorative motion');if(mq.matches)$('#motion').textContent='Reduced motion'}$('#motion').addEventListener('click',motionLabel);mq.addEventListener?.('change',motionLabel);motionLabel();
-})();</script></body>&lt;/html</html>
+})();</script></body></html>
