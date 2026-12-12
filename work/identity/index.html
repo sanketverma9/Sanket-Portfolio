@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <title>Reviewable access and identity changes | Sanket Verma</title>
-  <meta name="description" content="Built an access workflow that binds approval to an exact plan and checks it again before execution.">
+  <title>Binding access approval to a revalidated change plan | Sanket Verma</title>
+  <meta name="description" content="The access workflow separates planning, review, and execution. Approval applies to a scoped change, and an executor checks current state before applying it. A public model exercises missing approval, modified role or scope, and an excluded privilege. Production integration and end-to-end behavior require separate evidence.">
   <link rel="canonical" href="https://sanketverma.online/work/identity/">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/research.css">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Reviewable access and identity changes | Sanket Verma">
-  <meta property="og:description" content="Built an access workflow that binds approval to an exact plan and checks it again before execution.">
+  <meta property="og:title" content="Binding access approval to a revalidated change plan | Sanket Verma">
+  <meta property="og:description" content="The access workflow separates planning, review, and execution. Approval applies to a scoped change, and an executor checks current state before applying it. A public model exercises missing approval, modified role or scope, and an excluded privilege. Production integration and end-to-end behavior require separate evidence.">
   <meta property="og:url" content="https://sanketverma.online/work/identity/">
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,58 +35,79 @@
       </nav>
     </div>
   </header>
-<main id="main" tabindex="-1" class="case-page">
+<main id="main" tabindex="-1" class="case-page paper">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Identity &amp; security</span></nav>
-      <div class="case-hero">
-        <div><p class="eyebrow">Implemented · integration pending</p>
-          <h1>Reviewable access and identity changes</h1>
-          <p class="case-intro">I built the request, planning, and execution components for an Azure and Entra access workflow. Approval applies to a scoped plan. Before a separate executor acts, it checks that the plan and target are still valid.</p>
-          <a class="text-link" href="#evidence">Jump to the runnable example <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="case-highlight"><p class="eyebrow">At a glance</p>
-          <strong>257 Python + 14 frontend tests · reported</strong><p>Reported test coverage; production integration pending</p>
-          <ul class="tech-list" aria-label="Technologies"><li>FastAPI</li><li>Microsoft Graph</li><li>Azure PIM</li><li>Entra ID</li><li>Azure Table Storage</li></ul>
-        </div>
-      </div>
+      <header class="paper-heading">
+        <p class="eyebrow">Identity &amp; security <span aria-hidden="true">/</span> Implemented · integration pending</p>
+        <h1>Binding access approval to a revalidated change plan</h1>
+        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
+          <a href="#evidence">Run the experiment ↓</a></div>
+      </header>
     </div>
     <div class="shell case-layout">
       <div class="case-body">
+        <section class="case-block paper-abstract" id="abstract">
+          <h2>Abstract</h2><p>The access workflow separates planning, review, and execution. Approval applies to a scoped change, and an executor checks current state before applying it. A public model exercises missing approval, modified role or scope, and an excluded privilege. Production integration and end-to-end behavior require separate evidence.</p>
+          <dl class="research-question"><div><dt>Research question</dt><dd>Does the system reject execution when the current grant differs from the exact grant a reviewer authorized?</dd></div></dl>
+        </section>
         <section class="case-block" id="contribution">
-          <h2>My contribution</h2><p>Designed and implemented the request, planning and execution components; deployment and test results are described in the project records.</p>
-          <h3>Why it mattered</h3><p>An approval can become stale as soon as the request or environment changes. Binding approval to a plan and rechecking before execution makes the decision auditable.</p>
-          <h3>The problem</h3><p>Manual role and application requests create inconsistent approvals, excessive access and limited evidence of what was actually executed.</p>
+          <h2>Problem and contribution</h2>
+          <p>Manual role and application requests create inconsistent approvals, excessive access and limited evidence of what was actually executed.</p>
+          <p><strong>My contribution.</strong> Designed and implemented the request, planning and execution components; deployment and test results are described in the project records.</p>
         </section>
         <section class="case-block" id="architecture">
-          <h2>Architecture and decisions</h2>
+          <h2>Method and architecture</h2>
           <p>Designed a plan–review–execute workflow with scoped discovery, fingerprints, optimistic concurrency and stale-plan detection. Defined eligible PIM access for people and groups, active access for application identities, constrained Graph permissions and separate web/executor responsibilities.</p>
-          <ol class="architecture"><li><h3>Request</h3><p>Authenticate via Entra and discover eligible resources within the requester’s authorized business-unit scope.</p></li>
+          <figure class="method-figure">
+            <ol class="architecture"><li><h3>Request</h3><p>Authenticate via Entra and discover eligible resources within the requester’s authorized business-unit scope.</p></li>
           <li><h3>Scoped plan</h3><p>Create a reviewable plan with target resource, role, fingerprint and expected state.</p></li>
           <li><h3>Approval gate</h3><p>Separate requester and approval authority; associate the plan with a change record.</p></li>
           <li><h3>Revalidate</h3><p>Recheck approval, plan freshness and state before any mutation; do not blindly retry ambiguous ticket creation.</p></li>
           <li><h3>Execute + audit</h3><p>Use a separate executor identity for approved changes; persist outcomes and audit evidence.</p></li></ol>
-          <div class="trade-off"><h3>Key trade-off</h3><p>A separate web/executor boundary limits the privileges of the public-facing service. Optimistic concurrency and plan fingerprints reduce stale approvals, but cannot replace execution-time authorization.</p></div>
+            <figcaption>Figure 1. Logical stages, ordered from input to verification.</figcaption>
+          </figure>
+          <div class="trade-off"><h3>Alternative and trade-off</h3><p>Approval of a mutable request leaves an interval in which the target can diverge from what the reviewer saw. Binding approval to a plan narrows that interval and makes the expected change explicit. The executor still needs authorization, state checks, and a trace of attempted as well as successful changes.</p><p>A separate web/executor boundary limits the privileges of the public-facing service. Optimistic concurrency and plan fingerprints reduce stale approvals, but cannot replace execution-time authorization.</p></div>
+        </section>
+        <section class="case-block" id="results">
+          <h2>Findings</h2>
+          <p class="paper-metric"><strong>257 Python + 14 frontend tests · reported</strong><span>Reported test coverage; production integration pending</span></p>
+          <p>Project records report deployment to separate web and executor App Services and 257 Python plus 14 frontend tests. They describe SAML setup, app registrations, and GitHub OIDC credentials. An end-to-end production run and the Remedy integration remain unverified.</p>
+          <table class="research-table">
+            <caption>Table 1. Observations from the synthetic experiment</caption>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Input or signal</th><th scope="col">Observed decision</th></tr></thead>
+            <tbody><tr><th scope="row">Unchanged approved plan</th><td>Same role and scope</td><td>Simulated execution</td></tr><tr><th scope="row">Changed scope after approval</th><td>Different subscription</td><td>Denied</td></tr><tr><th scope="row">Owner role</th><td>Outside allowed roles</td><td>Blocked</td></tr><tr><th scope="row">Execution without approval</th><td>No matching review</td><td>Review required</td></tr></tbody>
+          </table>
         </section>
         <section class="case-block" id="evidence">
     <h2>Walk through a stale approval</h2>
-    <p>Generate a plan, approve it, and change its scope. The synthetic lab disables execution until a reviewer approves a new plan.</p>
+    <p>Generate a plan, approve it, change its scope, and attempt execution. The model refuses the stale request and shows the approved and current scopes side by side.</p>
     <a class="button secondary" href="../../chronicle/index.html#lab-id">Open the identity lab <span aria-hidden="true">↗</span></a>
+    <a class="text-link artifact-link" href="../../evidence/chronicle/models.test.js" download>Download the policy tests ↓</a>
     <p class="small">The lab models approval states with fictional resources. Production end-to-end validation and Remedy integration remain pending.</p>
   </section>
-        <section class="case-block" id="results">
-          <h2>Results and validation</h2>
-          <p>Project records report deployment to separate web and executor App Services and 257 Python plus 14 frontend tests. They describe SAML setup, app registrations, and GitHub OIDC credentials. An end-to-end production run and the Remedy integration remain unverified.</p>
-          <p class="boundary">Deployment is reported, but final production end-to-end validation and the Remedy integration are not consistently established in the supplied records. No claim of fully automated live approvals.</p>
+        <section class="case-block" id="limitations">
+          <h2>Limitations and next validation</h2>
+          <p>Deployment is reported, but final production end-to-end validation and the Remedy integration are not consistently established in the supplied records. No claim of fully automated live approvals.</p>
+          <p><strong>Next test.</strong> Exercise concurrent edits, retries, and the pending Remedy integration in a sandbox tenant. Verify the final role assignment and the durable audit record for each attempted execution.</p>
 
         </section>
+
         <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
           <a href="../../work/itsm/index.html">Next case · AI-first service management <span aria-hidden="true">↗</span></a></div>
       </div>
-      <aside class="case-side"><nav aria-label="On this page">
-        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
-        <a href="#evidence">Runnable example</a><a href="#results">Results and validation</a>
-      </nav></aside>
+      <aside class="case-side">
+        <nav aria-label="On this page">
+          <a href="#abstract">Abstract</a><a href="#contribution">Problem and contribution</a>
+          <a href="#architecture">Method and architecture</a><a href="#results">Findings</a>
+          <a href="#evidence">Reproduce the experiment</a>
+          <a href="#limitations">Limitations</a>
+        </nav>
+        <div class="paper-tools"><p class="eyebrow">Technologies</p>
+          <ul class="tech-list" aria-label="Technologies"><li>FastAPI</li><li>Microsoft Graph</li><li>Azure PIM</li><li>Entra ID</li><li>Azure Table Storage</li></ul></div>
+      </aside>
     </div>
   </main>
 <footer class="site-footer" id="contact">

@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <title>VM snapshot lifecycle automation | Sanket Verma</title>
-  <meta name="description" content="Governed self-service snapshots with retention, ticket traceability and cleanup.">
+  <title>Making VM snapshot retention and cleanup auditable | Sanket Verma</title>
+  <meta name="description" content="This design study describes reviewable snapshot creation followed by policy-driven cleanup. It focuses on how metadata connects a request to a retention policy and a later cleanup decision.">
   <link rel="canonical" href="https://sanketverma.online/work/snapshot/">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/research.css">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="VM snapshot lifecycle automation | Sanket Verma">
-  <meta property="og:description" content="Governed self-service snapshots with retention, ticket traceability and cleanup.">
+  <meta property="og:title" content="Making VM snapshot retention and cleanup auditable | Sanket Verma">
+  <meta property="og:description" content="This design study describes reviewable snapshot creation followed by policy-driven cleanup. It focuses on how metadata connects a request to a retention policy and a later cleanup decision.">
   <meta property="og:url" content="https://sanketverma.online/work/snapshot/">
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,53 +35,69 @@
       </nav>
     </div>
   </header>
-<main id="main" tabindex="-1" class="case-page">
+<main id="main" tabindex="-1" class="case-page paper">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Automation</span></nav>
-      <div class="case-hero">
-        <div><p class="eyebrow">Implemented · documented</p>
-          <h1>VM snapshot lifecycle automation</h1>
-          <p class="case-intro">Governed self-service snapshots with retention, ticket traceability and cleanup.</p>
-
-        </div>
-        <div class="case-highlight"><p class="eyebrow">At a glance</p>
-          <strong>1–30 day retention policy · design</strong><p>Project scope</p>
-          <ul class="tech-list" aria-label="Technologies"><li>Logic Apps</li><li>Azure Automation</li><li>PowerShell</li><li>Managed identity</li><li>Azure RBAC</li></ul>
-        </div>
-      </div>
+      <header class="paper-heading">
+        <p class="eyebrow">Automation <span aria-hidden="true">/</span> Implemented · documented</p>
+        <h1>Making VM snapshot retention and cleanup auditable</h1>
+        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
+          </div>
+      </header>
     </div>
     <div class="shell case-layout">
       <div class="case-body">
+        <section class="case-block paper-abstract" id="abstract">
+          <h2>Abstract</h2><p>This design study describes reviewable snapshot creation followed by policy-driven cleanup. It focuses on how metadata connects a request to a retention policy and a later cleanup decision.</p>
+          <dl class="research-question"><div><dt>Research question</dt><dd>Can snapshot creation, retention, and expiry be represented as one observable lifecycle?</dd></div></dl>
+        </section>
         <section class="case-block" id="contribution">
-          <h2>My contribution</h2><p>Designed and built the governed snapshot request and lifecycle workflow.</p>
-
-          <h3>The problem</h3><p>Manual snapshot creation and deletion require repeated operator intervention and create orphaned storage costs.</p>
+          <h2>Problem and contribution</h2>
+          <p>Manual snapshot creation and deletion require repeated operator intervention and create orphaned storage costs.</p>
+          <p><strong>My contribution.</strong> Designed and built the governed snapshot request and lifecycle workflow.</p>
         </section>
         <section class="case-block" id="architecture">
-          <h2>Architecture and decisions</h2>
+          <h2>Method and architecture</h2>
           <p>Entra-authenticated intake accepts a VM identifier, retention and ticket reference. Logic Apps validates requests; managed-identity runbooks discover the VM across authorized subscriptions, create the snapshot, apply tags and send structured notifications. A scheduled job removes expired snapshots.</p>
-          <ol class="architecture"><li><h3>Authenticated intake</h3><p>Use Entra-authenticated intake for a private IP, ticket reference and retention period.</p></li>
+          <figure class="method-figure">
+            <ol class="architecture"><li><h3>Authenticated intake</h3><p>Use Entra-authenticated intake for a private IP, ticket reference and retention period.</p></li>
           <li><h3>Validate</h3><p>Validate input and retention (1–30 days in the design) through Logic Apps.</p></li>
           <li><h3>Discover VM</h3><p>Find the VM and OS disk across authorized subscriptions; ambiguous matches need operator review.</p></li>
           <li><h3>Snapshot + tags</h3><p>Create the full Standard LRS snapshot using managed identity; tag requester, ticket and expiry.</p></li>
           <li><h3>Expire + report</h3><p>Schedule expiry cleanup and report deleted, skipped and failed items.</p></li></ol>
-          <div class="trade-off"><h3>Key trade-off</h3><p>Tagging ties each snapshot to its lifecycle and ticket. Cross-subscription discovery needs a narrow identity scope and explicit handling of duplicate IPs.</p></div>
+            <figcaption>Figure 1. Logical stages, ordered from input to verification.</figcaption>
+          </figure>
+          <div class="trade-off"><h3>Alternative and trade-off</h3><p>Manual cleanup handles exceptions but disconnects removal from the originating policy. A recorded expiry gives the cleanup stage an explicit input and creates an audit signal for decisions to retain or delete.</p><p>Tagging ties each snapshot to its lifecycle and ticket. Cross-subscription discovery needs a narrow identity scope and explicit handling of duplicate IPs.</p></div>
         </section>
-
         <section class="case-block" id="results">
-          <h2>Results and validation</h2>
+          <h2>Findings</h2>
+          <p class="paper-metric"><strong>1–30 day retention policy · design</strong><span>Project scope</span></p>
           <p>Documented workflow combines self-service provisioning, lifecycle controls, operational reporting and cost reconciliation.</p>
-          <p class="boundary">No measured time or savings claimed; use a synthetic lab to demonstrate the workflow publicly.</p>
 
         </section>
+
+        <section class="case-block" id="limitations">
+          <h2>Limitations and next validation</h2>
+          <p>No measured time or savings claimed; use a synthetic lab to demonstrate the workflow publicly.</p>
+          <p><strong>Next test.</strong> Use a sandbox to test expired, protected, and already-removed resources. Capture the cleanup outcome and confirm no active snapshot is removed.</p>
+
+        </section>
+
         <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
           <a href="../../work/delivery/index.html">Next case · Repeatable Azure infrastructure delivery <span aria-hidden="true">↗</span></a></div>
       </div>
-      <aside class="case-side"><nav aria-label="On this page">
-        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
-        <a href="#results">Results and validation</a>
-      </nav></aside>
+      <aside class="case-side">
+        <nav aria-label="On this page">
+          <a href="#abstract">Abstract</a><a href="#contribution">Problem and contribution</a>
+          <a href="#architecture">Method and architecture</a><a href="#results">Findings</a>
+
+          <a href="#limitations">Limitations</a>
+        </nav>
+        <div class="paper-tools"><p class="eyebrow">Technologies</p>
+          <ul class="tech-list" aria-label="Technologies"><li>Logic Apps</li><li>Azure Automation</li><li>PowerShell</li><li>Managed identity</li><li>Azure RBAC</li></ul></div>
+      </aside>
     </div>
   </main>
 <footer class="site-footer" id="contact">

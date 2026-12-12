@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <title>Cloud &amp; identity automation toolkit | Sanket Verma</title>
-  <meta name="description" content="Reusable inventory, provisioning and security workflows for Azure and Entra.">
+  <title>Separating inventory from change in cloud and identity automation | Sanket Verma</title>
+  <meta name="description" content="This study describes a toolkit that collects cloud and identity inventory, supports review of scope, and separates read operations from changes. Its boundary is the documented workflow rather than a measured operational productivity gain.">
   <link rel="canonical" href="https://sanketverma.online/work/toolkit/">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/research.css">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Cloud &amp; identity automation toolkit | Sanket Verma">
-  <meta property="og:description" content="Reusable inventory, provisioning and security workflows for Azure and Entra.">
+  <meta property="og:title" content="Separating inventory from change in cloud and identity automation | Sanket Verma">
+  <meta property="og:description" content="This study describes a toolkit that collects cloud and identity inventory, supports review of scope, and separates read operations from changes. Its boundary is the documented workflow rather than a measured operational productivity gain.">
   <meta property="og:url" content="https://sanketverma.online/work/toolkit/">
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,53 +35,69 @@
       </nav>
     </div>
   </header>
-<main id="main" tabindex="-1" class="case-page">
+<main id="main" tabindex="-1" class="case-page paper">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Automation</span></nav>
-      <div class="case-hero">
-        <div><p class="eyebrow">Implemented · documented</p>
-          <h1>Cloud &amp; identity automation toolkit</h1>
-          <p class="case-intro">Reusable inventory, provisioning and security workflows for Azure and Entra.</p>
-
-        </div>
-        <div class="case-highlight"><p class="eyebrow">At a glance</p>
-          <strong>Review-first workflows</strong><p>Project scope</p>
-          <ul class="tech-list" aria-label="Technologies"><li>PowerShell</li><li>Bicep</li><li>Microsoft Graph</li><li>Azure REST APIs</li><li>CSV / Excel</li></ul>
-        </div>
-      </div>
+      <header class="paper-heading">
+        <p class="eyebrow">Automation <span aria-hidden="true">/</span> Implemented · documented</p>
+        <h1>Separating inventory from change in cloud and identity automation</h1>
+        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
+          </div>
+      </header>
     </div>
     <div class="shell case-layout">
       <div class="case-body">
+        <section class="case-block paper-abstract" id="abstract">
+          <h2>Abstract</h2><p>This study describes a toolkit that collects cloud and identity inventory, supports review of scope, and separates read operations from changes. Its boundary is the documented workflow rather than a measured operational productivity gain.</p>
+          <dl class="research-question"><div><dt>Research question</dt><dd>How can operators inspect the exact targets an automation script would modify?</dd></div></dl>
+        </section>
         <section class="case-block" id="contribution">
-          <h2>My contribution</h2><p>Developed repeatable PowerShell/Bicep utilities and evidence exports for cloud and identity operations.</p>
-
-          <h3>The problem</h3><p>Security and platform teams need repeatable resource inventories, credential operations and controlled changes rather than one-off manual actions.</p>
+          <h2>Problem and contribution</h2>
+          <p>Security and platform teams need repeatable resource inventories, credential operations and controlled changes rather than one-off manual actions.</p>
+          <p><strong>My contribution.</strong> Developed repeatable PowerShell/Bicep utilities and evidence exports for cloud and identity operations.</p>
         </section>
         <section class="case-block" id="architecture">
-          <h2>Architecture and decisions</h2>
+          <h2>Method and architecture</h2>
           <p>Developed scripts for application provisioning, OIDC federation, RBAC/PIM, APIM inventory, key rotation, managed-identity migration and diagnostics. Used scoped dry runs, least privilege, reviewable exports and read-back verification.</p>
-          <ol class="architecture"><li><h3>Discover</h3><p>Discover assets with explicit subscription and tenant scope; capture resource identities for a reviewable inventory.</p></li>
+          <figure class="method-figure">
+            <ol class="architecture"><li><h3>Discover</h3><p>Discover assets with explicit subscription and tenant scope; capture resource identities for a reviewable inventory.</p></li>
           <li><h3>Export evidence</h3><p>Export reviewable JSON, CSV or Excel evidence before changing state.</p></li>
           <li><h3>Review scope</h3><p>Review least-privilege access, target identities and the approved change list.</p></li>
           <li><h3>Apply</h3><p>Apply only approved operations; keep discovery separate from mutation.</p></li>
           <li><h3>Verify</h3><p>Read back resulting state and record failures or unexpected differences.</p></li></ol>
-          <div class="trade-off"><h3>Key trade-off</h3><p>Review-first operations are slower than blind bulk mutation, but allow operators to confirm scope. Read-back verification is stronger than trusting an API success response alone.</p></div>
+            <figcaption>Figure 1. Logical stages, ordered from input to verification.</figcaption>
+          </figure>
+          <div class="trade-off"><h3>Alternative and trade-off</h3><p>A script that discovers and changes in one step is convenient for small jobs. A separate discovery artifact gives a reviewer a stable target list and makes scope drift visible before execution.</p><p>Review-first operations are slower than blind bulk mutation, but allow operators to confirm scope. Read-back verification is stronger than trusting an API success response alone.</p></div>
         </section>
-
         <section class="case-block" id="results">
-          <h2>Results and validation</h2>
+          <h2>Findings</h2>
+          <p class="paper-metric"><strong>Review-first workflows</strong><span>Project scope</span></p>
           <p>Reusable scripts and artifacts support operations, cost and security review; structured outputs enable controlled handoffs.</p>
-          <p class="boundary">Unified repository history and CI/test verification are not established. Publish only a clean-room reference implementation.</p>
 
         </section>
+
+        <section class="case-block" id="limitations">
+          <h2>Limitations and next validation</h2>
+          <p>Unified repository history and CI/test verification are not established. Publish only a clean-room reference implementation.</p>
+          <p><strong>Next test.</strong> Repeat runs against a fixture with duplicate, absent, and out-of-scope resources. Compare the reviewed target list with the operations actually attempted.</p>
+
+        </section>
+
         <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
           <a href="../../work/snapshot/index.html">Next case · VM snapshot lifecycle automation <span aria-hidden="true">↗</span></a></div>
       </div>
-      <aside class="case-side"><nav aria-label="On this page">
-        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
-        <a href="#results">Results and validation</a>
-      </nav></aside>
+      <aside class="case-side">
+        <nav aria-label="On this page">
+          <a href="#abstract">Abstract</a><a href="#contribution">Problem and contribution</a>
+          <a href="#architecture">Method and architecture</a><a href="#results">Findings</a>
+
+          <a href="#limitations">Limitations</a>
+        </nav>
+        <div class="paper-tools"><p class="eyebrow">Technologies</p>
+          <ul class="tech-list" aria-label="Technologies"><li>PowerShell</li><li>Bicep</li><li>Microsoft Graph</li><li>Azure REST APIs</li><li>CSV / Excel</li></ul></div>
+      </aside>
     </div>
   </main>
 <footer class="site-footer" id="contact">

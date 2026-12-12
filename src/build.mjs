@@ -1,4 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { studies } from './research.mjs';
 
 const projects = JSON.parse(readFileSync(new URL('./projects.json', import.meta.url), 'utf8'));
 const homepage = 'https://sanketverma.online/';
@@ -101,7 +102,7 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
   <meta name="description" content="${escape(description)}">
   <link rel="canonical" href="${homepage + path}">
   <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${prefix}assets/styles.css">
+  <link rel="stylesheet" href="${prefix}assets/styles.css">${overview ? '' : `\n  <link rel="stylesheet" href="${prefix}assets/research.css">`}
   <meta property="og:type" content="${overview ? 'profile' : 'article'}">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
@@ -240,22 +241,25 @@ node --test reconcile.test.js</code></pre>
   </section>`,
   identity: `<section class="case-block" id="evidence">
     <h2>Walk through a stale approval</h2>
-    <p>Generate a plan, approve it, and change its scope. The synthetic lab disables execution until a reviewer approves a new plan.</p>
+    <p>Generate a plan, approve it, change its scope, and attempt execution. The model refuses the stale request and shows the approved and current scopes side by side.</p>
     <a class="button secondary" href="../../chronicle/index.html#lab-id">Open the identity lab ${arrow}</a>
+    <a class="text-link artifact-link" href="../../evidence/chronicle/models.test.js" download>Download the policy tests ↓</a>
     <p class="small">The lab models approval states with fictional resources. Production end-to-end validation and Remedy integration remain pending.</p>
   </section>`,
   itsm: `<section class="case-block" id="evidence">
     <h2>Test the routing policy</h2>
     <p>Move confidence across 60% and 85% and compare the outcomes: human triage, clarification, and catalog routing. The simulation exercises the policy rules with fictional requests.</p>
     <a class="button secondary" href="../../chronicle/index.html#lab-ai">Open the routing lab ${arrow}</a>
+    <a class="text-link artifact-link" href="../../evidence/chronicle/models.test.js" download>Download the policy tests ↓</a>
     <p class="small">The thresholds illustrate the proposed design. A labeled request set and calibration are required to establish classification accuracy and routing coverage.</p>
   </section>`,
 };
 
 function caseStudy(project) {
   const { id, kind, role, sections, flow, stageNotes, decision, chips } = project;
+  const study = studies[id];
   const item = featured[id];
-  const title = projectTitle(project);
+  const title = study.title;
   const lab = labs[id];
   const headline = id === 'finops' ? item.result : project.proof;
   const summaryLabel = id === 'finops' ? 'One reported workflow · 60+ subscriptions · seven business units'
@@ -272,49 +276,71 @@ function caseStudy(project) {
         : result;
   const idx = projects.indexOf(project);
   const other = id === 'finops' ? projectById('delivery') : projects[(idx + 1) % projects.length];
-  return `<main id="main" tabindex="-1" class="case-page">
+  return `<main id="main" tabindex="-1" class="case-page paper">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">${escape(kind)}</span></nav>
-      <div class="case-hero">
-        <div><p class="eyebrow">${escape(item?.status ?? project.status)}</p>
-          <h1>${escape(title)}</h1>
-          <p class="case-intro">${escape(item?.overview ?? project.lead)}</p>
-          ${detailedEvidence[id] ? `<a class="text-link" href="#evidence">Jump to the runnable example <span aria-hidden="true">↓</span></a>` : ''}
-        </div>
-        <div class="case-highlight"><p class="eyebrow">${id === 'finops' ? 'Reported outcome' : 'At a glance'}</p>
-          <strong>${escape(headline)}</strong><p>${escape(summaryLabel)}</p>
-          <ul class="tech-list" aria-label="Technologies">${chips.map(chip => `<li>${escape(chip)}</li>`).join('')}</ul>
-        </div>
-      </div>
+      <header class="paper-heading">
+        <p class="eyebrow">${escape(kind)} <span aria-hidden="true">/</span> ${escape(item?.status ?? project.status)}</p>
+        <h1>${escape(title)}</h1>
+        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
+          ${detailedEvidence[id] ? '<a href="#evidence">Run the experiment ↓</a>' : ''}</div>
+      </header>
     </div>
     <div class="shell case-layout">
       <div class="case-body">
+        <section class="case-block paper-abstract" id="abstract">
+          <h2>Abstract</h2><p>${escape(study.abstract)}</p>
+          <dl class="research-question"><div><dt>Research question</dt><dd>${escape(study.question)}</dd></div></dl>
+        </section>
         <section class="case-block" id="contribution">
-          <h2>My contribution</h2><p>${escape(role)}</p>
-          ${item ? `<h3>Why it mattered</h3><p>${escape(item.why)}</p>` : ''}
-          <h3>The problem</h3><p>${escape(sections.find(([key]) => key === 'Problem')[1])}</p>
+          <h2>Problem and contribution</h2>
+          <p>${escape(sections.find(([key]) => key === 'Problem')[1])}</p>
+          <p><strong>My contribution.</strong> ${escape(role)}</p>
         </section>
         <section class="case-block" id="architecture">
-          <h2>Architecture and decisions</h2>
+          <h2>Method and architecture</h2>
           <p>${escape(sections.find(([key]) => key === 'Design & implementation')[1])}</p>
-          <ol class="architecture">${flow.map((stage, i) => `<li><h3>${escape(stage)}</h3><p>${escape(stageNotes[i])}</p></li>`).join('\n          ')}</ol>
-          <div class="trade-off"><h3>Key trade-off</h3><p>${escape(decision)}</p></div>
+          <figure class="method-figure">
+            <ol class="architecture">${flow.map((stage, i) => `<li><h3>${escape(stage)}</h3><p>${escape(stageNotes[i])}</p></li>`).join('\n          ')}</ol>
+            <figcaption>Figure 1. Logical stages, ordered from input to verification.</figcaption>
+          </figure>
+          <div class="trade-off"><h3>Alternative and trade-off</h3><p>${escape(study.comparison)}</p><p>${escape(decision)}</p></div>
+        </section>
+        <section class="case-block" id="results">
+          <h2>Findings</h2>
+          <p class="paper-metric"><strong>${escape(headline)}</strong><span>${escape(summaryLabel)}</span></p>
+          <p>${escape(outcome)}</p>
+          ${study.fixtures ? `<table class="research-table">
+            <caption>Table 1. Observations from the synthetic experiment</caption>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Input or signal</th><th scope="col">Observed decision</th></tr></thead>
+            <tbody>${study.fixtures.map(([name, signal, result]) => `<tr><th scope="row">${escape(name)}</th><td>${escape(signal)}</td><td>${escape(result)}</td></tr>`).join('')}</tbody>
+          </table>` : ''}
         </section>
         ${detailedEvidence[id] ?? ''}
-        <section class="case-block" id="results">
-          <h2>Results and validation</h2>
-          <p>${escape(outcome)}</p>
-          <p class="boundary">${escape(sections.find(([key]) => key === 'Validation boundary')[1])}</p>
+        <section class="case-block" id="limitations">
+          <h2>Limitations and next validation</h2>
+          <p>${escape(sections.find(([key]) => key === 'Validation boundary')[1])}</p>
+          <p><strong>Next test.</strong> ${escape(study.next)}</p>
           ${lab && id === 'finops' ? `<a class="text-link" href="../../chronicle/index.html#${lab.anchor}">${lab.label} ${arrow}</a>` : ''}
         </section>
+        ${study.reference ? `<section class="case-block" id="references"><h2>Technical reference</h2>
+          <p>${escape(study.reference[0])}. <a href="${study.reference[2]}">${escape(study.reference[1])}</a>.</p>
+          <p class="small">Implementation context. Project findings are reported separately above.</p></section>` : ''}
         <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
           <a href="../../${caseFile(other.id)}">Next case · ${escape(projectTitle(other))} ${arrow}</a></div>
       </div>
-      <aside class="case-side"><nav aria-label="On this page">
-        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
-        ${detailedEvidence[id] ? '<a href="#evidence">Runnable example</a>' : ''}<a href="#results">Results and validation</a>
-      </nav></aside>
+      <aside class="case-side">
+        <nav aria-label="On this page">
+          <a href="#abstract">Abstract</a><a href="#contribution">Problem and contribution</a>
+          <a href="#architecture">Method and architecture</a><a href="#results">Findings</a>
+          ${detailedEvidence[id] ? '<a href="#evidence">Reproduce the experiment</a>' : ''}
+          <a href="#limitations">Limitations</a>${study.reference ? '<a href="#references">Technical reference</a>' : ''}
+        </nav>
+        <div class="paper-tools"><p class="eyebrow">Technologies</p>
+          <ul class="tech-list" aria-label="Technologies">${chips.map(chip => `<li>${escape(chip)}</li>`).join('')}</ul></div>
+      </aside>
     </div>
   </main>`;
 }
@@ -328,7 +354,7 @@ function write(path, content) {
 
 const proofScripts = ['evidence/finops/reconcile.js', 'assets/proof.js'];
 const ids = [...Object.keys(featured), ...moreOrder];
-if (ids.length !== projects.length || new Set(ids).size !== ids.length || ids.some(id => !projectById(id))) {
+if (ids.length !== projects.length || new Set(ids).size !== ids.length || ids.some(id => !projectById(id) || !studies[id])) {
   throw new Error('Homepage must link to every case study exactly once.');
 }
 
@@ -348,13 +374,15 @@ write('index.html', document({
 for (const project of projects) {
   const path = casePath(project.id);
   write(caseFile(project.id), document({
-    title: projectTitle(project) + ' | Sanket Verma',
-    description: featured[project.id]?.summary ?? project.lead,
+    title: studies[project.id].title + ' | Sanket Verma',
+    description: studies[project.id].abstract,
     path, prefix: '../../', page: caseStudy(project),
     scripts: project.id === 'finops' ? proofScripts : [],
   }));
 }
+write('chronicle/index.html', readFileSync(new URL('chronicle.html', import.meta.url), 'utf8')
+  .replace('%%CASE_IDS%%', ids.join(' ')));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   ['', ...projects.map(({ id }) => casePath(id)), 'chronicle/'].map(path => '  <url><loc>' + homepage + path + '</loc></url>').join('\n') +
   '\n</urlset>\n');
-console.log('Built the portfolio homepage and ' + projects.length + ' case studies.');
+console.log('Built the portfolio homepage, Chronicle, and ' + projects.length + ' case studies.');

@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <title>Guarded DNS decommissioning | Sanket Verma</title>
-  <meta name="description" content="Evidence-first inventory and safe removal workflows for Azure public DNS.">
+  <title>Reviewing DNS dependencies before record removal | Sanket Verma</title>
+  <meta name="description" content="This operations study describes validating scope and dependencies before decommissioning DNS records. Its evidence concerns the review process and checks, rather than a quantitative reduction in incidents.">
   <link rel="canonical" href="https://sanketverma.online/work/dns/">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/research.css">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Guarded DNS decommissioning | Sanket Verma">
-  <meta property="og:description" content="Evidence-first inventory and safe removal workflows for Azure public DNS.">
+  <meta property="og:title" content="Reviewing DNS dependencies before record removal | Sanket Verma">
+  <meta property="og:description" content="This operations study describes validating scope and dependencies before decommissioning DNS records. Its evidence concerns the review process and checks, rather than a quantitative reduction in incidents.">
   <meta property="og:url" content="https://sanketverma.online/work/dns/">
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,53 +35,69 @@
       </nav>
     </div>
   </header>
-<main id="main" tabindex="-1" class="case-page">
+<main id="main" tabindex="-1" class="case-page paper">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Automation</span></nav>
-      <div class="case-hero">
-        <div><p class="eyebrow">Implementation · documented</p>
-          <h1>Guarded DNS decommissioning</h1>
-          <p class="case-intro">Evidence-first inventory and safe removal workflows for Azure public DNS.</p>
-
-        </div>
-        <div class="case-highlight"><p class="eyebrow">At a glance</p>
-          <strong>Discovery separated from deletion</strong><p>Project scope</p>
-          <ul class="tech-list" aria-label="Technologies"><li>Azure DNS</li><li>PowerShell</li><li>Azure Resource Manager</li><li>CSV</li></ul>
-        </div>
-      </div>
+      <header class="paper-heading">
+        <p class="eyebrow">Automation <span aria-hidden="true">/</span> Implementation · documented</p>
+        <h1>Reviewing DNS dependencies before record removal</h1>
+        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
+          </div>
+      </header>
     </div>
     <div class="shell case-layout">
       <div class="case-body">
+        <section class="case-block paper-abstract" id="abstract">
+          <h2>Abstract</h2><p>This operations study describes validating scope and dependencies before decommissioning DNS records. Its evidence concerns the review process and checks, rather than a quantitative reduction in incidents.</p>
+          <dl class="research-question"><div><dt>Research question</dt><dd>What evidence should be captured before deleting records that might still serve a dependency?</dd></div></dl>
+        </section>
         <section class="case-block" id="contribution">
-          <h2>My contribution</h2><p>Developed discovery, export and guarded-decommission tooling for Azure public DNS.</p>
-
-          <h3>The problem</h3><p>Bulk DNS removal risks deleting dependencies or losing the evidence needed for review and recovery.</p>
+          <h2>Problem and contribution</h2>
+          <p>Bulk DNS removal risks deleting dependencies or losing the evidence needed for review and recovery.</p>
+          <p><strong>My contribution.</strong> Developed discovery, export and guarded-decommission tooling for Azure public DNS.</p>
         </section>
         <section class="case-block" id="architecture">
-          <h2>Architecture and decisions</h2>
+          <h2>Method and architecture</h2>
           <p>Created zone and record-set inventory, export and input-validation tooling. Separated discovery and destructive execution, preserved before-state evidence and scoped operations to approved lists.</p>
-          <ol class="architecture"><li><h3>Inventory</h3><p>Inventory zones and record sets within authorized subscriptions.</p></li>
+          <figure class="method-figure">
+            <ol class="architecture"><li><h3>Inventory</h3><p>Inventory zones and record sets within authorized subscriptions.</p></li>
           <li><h3>Export</h3><p>Export the before-state and preserve it for review and recovery planning.</p></li>
           <li><h3>Review</h3><p>Validate the approved target list against the inventory and exclude any unexpected zones or records.</p></li>
           <li><h3>Approved execution</h3><p>Separate execution from discovery; require an approved scope before destructive operations.</p></li>
           <li><h3>Evidence</h3><p>Record success and failures, verify final state and retain the before-state evidence.</p></li></ol>
-          <div class="trade-off"><h3>Key trade-off</h3><p>Deletion is intentionally separated from inventory. Before-state exports help recovery planning but are not a guarantee of instant rollback or restored external dependencies.</p></div>
+            <figcaption>Figure 1. Logical stages, ordered from input to verification.</figcaption>
+          </figure>
+          <div class="trade-off"><h3>Alternative and trade-off</h3><p>An inventory shows what exists, while dependency checks help determine what can be safely removed. Capturing both also gives an operator a known configuration to restore.</p><p>Deletion is intentionally separated from inventory. Before-state exports help recovery planning but are not a guarantee of instant rollback or restored external dependencies.</p></div>
         </section>
-
         <section class="case-block" id="results">
-          <h2>Results and validation</h2>
+          <h2>Findings</h2>
+          <p class="paper-metric"><strong>Discovery separated from deletion</strong><span>Project scope</span></p>
           <p>Reusable operating pattern for destructive cloud changes with audit and recovery planning.</p>
-          <p class="boundary">No live domain names or DNS inventories are disclosed; production deletion counts are not claimed.</p>
 
         </section>
+
+        <section class="case-block" id="limitations">
+          <h2>Limitations and next validation</h2>
+          <p>No live domain names or DNS inventories are disclosed; production deletion counts are not claimed.</p>
+          <p><strong>Next test.</strong> Verify the process against a test zone containing a live dependency, an alias, and an obsolete record. Record the proposed changes and before/after resolution.</p>
+
+        </section>
+
         <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
           <a href="../../work/containers/index.html">Next case · Multi-component container operations <span aria-hidden="true">↗</span></a></div>
       </div>
-      <aside class="case-side"><nav aria-label="On this page">
-        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
-        <a href="#results">Results and validation</a>
-      </nav></aside>
+      <aside class="case-side">
+        <nav aria-label="On this page">
+          <a href="#abstract">Abstract</a><a href="#contribution">Problem and contribution</a>
+          <a href="#architecture">Method and architecture</a><a href="#results">Findings</a>
+
+          <a href="#limitations">Limitations</a>
+        </nav>
+        <div class="paper-tools"><p class="eyebrow">Technologies</p>
+          <ul class="tech-list" aria-label="Technologies"><li>Azure DNS</li><li>PowerShell</li><li>Azure Resource Manager</li><li>CSV</li></ul></div>
+      </aside>
     </div>
   </main>
 <footer class="site-footer" id="contact">

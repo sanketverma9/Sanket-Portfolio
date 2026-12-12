@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
 const projectData = JSON.parse(readFileSync(new URL('projects.json', import.meta.url), 'utf8'));
 const casePaths = projectData.map(project => 'work/' + project.id + '/index.html');
-const paths = ['index.html', ...casePaths];
-const html = new Map([...paths, 'chronicle/index.html'].map(path => [
+const paths = ['index.html', 'chronicle/index.html', ...casePaths];
+const html = new Map(paths.map(path => [
   new URL(path, root).pathname,
   readFileSync(new URL(path, root), 'utf8'),
 ]));

@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <title>SAP transport import orchestration | Sanket Verma</title>
-  <meta name="description" content="A safety-focused automation core for approved SAP transport imports.">
+  <title>Orchestrating SAP transport imports around explicit stage boundaries | Sanket Verma</title>
+  <meta name="description" content="This prototype documents a transport orchestration flow built around validation, handoff, status collection, and reporting. The case distinguishes a development prototype from evidence of production adoption.">
   <link rel="canonical" href="https://sanketverma.online/work/sap/">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/research.css">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="SAP transport import orchestration | Sanket Verma">
-  <meta property="og:description" content="A safety-focused automation core for approved SAP transport imports.">
+  <meta property="og:title" content="Orchestrating SAP transport imports around explicit stage boundaries | Sanket Verma">
+  <meta property="og:description" content="This prototype documents a transport orchestration flow built around validation, handoff, status collection, and reporting. The case distinguishes a development prototype from evidence of production adoption.">
   <meta property="og:url" content="https://sanketverma.online/work/sap/">
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,53 +35,69 @@
       </nav>
     </div>
   </header>
-<main id="main" tabindex="-1" class="case-page">
+<main id="main" tabindex="-1" class="case-page paper">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Automation</span></nav>
-      <div class="case-hero">
-        <div><p class="eyebrow">Mock-tested prototype</p>
-          <h1>SAP transport import orchestration</h1>
-          <p class="case-intro">A safety-focused automation core for approved SAP transport imports.</p>
-
-        </div>
-        <div class="case-highlight"><p class="eyebrow">At a glance</p>
-          <strong>5-ticket mock demo · reported</strong><p>Project scope</p>
-          <ul class="tech-list" aria-label="Technologies"><li>Python</li><li>PyRFC design</li><li>SQLite</li><li>Remedy REST</li><li>ABAP wrapper design</li></ul>
-        </div>
-      </div>
+      <header class="paper-heading">
+        <p class="eyebrow">Automation <span aria-hidden="true">/</span> Mock-tested prototype</p>
+        <h1>Orchestrating SAP transport imports around explicit stage boundaries</h1>
+        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
+          </div>
+      </header>
     </div>
     <div class="shell case-layout">
       <div class="case-body">
+        <section class="case-block paper-abstract" id="abstract">
+          <h2>Abstract</h2><p>This prototype documents a transport orchestration flow built around validation, handoff, status collection, and reporting. The case distinguishes a development prototype from evidence of production adoption.</p>
+          <dl class="research-question"><div><dt>Research question</dt><dd>Which states need to be recorded to resume or stop a transport workflow safely?</dd></div></dl>
+        </section>
         <section class="case-block" id="contribution">
-          <h2>My contribution</h2><p>Built a Python orchestration core, mock adapters and operating documentation for approved transport imports.</p>
-
-          <h3>The problem</h3><p>Transport import procedures require approval, validation, explicit return-code handling and reliable audit state.</p>
+          <h2>Problem and contribution</h2>
+          <p>Transport import procedures require approval, validation, explicit return-code handling and reliable audit state.</p>
+          <p><strong>My contribution.</strong> Built a Python orchestration core, mock adapters and operating documentation for approved transport imports.</p>
         </section>
         <section class="case-block" id="architecture">
-          <h2>Architecture and decisions</h2>
+          <h2>Method and architecture</h2>
           <p>Designed an orchestrator that maps approved tickets to import requests, validates transport identifiers, persists crash-safe state, maps SOP return codes and sends alerts. SAP and service desk mock adapters enable local testing.</p>
-          <ol class="architecture"><li><h3>Approved ticket</h3><p>Consume a ticket in the approved import state using the integration contract.</p></li>
+          <figure class="method-figure">
+            <ol class="architecture"><li><h3>Approved ticket</h3><p>Consume a ticket in the approved import state using the integration contract.</p></li>
           <li><h3>Validate</h3><p>Validate transport identifiers and intended target before attempting an import.</p></li>
           <li><h3>Import adapter</h3><p>Call a mock SAP adapter locally; real RFC requires SDK, credentials and completed ABAP functions.</p></li>
           <li><h3>Map return code</h3><p>Map SOP return codes to success, warning, failed or rejected; persist the result.</p></li>
           <li><h3>Record result</h3><p>Write status and alerts through the adapter; review ambiguous failures before retrying.</p></li></ol>
-          <div class="trade-off"><h3>Key trade-off</h3><p>Default-disabled production imports and crash-safe state reduce unintended execution. A dry run must also prohibit external Remedy mutations; this boundary remains a known blocker.</p></div>
+            <figcaption>Figure 1. Logical stages, ordered from input to verification.</figcaption>
+          </figure>
+          <div class="trade-off"><h3>Alternative and trade-off</h3><p>A single invocation hides intermediate failure state. An orchestration layer can record the current stage and handoff outcome, but it must avoid replaying irreversible steps on a retry.</p><p>Default-disabled production imports and crash-safe state reduce unintended execution. A dry run must also prohibit external Remedy mutations; this boundary remains a known blocker.</p></div>
         </section>
-
         <section class="case-block" id="results">
-          <h2>Results and validation</h2>
+          <h2>Findings</h2>
+          <p class="paper-metric"><strong>5-ticket mock demo · reported</strong><span>Project scope</span></p>
           <p>Local mock demonstration and unit tests are reported in the project records. Production imports are disabled by default.</p>
-          <p class="boundary">Real RFC execution, ABAP wrapper and Remedy integration are unverified. The dry-run path requires review to ensure it cannot update external tickets.</p>
 
         </section>
+
+        <section class="case-block" id="limitations">
+          <h2>Limitations and next validation</h2>
+          <p>Real RFC execution, ABAP wrapper and Remedy integration are unverified. The dry-run path requires review to ensure it cannot update external tickets.</p>
+          <p><strong>Next test.</strong> Inject a timeout at each stage and verify that retries recover status without silently issuing another import.</p>
+
+        </section>
+
         <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
           <a href="../../work/remedy/index.html">Next case · Email-to-ticket integration playbook <span aria-hidden="true">↗</span></a></div>
       </div>
-      <aside class="case-side"><nav aria-label="On this page">
-        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
-        <a href="#results">Results and validation</a>
-      </nav></aside>
+      <aside class="case-side">
+        <nav aria-label="On this page">
+          <a href="#abstract">Abstract</a><a href="#contribution">Problem and contribution</a>
+          <a href="#architecture">Method and architecture</a><a href="#results">Findings</a>
+
+          <a href="#limitations">Limitations</a>
+        </nav>
+        <div class="paper-tools"><p class="eyebrow">Technologies</p>
+          <ul class="tech-list" aria-label="Technologies"><li>Python</li><li>PyRFC design</li><li>SQLite</li><li>Remedy REST</li><li>ABAP wrapper design</li></ul></div>
+      </aside>
     </div>
   </main>
 <footer class="site-footer" id="contact">

@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <title>Multi-component container operations | Sanket Verma</title>
-  <meta name="description" content="Application runtime delivery and troubleshooting across cloud environments.">
+  <title>Diagnosing failure boundaries in application container operations | Sanket Verma</title>
+  <meta name="description" content="This operational case captures checks across deployment, configuration, startup, and connectivity. Its focus is on narrowing a failure to one boundary before making a configuration change.">
   <link rel="canonical" href="https://sanketverma.online/work/containers/">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/research.css">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Multi-component container operations | Sanket Verma">
-  <meta property="og:description" content="Application runtime delivery and troubleshooting across cloud environments.">
+  <meta property="og:title" content="Diagnosing failure boundaries in application container operations | Sanket Verma">
+  <meta property="og:description" content="This operational case captures checks across deployment, configuration, startup, and connectivity. Its focus is on narrowing a failure to one boundary before making a configuration change.">
   <meta property="og:url" content="https://sanketverma.online/work/containers/">
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,53 +35,69 @@
       </nav>
     </div>
   </header>
-<main id="main" tabindex="-1" class="case-page">
+<main id="main" tabindex="-1" class="case-page paper">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Platform engineering</span></nav>
-      <div class="case-hero">
-        <div><p class="eyebrow">Operational engineering</p>
-          <h1>Multi-component container operations</h1>
-          <p class="case-intro">Application runtime delivery and troubleshooting across cloud environments.</p>
-
-        </div>
-        <div class="case-highlight"><p class="eyebrow">At a glance</p>
-          <strong>API · worker · scheduler · migration</strong><p>Project scope</p>
-          <ul class="tech-list" aria-label="Technologies"><li>Azure Container Apps</li><li>ACR</li><li>Docker</li><li>GitHub Actions</li><li>Managed identity</li></ul>
-        </div>
-      </div>
+      <header class="paper-heading">
+        <p class="eyebrow">Platform engineering <span aria-hidden="true">/</span> Operational engineering</p>
+        <h1>Diagnosing failure boundaries in application container operations</h1>
+        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
+          </div>
+      </header>
     </div>
     <div class="shell case-layout">
       <div class="case-body">
+        <section class="case-block paper-abstract" id="abstract">
+          <h2>Abstract</h2><p>This operational case captures checks across deployment, configuration, startup, and connectivity. Its focus is on narrowing a failure to one boundary before making a configuration change.</p>
+          <dl class="research-question"><div><dt>Research question</dt><dd>Which observable signals separate image or startup problems from failures in dependent Azure services?</dd></div></dl>
+        </section>
         <section class="case-block" id="contribution">
-          <h2>My contribution</h2><p>Supported multi-component Azure Container Apps releases, runtime troubleshooting and environment promotion design.</p>
-
-          <h3>The problem</h3><p>Application releases can fail at image retrieval, ingress, target ports, DNS, secrets or revision health.</p>
+          <h2>Problem and contribution</h2>
+          <p>Application releases can fail at image retrieval, ingress, target ports, DNS, secrets or revision health.</p>
+          <p><strong>My contribution.</strong> Supported multi-component Azure Container Apps releases, runtime troubleshooting and environment promotion design.</p>
         </section>
         <section class="case-block" id="architecture">
-          <h2>Architecture and decisions</h2>
+          <h2>Method and architecture</h2>
           <p>Supported API, worker, scheduler and migration-job components. Used tagged images and federated CI/CD; investigated registry authentication, 503s, secret update failures and startup behavior.</p>
-          <ol class="architecture"><li><h3>Build image</h3><p>Build separately tagged images for API, worker, scheduler and migration jobs.</p></li>
+          <figure class="method-figure">
+            <ol class="architecture"><li><h3>Build image</h3><p>Build separately tagged images for API, worker, scheduler and migration jobs.</p></li>
           <li><h3>Registry</h3><p>Verify image references, ACR authorization and the deployment identity.</p></li>
           <li><h3>Deploy revision</h3><p>Deploy revisions with environment-specific configuration and target ports.</p></li>
           <li><h3>Probe + diagnose</h3><p>Use logs, revision health, DNS and secret access to isolate startup or 503 failures.</p></li>
           <li><h3>Promote</h3><p>Validate health before promotion; avoid assuming a healthy API proves worker and migration job health.</p></li></ol>
-          <div class="trade-off"><h3>Key trade-off</h3><p>Independent components have distinct failure modes. Explicit image tags and per-component health checks make diagnosis and rollback more reliable.</p></div>
+            <figcaption>Figure 1. Logical stages, ordered from input to verification.</figcaption>
+          </figure>
+          <div class="trade-off"><h3>Alternative and trade-off</h3><p>Repeated redeployment can mask intermittent faults. Inspecting image, runtime, and dependency signals in sequence creates a reproducible path from an observed symptom to a candidate cause.</p><p>Independent components have distinct failure modes. Explicit image tags and per-component health checks make diagnosis and rollback more reliable.</p></div>
         </section>
-
         <section class="case-block" id="results">
-          <h2>Results and validation</h2>
+          <h2>Findings</h2>
+          <p class="paper-metric"><strong>API · worker · scheduler · migration</strong><span>Project scope</span></p>
           <p>Documented development and UAT operations and production promotion design demonstrate practical cloud-runtime troubleshooting.</p>
-          <p class="boundary">Production rollout state is not independently established for every component.</p>
 
         </section>
+
+        <section class="case-block" id="limitations">
+          <h2>Limitations and next validation</h2>
+          <p>Production rollout state is not independently established for every component.</p>
+          <p><strong>Next test.</strong> Collect comparable startup traces from a healthy revision and controlled failures in configuration and connectivity. Determine which signal first distinguishes each case.</p>
+
+        </section>
+
         <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
           <a href="../../work/data/index.html">Next case · Private data connectivity diagnostics <span aria-hidden="true">↗</span></a></div>
       </div>
-      <aside class="case-side"><nav aria-label="On this page">
-        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
-        <a href="#results">Results and validation</a>
-      </nav></aside>
+      <aside class="case-side">
+        <nav aria-label="On this page">
+          <a href="#abstract">Abstract</a><a href="#contribution">Problem and contribution</a>
+          <a href="#architecture">Method and architecture</a><a href="#results">Findings</a>
+
+          <a href="#limitations">Limitations</a>
+        </nav>
+        <div class="paper-tools"><p class="eyebrow">Technologies</p>
+          <ul class="tech-list" aria-label="Technologies"><li>Azure Container Apps</li><li>ACR</li><li>Docker</li><li>GitHub Actions</li><li>Managed identity</li></ul></div>
+      </aside>
     </div>
   </main>
 <footer class="site-footer" id="contact">

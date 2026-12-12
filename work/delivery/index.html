@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <title>Repeatable Azure infrastructure delivery | Sanket Verma</title>
-  <meta name="description" content="Improved shared Terraform delivery and diagnosed private network and container startup issues.">
+  <title>Federated deployment for repeatable Azure infrastructure | Sanket Verma</title>
+  <meta name="description" content="This implementation study describes shared Terraform and GitHub Actions delivery patterns, workload identity federation, and diagnosis of private-network and startup failures in user acceptance testing. It separates the scope of the deployment contribution from claims about production reliability.">
   <link rel="canonical" href="https://sanketverma.online/work/delivery/">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/research.css">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Repeatable Azure infrastructure delivery | Sanket Verma">
-  <meta property="og:description" content="Improved shared Terraform delivery and diagnosed private network and container startup issues.">
+  <meta property="og:title" content="Federated deployment for repeatable Azure infrastructure | Sanket Verma">
+  <meta property="og:description" content="This implementation study describes shared Terraform and GitHub Actions delivery patterns, workload identity federation, and diagnosis of private-network and startup failures in user acceptance testing. It separates the scope of the deployment contribution from claims about production reliability.">
   <meta property="og:url" content="https://sanketverma.online/work/delivery/">
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,53 +35,71 @@
       </nav>
     </div>
   </header>
-<main id="main" tabindex="-1" class="case-page">
+<main id="main" tabindex="-1" class="case-page paper">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Platform engineering</span></nav>
-      <div class="case-hero">
-        <div><p class="eyebrow">Implementation · UAT reported</p>
-          <h1>Repeatable Azure infrastructure delivery</h1>
-          <p class="case-intro">I contributed to shared Terraform and GitHub Actions delivery patterns for Azure workloads. My work included UAT provisioning, workload identity federation, private endpoints, and troubleshooting DNS and container startup.</p>
-
-        </div>
-        <div class="case-highlight"><p class="eyebrow">At a glance</p>
-          <strong>Secretless deployment identity</strong><p>Federated Azure deployments</p>
-          <ul class="tech-list" aria-label="Technologies"><li>Terraform</li><li>GitHub Actions</li><li>OIDC</li><li>Container Apps</li><li>Private Link</li></ul>
-        </div>
-      </div>
+      <header class="paper-heading">
+        <p class="eyebrow">Platform engineering <span aria-hidden="true">/</span> Implementation · UAT reported</p>
+        <h1>Federated deployment for repeatable Azure infrastructure</h1>
+        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
+          </div>
+      </header>
     </div>
     <div class="shell case-layout">
       <div class="case-body">
+        <section class="case-block paper-abstract" id="abstract">
+          <h2>Abstract</h2><p>This implementation study describes shared Terraform and GitHub Actions delivery patterns, workload identity federation, and diagnosis of private-network and startup failures in user acceptance testing. It separates the scope of the deployment contribution from claims about production reliability.</p>
+          <dl class="research-question"><div><dt>Research question</dt><dd>How can a recurring infrastructure deployment replace a stored cloud credential while keeping changes reviewable?</dd></div></dl>
+        </section>
         <section class="case-block" id="contribution">
-          <h2>My contribution</h2><p>Enhanced shared Terraform delivery patterns, contributed to UAT provisioning and diagnosed application infrastructure issues; not sole author of the team repository.</p>
-          <h3>Why it mattered</h3><p>Federated CI uses short-lived Azure credentials. Reusable modules and explicit health checks make infrastructure changes easier to review and diagnose.</p>
-          <h3>The problem</h3><p>Environment-specific configuration, stored deployment secrets and private service connectivity complicate application delivery.</p>
+          <h2>Problem and contribution</h2>
+          <p>Environment-specific configuration, stored deployment secrets and private service connectivity complicate application delivery.</p>
+          <p><strong>My contribution.</strong> Enhanced shared Terraform delivery patterns, contributed to UAT provisioning and diagnosed application infrastructure issues; not sole author of the team repository.</p>
         </section>
         <section class="case-block" id="architecture">
-          <h2>Architecture and decisions</h2>
+          <h2>Method and architecture</h2>
           <p>Enhanced reusable Terraform delivery patterns with GitHub Actions and workload identity federation. Worked across private endpoints, Key Vault, managed identities, RBAC, monitoring, containers and supporting data services. Investigated registry access, revision startup and DNS issues.</p>
-          <ol class="architecture"><li><h3>Infrastructure code</h3><p>Use reusable Terraform modules and environment-specific parameters.</p></li>
+          <figure class="method-figure">
+            <ol class="architecture"><li><h3>Infrastructure code</h3><p>Use reusable Terraform modules and environment-specific parameters.</p></li>
           <li><h3>Federated CI</h3><p>Authenticate GitHub Actions to Azure via OIDC rather than long-lived cloud credentials.</p></li>
           <li><h3>Policy + network</h3><p>Configure private endpoints, identity, RBAC, Key Vault and network dependencies.</p></li>
           <li><h3>Deploy workload</h3><p>Provision and release container workloads and supporting application/data services.</p></li>
           <li><h3>Health checks</h3><p>Inspect registry auth, target ports, DNS, revision startup and workload health before promotion.</p></li></ol>
-          <div class="trade-off"><h3>Key trade-off</h3><p>Workload federation removes stored Azure client secrets from the CI path, but trust conditions and role scopes still matter. Private networking needs DNS validation as well as resource provisioning.</p></div>
+            <figcaption>Figure 1. Logical stages, ordered from input to verification.</figcaption>
+          </figure>
+          <div class="trade-off"><h3>Alternative and trade-off</h3><p>A stored service principal secret can work across runners, but it requires distribution and rotation. Federation trades that lifecycle for a scoped trust relationship tied to the workflow. The Terraform plan remains a useful review artifact in either case.</p><p>Workload federation removes stored Azure client secrets from the CI path, but trust conditions and role scopes still matter. Private networking needs DNS validation as well as resource provisioning.</p></div>
         </section>
-
         <section class="case-block" id="results">
-          <h2>Results and validation</h2>
+          <h2>Findings</h2>
+          <p class="paper-metric"><strong>Secretless deployment identity</strong><span>Federated Azure deployments</span></p>
           <p>Records describe UAT provisioning and deployment troubleshooting across application and AI infrastructure.</p>
-          <p class="boundary">Team infrastructure contributions are not presented as sole authorship. Public examples must be independently written or approved for release.</p>
 
         </section>
+
+        <section class="case-block" id="limitations">
+          <h2>Limitations and next validation</h2>
+          <p>Team infrastructure contributions are not presented as sole authorship. Public examples must be independently written or approved for release.</p>
+          <p><strong>Next test.</strong> Record three paths for one reusable module: a successful scoped apply, a denied token exchange from an unrelated ref, and a repeat run that proposes no unexpected changes.</p>
+
+        </section>
+        <section class="case-block" id="references"><h2>Technical reference</h2>
+          <p>Microsoft Learn. <a href="https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation">Workload identity federation concepts</a>.</p>
+          <p class="small">Implementation context. Project findings are reported separately above.</p></section>
         <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
           <a href="../../work/sap/index.html">Next case · SAP transport import orchestration <span aria-hidden="true">↗</span></a></div>
       </div>
-      <aside class="case-side"><nav aria-label="On this page">
-        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
-        <a href="#results">Results and validation</a>
-      </nav></aside>
+      <aside class="case-side">
+        <nav aria-label="On this page">
+          <a href="#abstract">Abstract</a><a href="#contribution">Problem and contribution</a>
+          <a href="#architecture">Method and architecture</a><a href="#results">Findings</a>
+
+          <a href="#limitations">Limitations</a><a href="#references">Technical reference</a>
+        </nav>
+        <div class="paper-tools"><p class="eyebrow">Technologies</p>
+          <ul class="tech-list" aria-label="Technologies"><li>Terraform</li><li>GitHub Actions</li><li>OIDC</li><li>Container Apps</li><li>Private Link</li></ul></div>
+      </aside>
     </div>
   </main>
 <footer class="site-footer" id="contact">
