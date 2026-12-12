@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
   <title>Sanket Verma | Azure Cloud &amp; Platform Engineer</title>
-  <meta name="description" content="Sanket Verma builds secure Azure platforms, repeatable cloud delivery, and FinOps and identity systems. Explore engineering case studies and runnable evidence.">
+  <meta name="description" content="Sanket Verma designs Azure platform controls for infrastructure delivery, identity governance, and financial accountability. Explore architecture decisions, operational case studies, and runnable evidence.">
   <link rel="canonical" href="https://sanketverma.online/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Sanket Verma | Azure Cloud &amp; Platform Engineer">
-  <meta property="og:description" content="Sanket Verma builds secure Azure platforms, repeatable cloud delivery, and FinOps and identity systems. Explore engineering case studies and runnable evidence.">
+  <meta property="og:description" content="Sanket Verma designs Azure platform controls for infrastructure delivery, identity governance, and financial accountability. Explore architecture decisions, operational case studies, and runnable evidence.">
   <meta property="og:url" content="https://sanketverma.online/">
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">Azure cloud &amp;<br class="hero-break"> platform engineer</h1>
-      <p class="hero-description">I build secure Azure platforms, automate delivery, and make cloud costs and access changes easier to verify.</p>
+      <p class="hero-description">I design and build Azure platform controls for how infrastructure is deployed, who can change access, and how finance and engineering verify cloud spend.</p>
       <p class="hero-context">Cloud Engineer at Godrej Industries Group</p>
       <div class="actions">
         <a class="button primary" href="#work">View selected work <span aria-hidden="true">↓</span></a>
@@ -49,12 +49,12 @@
       </div>
     </div>
     <aside class="review-brief" aria-labelledby="review-heading">
-    <div class="review-heading"><h2 id="review-heading">Engineering at a glance</h2>
+    <div class="review-heading"><h2 id="review-heading">Platform decisions</h2>
       <a href="chronicle/index.html">Open the Chronicle <span aria-hidden="true">↗</span></a></div>
     <dl>
-      <div><dt>Operating scope</dt><dd><a href="#experience">60+ Azure subscriptions <small>Across seven business units</small></a></dd></div>
-      <div><dt>Reported outcome</dt><dd><a href="work/finops/index.html#results">20.9 s → 7.0 s <small>One FinOps workflow</small></a></dd></div>
-      <div><dt>Technical evidence</dt><dd><a href="#evidence">Methods, experiments, and limits <small>FinOps, Terraform delivery, and access governance</small></a></dd></div>
+      <div><dt>Delivery</dt><dd><a href="work/delivery/index.html#architecture">Federate deployment identity <small>Reusable Terraform patterns and short-lived Azure credentials</small></a></dd></div>
+      <div><dt>Access</dt><dd><a href="work/identity/index.html#architecture">Revalidate approved changes <small>Approval binds to the role and scope before a separate executor acts</small></a></dd></div>
+      <div><dt>Cost reporting</dt><dd><a href="work/finops/index.html#architecture">Publish reconciled cost data <small>Scheduled exports, record-level checks, and a versioned serving cache</small></a></dd></div>
     </dl>
   </aside>
   </section>
@@ -65,23 +65,23 @@
     <div class="card-grid"><article class="work-card" id="case-finops">
     <div class="card-top"><p class="eyebrow">FinOps &amp; data</p>
     <span class="status">Production · project-reported</span></div>
-    <h3><a href="work/finops/index.html" data-legacy-case>Azure cost reconciliation at scale <span aria-hidden="true">↗</span></a></h3>
-    <p>Built a FinOps platform for 60+ Azure subscriptions across seven business units.</p>
+    <h3><a href="work/finops/index.html" data-legacy-case>Governed Azure cost reporting <span aria-hidden="true">↗</span></a></h3>
+    <p>Designed and built a FinOps platform that gives finance and engineering reconciled actual and amortized spend.</p>
     <div class="card-proof"><strong>20.9 s → 7.0 s</strong><span>One reported workflow</span></div>
     <a class="card-evidence" href="work/finops/index.html#evidence">Reproduce the reconciliation check <span aria-hidden="true">↗</span></a>
   </article>
     <article class="work-card" id="case-delivery">
     <div class="card-top"><p class="eyebrow">Platform engineering</p>
     <span class="status">Implementation · UAT reported</span></div>
-    <h3><a href="work/delivery/index.html" data-legacy-case>Repeatable Azure infrastructure delivery <span aria-hidden="true">↗</span></a></h3>
-    <p>Improved shared Terraform delivery and diagnosed private network and container startup issues.</p>
+    <h3><a href="work/delivery/index.html" data-legacy-case>Federated Azure infrastructure delivery <span aria-hidden="true">↗</span></a></h3>
+    <p>Improved shared Terraform delivery with federated credentials and diagnosed private connectivity and startup failures in UAT.</p>
     <div class="card-proof"><strong>OIDC + Terraform</strong><span>Federated Azure deployments</span></div>
     <a class="card-evidence" href="work/delivery/index.html#architecture">Inspect the deployment architecture <span aria-hidden="true">↗</span></a>
   </article>
     <article class="work-card" id="case-identity">
     <div class="card-top"><p class="eyebrow">Identity &amp; security</p>
     <span class="status">Implemented · integration pending</span></div>
-    <h3><a href="work/identity/index.html" data-legacy-case>Reviewable access and identity changes <span aria-hidden="true">↗</span></a></h3>
+    <h3><a href="work/identity/index.html" data-legacy-case>Approval controls for Azure access changes <span aria-hidden="true">↗</span></a></h3>
     <p>Built an access workflow that binds approval to an exact plan and checks it again before execution.</p>
     <div class="card-proof"><strong>Plan → approve → verify</strong><span>Separate execution identity</span></div>
     <a class="card-evidence" href="work/identity/index.html#evidence">Test a stale access approval <span aria-hidden="true">↗</span></a>
@@ -93,11 +93,12 @@
       <div class="section-title"><h2 id="evidence-title">Architecture and evidence</h2></div>
       <div class="evidence-grid">
         <div>
-          <p class="evidence-intro">Follow the engineering decision into the method, the artifact, and the limits of what it demonstrates.</p>
+          <p class="evidence-intro">Each study shows the decision, the trade-off, and the evidence behind it.</p>
           <ul class="evidence-paths">
             <li><a href="work/finops/index.html#benchmark"><strong>Can the ledger be trusted?</strong> <span aria-hidden="true">↗</span><small>Run the synthetic benchmark and compare totals with record-level checks.</small></a></li>
             <li><a href="work/delivery/index.html#architecture"><strong>How does deployment authenticate?</strong> <span aria-hidden="true">↗</span><small>Inspect OIDC federation, Terraform boundaries, and what was verified in UAT.</small></a></li>
             <li><a href="work/identity/index.html#evidence"><strong>What makes an approval valid?</strong> <span aria-hidden="true">↗</span><small>Reproduce a stale approval and see why execution is denied.</small></a></li>
+            <li><a href="work/data/index.html#architecture"><strong>Where did the private data path fail?</strong> <span aria-hidden="true">↗</span><small>Trace DNS, network reachability, and data authorization as independent failure boundaries.</small></a></li>
           </ul>
         </div>
         <div class="proof-panel" data-ledger-proof>
@@ -139,7 +140,7 @@
       <ol class="experience-list">
         <li>
           <p class="eyebrow">Nov 2025 – present</p><h3>Cloud Engineer</h3>
-          <p class="company">Godrej Industries Group</p><p>Enterprise Azure engineering across 60+ subscriptions and seven business units. Work spans FinOps, identity governance, infrastructure automation, and application platforms.</p>
+          <p class="company">Godrej Industries Group</p><p>Designed and built reconciled FinOps reporting across business units and a reviewable access workflow. Contributed to shared Terraform delivery and investigated private connectivity and workload startup failures.</p>
         </li>
         <li>
           <p class="eyebrow">Aug 2025 – Oct 2025</p><h3>Security Engineer II</h3>
@@ -147,7 +148,7 @@
         </li>
         <li>
           <p class="eyebrow">2022 – Aug 2025</p><h3>Cloud Engineer → Senior Cloud Engineer</h3>
-          <p class="company">Intelegain Technologies</p><p>Worked on cloud modernization and automation for a portfolio of 30+ clients and mentored five engineers.</p>
+          <p class="company">Intelegain Technologies</p><p>Mentored five engineers while working on cloud modernization and infrastructure automation across client environments.</p>
         </li>
       </ol>
     </div>

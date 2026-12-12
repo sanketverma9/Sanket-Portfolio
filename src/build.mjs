@@ -8,34 +8,28 @@ const linkedIn = 'https://www.linkedin.com/in/sanket-verma-azure/';
 const github = 'https://github.com/sanketverma9';
 const featured = {
   finops: {
-    title: 'Azure cost reconciliation at scale',
+    title: 'Governed Azure cost reporting',
     status: 'Production · project-reported',
-    summary: 'Built a FinOps platform for 60+ Azure subscriptions across seven business units.',
+    summary: 'Designed and built a FinOps platform that gives finance and engineering reconciled actual and amortized spend.',
     result: '20.9 s → 7.0 s',
     resultLabel: 'One reported workflow',
     inspection: ['Reproduce the reconciliation check', 'evidence'],
-    overview: 'I built an Azure cost platform to give finance and engineering a consistent view of spend across 60+ subscriptions and seven business units. Scheduled exports and a versioned cache replaced live cost queries in the dashboard path.',
-    why: 'The team gained a common way to review actual and amortized spend, allocate costs by business unit, and investigate differences against source records.',
   },
   delivery: {
-    title: 'Repeatable Azure infrastructure delivery',
+    title: 'Federated Azure infrastructure delivery',
     status: 'Implementation · UAT reported',
-    summary: 'Improved shared Terraform delivery and diagnosed private network and container startup issues.',
+    summary: 'Improved shared Terraform delivery with federated credentials and diagnosed private connectivity and startup failures in UAT.',
     result: 'OIDC + Terraform',
     resultLabel: 'Federated Azure deployments',
     inspection: ['Inspect the deployment architecture', 'architecture'],
-    overview: 'I contributed to shared Terraform and GitHub Actions delivery patterns for Azure workloads. My work included UAT provisioning, workload identity federation, private endpoints, and troubleshooting DNS and container startup.',
-    why: 'Federated CI uses short-lived Azure credentials. Reusable modules and explicit health checks make infrastructure changes easier to review and diagnose.',
   },
   identity: {
-    title: 'Reviewable access and identity changes',
+    title: 'Approval controls for Azure access changes',
     status: 'Implemented · integration pending',
     summary: 'Built an access workflow that binds approval to an exact plan and checks it again before execution.',
     result: 'Plan → approve → verify',
     resultLabel: 'Separate execution identity',
     inspection: ['Test a stale access approval', 'evidence'],
-    overview: 'I built the request, planning, and execution components for an Azure and Entra access workflow. Approval applies to a scoped plan. Before a separate executor acts, it checks that the plan and target are still valid.',
-    why: 'An approval can become stale as soon as the request or environment changes. Binding approval to a plan and rechecking before execution makes the decision auditable.',
   },
 };
 const labs = {
@@ -45,11 +39,11 @@ const labs = {
 };
 const roleHistory = [
   ['Nov 2025 – present', 'Cloud Engineer', 'Godrej Industries Group',
-    'Enterprise Azure engineering across 60+ subscriptions and seven business units. Work spans FinOps, identity governance, infrastructure automation, and application platforms.'],
+    'Designed and built reconciled FinOps reporting across business units and a reviewable access workflow. Contributed to shared Terraform delivery and investigated private connectivity and workload startup failures.'],
   ['Aug 2025 – Oct 2025', 'Security Engineer II', 'Kroll',
     'Assessed cloud and application security, reviewed Zero Trust controls, and recommended remediation.'],
   ['2022 – Aug 2025', 'Cloud Engineer → Senior Cloud Engineer', 'Intelegain Technologies',
-    'Worked on cloud modernization and automation for a portfolio of 30+ clients and mentored five engineers.'],
+    'Mentored five engineers while working on cloud modernization and infrastructure automation across client environments.'],
 ];
 const moreOrder = ['itsm', 'toolkit', 'containers', 'data', 'sso', 'snapshot', 'dns', 'sap', 'remedy', 'aws'];
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
@@ -179,14 +173,14 @@ function archiveRow(id) {
     <span class="status">${escape(project.status)}</span>${arrow}</a></li>`;
 }
 
-const homeDescription = 'Sanket Verma builds secure Azure platforms, repeatable cloud delivery, and FinOps and identity systems. Explore engineering case studies and runnable evidence.';
+const homeDescription = 'Sanket Verma designs Azure platform controls for infrastructure delivery, identity governance, and financial accountability. Explore architecture decisions, operational case studies, and runnable evidence.';
 const reviewBrief = `<aside class="review-brief" aria-labelledby="review-heading">
-    <div class="review-heading"><h2 id="review-heading">Engineering at a glance</h2>
+    <div class="review-heading"><h2 id="review-heading">Platform decisions</h2>
       <a href="chronicle/index.html">Open the Chronicle ${arrow}</a></div>
     <dl>
-      <div><dt>Operating scope</dt><dd><a href="#experience">60+ Azure subscriptions <small>Across seven business units</small></a></dd></div>
-      <div><dt>Reported outcome</dt><dd><a href="${caseFile('finops')}#results">20.9 s → 7.0 s <small>One FinOps workflow</small></a></dd></div>
-      <div><dt>Technical evidence</dt><dd><a href="#evidence">Methods, experiments, and limits <small>FinOps, Terraform delivery, and access governance</small></a></dd></div>
+      <div><dt>Delivery</dt><dd><a href="${caseFile('delivery')}#architecture">Federate deployment identity <small>Reusable Terraform patterns and short-lived Azure credentials</small></a></dd></div>
+      <div><dt>Access</dt><dd><a href="${caseFile('identity')}#architecture">Revalidate approved changes <small>Approval binds to the role and scope before a separate executor acts</small></a></dd></div>
+      <div><dt>Cost reporting</dt><dd><a href="${caseFile('finops')}#architecture">Publish reconciled cost data <small>Scheduled exports, record-level checks, and a versioned serving cache</small></a></dd></div>
     </dl>
   </aside>`;
 
@@ -195,11 +189,12 @@ const engineeringEvidence = `<section class="evidence-section" id="evidence" ari
       <div class="section-title"><h2 id="evidence-title">Architecture and evidence</h2></div>
       <div class="evidence-grid">
         <div>
-          <p class="evidence-intro">Follow the engineering decision into the method, the artifact, and the limits of what it demonstrates.</p>
+          <p class="evidence-intro">Each study shows the decision, the trade-off, and the evidence behind it.</p>
           <ul class="evidence-paths">
             <li><a href="${caseFile('finops')}#benchmark"><strong>Can the ledger be trusted?</strong> ${arrow}<small>Run the synthetic benchmark and compare totals with record-level checks.</small></a></li>
             <li><a href="${caseFile('delivery')}#architecture"><strong>How does deployment authenticate?</strong> ${arrow}<small>Inspect OIDC federation, Terraform boundaries, and what was verified in UAT.</small></a></li>
             <li><a href="${caseFile('identity')}#evidence"><strong>What makes an approval valid?</strong> ${arrow}<small>Reproduce a stale approval and see why execution is denied.</small></a></li>
+            <li><a href="${caseFile('data')}#architecture"><strong>Where did the private data path fail?</strong> ${arrow}<small>Trace DNS, network reachability, and data authorization as independent failure boundaries.</small></a></li>
           </ul>
         </div>
         ${ledgerProof('')}
@@ -211,7 +206,7 @@ const home = `<main id="main" tabindex="-1">
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">Azure cloud &amp;<br class="hero-break"> platform engineer</h1>
-      <p class="hero-description">I build secure Azure platforms, automate delivery, and make cloud costs and access changes easier to verify.</p>
+      <p class="hero-description">I design and build Azure platform controls for how infrastructure is deployed, who can change access, and how finance and engineering verify cloud spend.</p>
       <p class="hero-context">Cloud Engineer at Godrej Industries Group</p>
       <div class="actions">
         <a class="button primary" href="#work">View selected work <span aria-hidden="true">↓</span></a>
@@ -316,7 +311,7 @@ function caseStudy(project) {
   const title = study.title;
   const lab = labs[id];
   const headline = id === 'finops' ? item.result : project.proof;
-  const summaryLabel = id === 'finops' ? 'One reported workflow · 60+ subscriptions · seven business units'
+  const summaryLabel = id === 'finops' ? 'One reported workflow in cross-business-unit cost reporting'
     : id === 'identity' ? 'Reported test coverage; production integration pending'
     : id === 'itsm' ? 'Design choice; prototype stage'
     : item?.resultLabel ?? 'Project scope';
