@@ -1,0 +1,650 @@
+[
+  {
+    "id": "finops",
+    "kind": "FinOps & data",
+    "title": "Enterprise cloud cost intelligence",
+    "status": "Production · reported",
+    "lead": "A financially reconciled cost platform for a multi-business-unit Azure estate.",
+    "proof": "60+ subscriptions · 7 business units",
+    "chips": [
+      "React / TypeScript",
+      "FastAPI",
+      "Microsoft Fabric",
+      "Azure Cost Management",
+      "Entra ID"
+    ],
+    "flow": [
+      "Cost exports",
+      "Fabric ingestion",
+      "Reconciled models",
+      "FastAPI + cache",
+      "Scoped dashboard"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Live cost queries produced throttling, slow responses and inconsistent totals. Finance and engineering needed one trustworthy view of actual and amortized spend."
+      ],
+      [
+        "Design & implementation",
+        "Shifted to scheduled cost-export ingestion and medallion data layers. Defined ownership joins, cost-basis selection, reconciliation checks, idempotent loads and an API serving layer. A versioned, pre-warmed cache keeps the prior data available during refresh."
+      ],
+      [
+        "Evidence & outcome",
+        "Project records report 71 backend tests, 26 live reconciliation checks and a measured workflow moving from 20.9 to 7.0 seconds. Features cover budgets, commitments, drilldowns, ownership and chargeback, with business-unit-scoped authorization."
+      ],
+      [
+        "Validation boundary",
+        "Reported production use and metrics come from project records, not an independent audit. Exact financial data and source code are not public."
+      ]
+    ],
+    "role": "Designed and built the cost platform, spanning ingestion, financial models, APIs, UI and production troubleshooting.",
+    "stageNotes": [
+      "Schedule Azure Cost Management exports rather than issuing financial queries on every dashboard load.",
+      "Load dated partitions into Fabric; use per-day fingerprints and a run ledger to support repeatable processing.",
+      "Normalize ownership and charges; keep actual and amortized cost distinct and reconcile each basis to its corresponding source.",
+      "Serve read-optimized totals and drilldowns via FastAPI; warm a versioned cache before switching versions.",
+      "Use Entra sign-in and business-unit-scoped authorization; preserve cost basis in filters and CSV exports."
+    ],
+    "decision": "Scheduled exports trade immediate freshness for lower API pressure and reproducibility. Versioned cache publication avoids serving partially refreshed data. Actual and amortized totals must never be combined.",
+    "verification": "Reported 71 backend tests, 26 live reconciliation checks and one workflow improving from 20.9 s to 7.0 s (66.5% less elapsed time). A synthetic lab demonstrates record-level faults; it is not the production application."
+  },
+  {
+    "id": "identity",
+    "kind": "Identity & security",
+    "title": "Access & identity self-service",
+    "status": "Implemented · tested",
+    "lead": "Review-first automation for enterprise access requests and identity provisioning.",
+    "proof": "257 Python + 14 frontend tests · reported",
+    "chips": [
+      "FastAPI",
+      "Microsoft Graph",
+      "Azure PIM",
+      "Entra ID",
+      "Azure Table Storage"
+    ],
+    "flow": [
+      "Request",
+      "Scoped plan",
+      "Approval gate",
+      "Revalidate",
+      "Execute + audit"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Manual role and application requests create inconsistent approvals, excessive access and limited evidence of what was actually executed."
+      ],
+      [
+        "Design & implementation",
+        "Designed a plan–review–execute workflow with scoped discovery, fingerprints, optimistic concurrency and stale-plan detection. Defined eligible PIM access for people and groups, active access for application identities, constrained Graph permissions and separate web/executor responsibilities."
+      ],
+      [
+        "Evidence & outcome",
+        "Project records describe implemented backend, frontend, infrastructure and tests, including SAML setup, app registrations and GitHub OIDC credentials. They report deployments to separate web and executor App Services."
+      ],
+      [
+        "Validation boundary",
+        "Deployment is reported, but final production end-to-end validation and the Remedy integration are not consistently established in the supplied records. No claim of fully automated live approvals."
+      ]
+    ],
+    "role": "Designed and implemented the request, planning and execution components; deployment and test results are described in the project records.",
+    "stageNotes": [
+      "Authenticate via Entra and discover eligible resources within the requester’s authorized business-unit scope.",
+      "Create a reviewable plan with target resource, role, fingerprint and expected state.",
+      "Separate requester and approval authority; associate the plan with a change record.",
+      "Recheck approval, plan freshness and state before any mutation; do not blindly retry ambiguous ticket creation.",
+      "Use a separate executor identity for approved changes; persist outcomes and audit evidence."
+    ],
+    "decision": "A separate web/executor boundary limits the privileges of the public-facing service. Optimistic concurrency and plan fingerprints reduce stale approvals, but cannot replace execution-time authorization.",
+    "verification": "Reported 257 Python and 14 frontend tests and deployments to two App Services. Full Remedy and production end-to-end validation remain unresolved. The portfolio lab simulates changes only."
+  },
+  {
+    "id": "itsm",
+    "kind": "AI & service design",
+    "title": "AI-first service management",
+    "status": "Architecture · prototype",
+    "lead": "Natural-language intake with catalog-controlled routing and deterministic approvals.",
+    "proof": "1 LLM call per request · design",
+    "chips": [
+      "LLM structured output",
+      "Service catalog",
+      "Role resolution",
+      "Workflow design",
+      "ITIL"
+    ],
+    "flow": [
+      "User intent",
+      "Constrained LLM",
+      "Catalog policy",
+      "Role resolution",
+      "Approval workflow"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Conventional forms demand service knowledge from users. AI routing must not be allowed to invent a fulfillment team or approval authority."
+      ],
+      [
+        "Design & implementation",
+        "Designed one structured LLM classification call with valid catalog-item IDs enforced by a constrained schema. The catalog controls routing and approver roles; the directory resolves actual people. Confidence bands gate automation, clarification or human triage. Multi-team requests split into linked child tickets."
+      ],
+      [
+        "Evidence & outcome",
+        "Design specifies up to four approval stages, skip rules, delegation, reminders, escalation and audit trails. Planning targets include ≥90% classification accuracy and ≥80% routed without triage; latency target is about 1–1.5 seconds for the notification path."
+      ],
+      [
+        "Validation boundary",
+        "Targets are not measured outcomes. Confidence thresholds require calibration and testing before automatic routing; the prototype is not a validated production replacement for commercial ITSM."
+      ]
+    ],
+    "role": "Designed the catalog-constrained classification and deterministic approval-routing architecture; prototype and production maturity are distinct.",
+    "stageNotes": [
+      "Accept a natural-language request without requiring the user to know service catalog terminology.",
+      "Return a structured classification with catalog IDs, extracted fields, missing fields, risk flags and confidence.",
+      "Validate the selected IDs against the catalog; fulfillment ownership and approval rules live outside the model.",
+      "Resolve configured approval roles from directory and CMDB data; never accept a model-generated approver identity.",
+      "Gate routing by calibrated confidence; clarify or triage ambiguous requests and split multi-team work into linked tickets."
+    ],
+    "decision": "A single model call is a design choice for latency and simplicity. The catalog remains authoritative; schema validation alone does not guarantee classification accuracy or authorization correctness.",
+    "verification": "Design targets: ≥90% classification accuracy, ≥80% without triage, approximately 1–1.5 s notification path. These are not measured results. Test with labeled requests and adversarial inputs before deployment."
+  },
+  {
+    "id": "toolkit",
+    "kind": "Automation",
+    "title": "Cloud & identity automation toolkit",
+    "status": "Implemented · documented",
+    "lead": "Reusable inventory, provisioning and security workflows for Azure and Entra.",
+    "proof": "Review-first workflows",
+    "chips": [
+      "PowerShell",
+      "Bicep",
+      "Microsoft Graph",
+      "Azure REST APIs",
+      "CSV / Excel"
+    ],
+    "flow": [
+      "Discover",
+      "Export evidence",
+      "Review scope",
+      "Apply",
+      "Verify"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Security and platform teams need repeatable resource inventories, credential operations and controlled changes rather than one-off manual actions."
+      ],
+      [
+        "Design & implementation",
+        "Developed scripts for application provisioning, OIDC federation, RBAC/PIM, APIM inventory, key rotation, managed-identity migration and diagnostics. Used scoped dry runs, least privilege, reviewable exports and read-back verification."
+      ],
+      [
+        "Evidence & outcome",
+        "Reusable scripts and artifacts support operations, cost and security review; structured outputs enable controlled handoffs."
+      ],
+      [
+        "Validation boundary",
+        "Unified repository history and CI/test verification are not established. Publish only a clean-room reference implementation."
+      ]
+    ],
+    "role": "Developed repeatable PowerShell/Bicep utilities and evidence exports for cloud and identity operations.",
+    "stageNotes": [
+      "Discover assets with explicit subscription and tenant scope; capture resource identities for a reviewable inventory.",
+      "Export reviewable JSON, CSV or Excel evidence before changing state.",
+      "Review least-privilege access, target identities and the approved change list.",
+      "Apply only approved operations; keep discovery separate from mutation.",
+      "Read back resulting state and record failures or unexpected differences."
+    ],
+    "decision": "Review-first operations are slower than blind bulk mutation, but allow operators to confirm scope. Read-back verification is stronger than trusting an API success response alone.",
+    "verification": "Documented scripts and outputs exist. Unified Git history and CI verification are missing; publish only independently written examples and test fixtures."
+  },
+  {
+    "id": "snapshot",
+    "kind": "Automation",
+    "title": "VM snapshot lifecycle automation",
+    "status": "Implemented · documented",
+    "lead": "Governed self-service snapshots with retention, ticket traceability and cleanup.",
+    "proof": "1–30 day retention policy · design",
+    "chips": [
+      "Logic Apps",
+      "Azure Automation",
+      "PowerShell",
+      "Managed identity",
+      "Azure RBAC"
+    ],
+    "flow": [
+      "Authenticated intake",
+      "Validate",
+      "Discover VM",
+      "Snapshot + tags",
+      "Expire + report"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Manual snapshot creation and deletion require repeated operator intervention and create orphaned storage costs."
+      ],
+      [
+        "Design & implementation",
+        "Entra-authenticated intake accepts a VM identifier, retention and ticket reference. Logic Apps validates requests; managed-identity runbooks discover the VM across authorized subscriptions, create the snapshot, apply tags and send structured notifications. A scheduled job removes expired snapshots."
+      ],
+      [
+        "Evidence & outcome",
+        "Documented workflow combines self-service provisioning, lifecycle controls, operational reporting and cost reconciliation."
+      ],
+      [
+        "Validation boundary",
+        "No measured time or savings claimed; use a synthetic lab to demonstrate the workflow publicly."
+      ]
+    ],
+    "role": "Designed and built the governed snapshot request and lifecycle workflow.",
+    "stageNotes": [
+      "Use Entra-authenticated intake for a private IP, ticket reference and retention period.",
+      "Validate input and retention (1–30 days in the design) through Logic Apps.",
+      "Find the VM and OS disk across authorized subscriptions; ambiguous matches need operator review.",
+      "Create the full Standard LRS snapshot using managed identity; tag requester, ticket and expiry.",
+      "Schedule expiry cleanup and report deleted, skipped and failed items."
+    ],
+    "decision": "Tagging ties each snapshot to its lifecycle and ticket. Cross-subscription discovery needs a narrow identity scope and explicit handling of duplicate IPs.",
+    "verification": "Documented implementation and cost reconciliation. No measured savings or time reduction is asserted. Verify expiry, ambiguous discovery and permission-denied cases in a sanitized reference build."
+  },
+  {
+    "id": "delivery",
+    "kind": "Platform engineering",
+    "title": "Secure Azure delivery patterns",
+    "status": "Implementation · UAT reported",
+    "lead": "Repeatable cloud delivery using federated deployment identity and private services.",
+    "proof": "Secretless deployment identity",
+    "chips": [
+      "Terraform",
+      "GitHub Actions",
+      "OIDC",
+      "Container Apps",
+      "Private Link"
+    ],
+    "flow": [
+      "Infrastructure code",
+      "Federated CI",
+      "Policy + network",
+      "Deploy workload",
+      "Health checks"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Environment-specific configuration, stored deployment secrets and private service connectivity complicate application delivery."
+      ],
+      [
+        "Design & implementation",
+        "Enhanced reusable Terraform delivery patterns with GitHub Actions and workload identity federation. Worked across private endpoints, Key Vault, managed identities, RBAC, monitoring, containers and supporting data services. Investigated registry access, revision startup and DNS issues."
+      ],
+      [
+        "Evidence & outcome",
+        "Records describe UAT provisioning and deployment troubleshooting across application and AI infrastructure."
+      ],
+      [
+        "Validation boundary",
+        "Team infrastructure contributions are not presented as sole authorship. Public examples must be independently written or approved for release."
+      ]
+    ],
+    "role": "Enhanced shared Terraform delivery patterns, contributed to UAT provisioning and diagnosed application infrastructure issues; not sole author of the team repository.",
+    "stageNotes": [
+      "Use reusable Terraform modules and environment-specific parameters.",
+      "Authenticate GitHub Actions to Azure via OIDC rather than long-lived cloud credentials.",
+      "Configure private endpoints, identity, RBAC, Key Vault and network dependencies.",
+      "Provision and release container workloads and supporting application/data services.",
+      "Inspect registry auth, target ports, DNS, revision startup and workload health before promotion."
+    ],
+    "decision": "Workload federation removes stored Azure client secrets from the CI path, but trust conditions and role scopes still matter. Private networking needs DNS validation as well as resource provisioning.",
+    "verification": "UAT provisioning and troubleshooting are documented. No independent module test suite or completed production rollout is claimed. Public modules require permission or clean-room implementation."
+  },
+  {
+    "id": "sap",
+    "kind": "Automation",
+    "title": "SAP transport import orchestration",
+    "status": "Mock-tested prototype",
+    "lead": "A safety-focused automation core for approved SAP transport imports.",
+    "proof": "5-ticket mock demo · reported",
+    "chips": [
+      "Python",
+      "PyRFC design",
+      "SQLite",
+      "Remedy REST",
+      "ABAP wrapper design"
+    ],
+    "flow": [
+      "Approved ticket",
+      "Validate",
+      "Import adapter",
+      "Map return code",
+      "Record result"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Transport import procedures require approval, validation, explicit return-code handling and reliable audit state."
+      ],
+      [
+        "Design & implementation",
+        "Designed an orchestrator that maps approved tickets to import requests, validates transport identifiers, persists crash-safe state, maps SOP return codes and sends alerts. SAP and service desk mock adapters enable local testing."
+      ],
+      [
+        "Evidence & outcome",
+        "Local mock demonstration and unit tests are reported in the project records. Production imports are disabled by default."
+      ],
+      [
+        "Validation boundary",
+        "Real RFC execution, ABAP wrapper and Remedy integration are unverified. The dry-run path requires review to ensure it cannot update external tickets."
+      ]
+    ],
+    "role": "Built a Python orchestration core, mock adapters and operating documentation for approved transport imports.",
+    "stageNotes": [
+      "Consume a ticket in the approved import state using the integration contract.",
+      "Validate transport identifiers and intended target before attempting an import.",
+      "Call a mock SAP adapter locally; real RFC requires SDK, credentials and completed ABAP functions.",
+      "Map SOP return codes to success, warning, failed or rejected; persist the result.",
+      "Write status and alerts through the adapter; review ambiguous failures before retrying."
+    ],
+    "decision": "Default-disabled production imports and crash-safe state reduce unintended execution. A dry run must also prohibit external Remedy mutations; this boundary remains a known blocker.",
+    "verification": "Five-ticket mock demo reported. Unit-test counts conflict across records (7 versus 17), so no exact aggregate is claimed. Real SAP/Remedy integration remains unverified."
+  },
+  {
+    "id": "remedy",
+    "kind": "AI & service design",
+    "title": "Email-to-ticket integration playbook",
+    "status": "Technical playbook",
+    "lead": "A production-minded Power Automate integration pattern for BMC Remedy.",
+    "proof": "Failure-aware integration design",
+    "chips": [
+      "Power Automate",
+      "BMC Remedy REST",
+      "Azure Key Vault",
+      "Postman"
+    ],
+    "flow": [
+      "Mailbox",
+      "Filter + dedupe",
+      "Authenticate",
+      "Ticket / work log",
+      "Alert + logout"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Email-based requests can produce duplicate tickets, loops and fragile authentication when connected to service management APIs."
+      ],
+      [
+        "Design & implementation",
+        "Defined prerequisite ownership, API validation, service-account authentication, secure inputs/outputs and secret storage. Filtered system senders, correlated incident-number replies to work logs and deduplicated by message ID. Designed retry, failure and final logout scopes."
+      ],
+      [
+        "Evidence & outcome",
+        "Reusable implementation runbook with failure cases, testing, rollout and native email-engine alternatives."
+      ],
+      [
+        "Validation boundary",
+        "This is a design and operational guide, not evidence of a live production integration."
+      ]
+    ],
+    "role": "Authored a reusable integration playbook for Power Automate and the Remedy REST API.",
+    "stageNotes": [
+      "Trigger from the designated mailbox; exclude system-generated senders.",
+      "Deduplicate by message ID and distinguish replies using an existing incident reference.",
+      "Validate the API in Postman first; use a service account, secure inputs/outputs and managed secret handling.",
+      "Create an incident for new mail or add a work log to the correlated ticket.",
+      "Use scoped failure handling, alerts and final logout; assess retry safety for non-idempotent operations."
+    ],
+    "decision": "Avoid treating every email as a new incident. Correlation and deduplication reduce loops; ambiguous create failures require special handling before retries.",
+    "verification": "Design/runbook, not production deployment evidence. A mock test should cover 401/403/400, timeout, duplicate email, reply handling and logout failure."
+  },
+  {
+    "id": "sso",
+    "kind": "Identity & security",
+    "title": "Enterprise identity & SSO engineering",
+    "status": "Implementation · documented",
+    "lead": "Protocol-level identity engineering and controlled application access automation.",
+    "proof": "Protocol-aware diagnostics",
+    "chips": [
+      "Entra ID",
+      "SAML 2.0",
+      "OIDC",
+      "OAuth 2.0",
+      "Microsoft Graph"
+    ],
+    "flow": [
+      "App initiation",
+      "IdP sign-in",
+      "Token validation",
+      "Account mapping",
+      "Review + audit"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Authentication failures may originate in the identity provider, application, browser, proxy, provisioning or account mapping."
+      ],
+      [
+        "Design & implementation",
+        "Worked with claims, app roles, certificates, MFA assurance, Conditional Access and federation metadata. Planned safe certificate rollover and recovery access. Built review-first Graph and PowerShell access assignment tooling."
+      ],
+      [
+        "Evidence & outcome",
+        "Documented troubleshooting and reusable access discovery/assignment workflows support secure onboarding and operational recovery."
+      ],
+      [
+        "Validation boundary",
+        "No customer configuration, identity records or certificates are included in public materials."
+      ]
+    ],
+    "role": "Implemented and diagnosed enterprise federation and created Graph/PowerShell access-assignment tooling.",
+    "stageNotes": [
+      "Identify whether sign-in begins at the service provider or the identity provider.",
+      "Use sign-in evidence to distinguish Conditional Access, MFA and authentication failures.",
+      "Review issuer, audience, claims, NameID, certificates and token validation.",
+      "Separate successful authentication from app-side provisioning, account linking and role assignment.",
+      "Export proposed access changes for approval and preserve assignment and rollover evidence."
+    ],
+    "decision": "A successful IdP sign-in is not proof of a usable application session. Preserve recovery access for certificate rollover and investigate provisioning separately from authentication.",
+    "verification": "Protocol-level cases and automation are documented; no user identities, customer configuration or certificate material disclosed. Publish a synthetic federation failure matrix."
+  },
+  {
+    "id": "dns",
+    "kind": "Automation",
+    "title": "Guarded DNS decommissioning",
+    "status": "Implementation · documented",
+    "lead": "Evidence-first inventory and safe removal workflows for Azure public DNS.",
+    "proof": "Discovery separated from deletion",
+    "chips": [
+      "Azure DNS",
+      "PowerShell",
+      "Azure Resource Manager",
+      "CSV"
+    ],
+    "flow": [
+      "Inventory",
+      "Export",
+      "Review",
+      "Approved execution",
+      "Evidence"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Bulk DNS removal risks deleting dependencies or losing the evidence needed for review and recovery."
+      ],
+      [
+        "Design & implementation",
+        "Created zone and record-set inventory, export and input-validation tooling. Separated discovery and destructive execution, preserved before-state evidence and scoped operations to approved lists."
+      ],
+      [
+        "Evidence & outcome",
+        "Reusable operating pattern for destructive cloud changes with audit and recovery planning."
+      ],
+      [
+        "Validation boundary",
+        "No live domain names or DNS inventories are disclosed; production deletion counts are not claimed."
+      ]
+    ],
+    "role": "Developed discovery, export and guarded-decommission tooling for Azure public DNS.",
+    "stageNotes": [
+      "Inventory zones and record sets within authorized subscriptions.",
+      "Export the before-state and preserve it for review and recovery planning.",
+      "Validate the approved target list against the inventory and exclude any unexpected zones or records.",
+      "Separate execution from discovery; require an approved scope before destructive operations.",
+      "Record success and failures, verify final state and retain the before-state evidence."
+    ],
+    "decision": "Deletion is intentionally separated from inventory. Before-state exports help recovery planning but are not a guarantee of instant rollback or restored external dependencies.",
+    "verification": "Reusable scripts and operational history are reported. No deletion count or production outage avoidance metric is claimed."
+  },
+  {
+    "id": "containers",
+    "kind": "Platform engineering",
+    "title": "Multi-component container operations",
+    "status": "Operational engineering",
+    "lead": "Application runtime delivery and troubleshooting across cloud environments.",
+    "proof": "API · worker · scheduler · migration",
+    "chips": [
+      "Azure Container Apps",
+      "ACR",
+      "Docker",
+      "GitHub Actions",
+      "Managed identity"
+    ],
+    "flow": [
+      "Build image",
+      "Registry",
+      "Deploy revision",
+      "Probe + diagnose",
+      "Promote"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Application releases can fail at image retrieval, ingress, target ports, DNS, secrets or revision health."
+      ],
+      [
+        "Design & implementation",
+        "Supported API, worker, scheduler and migration-job components. Used tagged images and federated CI/CD; investigated registry authentication, 503s, secret update failures and startup behavior."
+      ],
+      [
+        "Evidence & outcome",
+        "Documented development and UAT operations and production promotion design demonstrate practical cloud-runtime troubleshooting."
+      ],
+      [
+        "Validation boundary",
+        "Production rollout state is not independently established for every component."
+      ]
+    ],
+    "role": "Supported multi-component Azure Container Apps releases, runtime troubleshooting and environment promotion design.",
+    "stageNotes": [
+      "Build separately tagged images for API, worker, scheduler and migration jobs.",
+      "Verify image references, ACR authorization and the deployment identity.",
+      "Deploy revisions with environment-specific configuration and target ports.",
+      "Use logs, revision health, DNS and secret access to isolate startup or 503 failures.",
+      "Validate health before promotion; avoid assuming a healthy API proves worker and migration job health."
+    ],
+    "decision": "Independent components have distinct failure modes. Explicit image tags and per-component health checks make diagnosis and rollback more reliable.",
+    "verification": "Development/UAT work and promotion design are documented. Production status varies by component; no measured availability improvement is claimed."
+  },
+  {
+    "id": "data",
+    "kind": "Platform engineering",
+    "title": "Private data connectivity diagnostics",
+    "status": "Troubleshooting case study",
+    "lead": "Isolating gateway, identity, DNS and storage failures across analytics services.",
+    "proof": "Cross-layer root-cause analysis",
+    "chips": [
+      "Databricks",
+      "ADLS Gen2",
+      "Power BI Gateway",
+      "Private DNS",
+      "RBAC / ACLs"
+    ],
+    "flow": [
+      "Reproduce",
+      "Isolate layer",
+      "Inspect DNS",
+      "Check identity",
+      "Validate hypothesis"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "Desktop refresh succeeded while service or gateway refresh failed in a private analytics architecture."
+      ],
+      [
+        "Design & implementation",
+        "Separated warehouse connectivity from downstream storage access; analyzed gateway identity, DNS chains, private endpoints, storage firewalls, RBAC and ACLs. Used query history to avoid assigning blame to a component without evidence."
+      ],
+      [
+        "Evidence & outcome",
+        "Documented investigation demonstrates disciplined fault isolation across network, identity and data plane boundaries."
+      ],
+      [
+        "Validation boundary",
+        "Final resolution and business impact are not asserted without supporting evidence."
+      ]
+    ],
+    "role": "Investigated a cross-layer private analytics refresh failure using component isolation and diagnostic evidence.",
+    "stageNotes": [
+      "Compare working desktop refresh against failing service/gateway behavior.",
+      "Separate warehouse query execution from downstream storage access.",
+      "Check private-link DNS resolution, gateway routing and storage firewall rules.",
+      "Identify the effective gateway/warehouse identity and evaluate RBAC and ACLs.",
+      "Compare query history and network/authorization evidence before assigning a root cause."
+    ],
+    "decision": "Desktop success is not evidence of service-side connectivity. Identity, DNS and data-plane access must be tested independently.",
+    "verification": "Diagnostic history is documented; final remediation and business impact are not established. Present this as a fault-isolation case, not a resolved incident."
+  },
+  {
+    "id": "aws",
+    "kind": "Platform engineering",
+    "title": "AWS application platform exploration",
+    "status": "Local implementation · research",
+    "lead": "Full-stack application integration and evaluation of AWS deployment alternatives.",
+    "proof": "Local code + architecture research",
+    "chips": [
+      "TypeScript",
+      "Node.js",
+      "Cognito",
+      "DynamoDB",
+      "S3 / SES / SQS"
+    ],
+    "flow": [
+      "Web app",
+      "Authentication",
+      "Backend API",
+      "Data services",
+      "Hosting evaluation"
+    ],
+    "sections": [
+      [
+        "Problem",
+        "A web application required authentication, user verification and a suitable cloud hosting architecture."
+      ],
+      [
+        "Design & implementation",
+        "Worked on email and phone verification, social sign-in, Cognito flows and AWS backend integrations. Evaluated managed container and VM options with architecture and operating-cost considerations."
+      ],
+      [
+        "Evidence & outcome",
+        "Local code and architecture documentation demonstrate AWS application integration and migration planning."
+      ],
+      [
+        "Validation boundary",
+        "Repository history and end-to-end migration/deployment status are unverified. This is not presented as a completed production migration."
+      ]
+    ],
+    "role": "Developed local application components and evaluated AWS platform migration options.",
+    "stageNotes": [
+      "Build the TypeScript/Vite web client and authentication flow; keep browser-side validation separate from backend authorization.",
+      "Use Cognito for sign-in, email/phone verification and social-provider integration.",
+      "Connect the Node.js backend to application APIs and AWS services.",
+      "Use DynamoDB, S3, SES and SQS in the local architecture; verify each service boundary separately.",
+      "Compare App Runner, ECS Express Mode and Lightsail/container options for deployment and cost."
+    ],
+    "decision": "Managed container options reduce operational burden but must be evaluated against authentication, background work, cost and deployment needs.",
+    "verification": "Local implementation and architecture evaluation only. Repository history and complete deployed migration are unverified; do not claim production cutover."
+  }
+]

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Enterprise identity &amp; SSO engineering | Sanket Verma</title>
+  <meta name="description" content="Protocol-level identity engineering and controlled application access automation.">
+  <link rel="canonical" href="https://sanketverma.online/work/sso/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Enterprise identity &amp; SSO engineering | Sanket Verma">
+  <meta property="og:description" content="Protocol-level identity engineering and controlled application access automation.">
+  <meta property="og:url" content="https://sanketverma.online/work/sso/">
+  <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://sanketverma.online/assets/social-card.png">
+  <meta property="og:image:alt" content="Sanket Verma, Azure cloud and platform engineer">
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../../index.html" >
+        <span class="monogram" aria-hidden="true">SV</span><span>Sanket Verma</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html#work">Work</a>
+        <a href="../../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+<main id="main" tabindex="-1" class="case-page">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><span aria-current="page">Identity &amp; security</span></nav>
+      <div class="case-hero">
+        <div><p class="eyebrow">Implementation · documented</p>
+          <h1>Enterprise identity &amp; SSO engineering</h1>
+          <p class="case-intro">Protocol-level identity engineering and controlled application access automation.</p>
+
+        </div>
+        <div class="case-highlight"><p class="eyebrow">At a glance</p>
+          <strong>Protocol-aware diagnostics</strong><p>Project scope</p>
+          <ul class="tech-list" aria-label="Technologies"><li>Entra ID</li><li>SAML 2.0</li><li>OIDC</li><li>OAuth 2.0</li><li>Microsoft Graph</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="shell case-layout">
+      <div class="case-body">
+        <section class="case-block" id="contribution">
+          <h2>My contribution</h2><p>Implemented and diagnosed enterprise federation and created Graph/PowerShell access-assignment tooling.</p>
+
+          <h3>The problem</h3><p>Authentication failures may originate in the identity provider, application, browser, proxy, provisioning or account mapping.</p>
+        </section>
+        <section class="case-block" id="architecture">
+          <h2>Architecture and decisions</h2>
+          <p>Worked with claims, app roles, certificates, MFA assurance, Conditional Access and federation metadata. Planned safe certificate rollover and recovery access. Built review-first Graph and PowerShell access assignment tooling.</p>
+          <ol class="architecture"><li><h3>App initiation</h3><p>Identify whether sign-in begins at the service provider or the identity provider.</p></li>
+          <li><h3>IdP sign-in</h3><p>Use sign-in evidence to distinguish Conditional Access, MFA and authentication failures.</p></li>
+          <li><h3>Token validation</h3><p>Review issuer, audience, claims, NameID, certificates and token validation.</p></li>
+          <li><h3>Account mapping</h3><p>Separate successful authentication from app-side provisioning, account linking and role assignment.</p></li>
+          <li><h3>Review + audit</h3><p>Export proposed access changes for approval and preserve assignment and rollover evidence.</p></li></ol>
+          <div class="trade-off"><h3>Key trade-off</h3><p>A successful IdP sign-in is not proof of a usable application session. Preserve recovery access for certificate rollover and investigate provisioning separately from authentication.</p></div>
+        </section>
+
+        <section class="case-block" id="results">
+          <h2>Results and validation</h2>
+          <p>Documented troubleshooting and reusable access discovery/assignment workflows support secure onboarding and operational recovery.</p>
+          <p class="boundary">No customer configuration, identity records or certificates are included in public materials.</p>
+
+        </section>
+        <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
+          <a href="../../work/dns/index.html">Next case · Guarded DNS decommissioning <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <aside class="case-side"><nav aria-label="On this page">
+        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
+        <a href="#results">Results and validation</a>
+      </nav></aside>
+    </div>
+  </main>
+<footer class="site-footer" id="contact">
+    <div class="shell footer-inner">
+      <div><h2>Let’s talk Azure.</h2>
+      <p>For roles in cloud architecture, platform engineering, or identity and FinOps, reach me on LinkedIn.</p></div>
+      <div class="footer-links">
+        <a class="button primary" href="https://www.linkedin.com/in/sanket-verma-azure/">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/sanketverma9">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="shell footer-meta">
+      <span>Sanket Verma · The Engineering Chronicle</span>
+      <a href="../../chronicle/index.html">Cinematic edition and labs <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

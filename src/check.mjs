@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const root = new URL('../', import.meta.url);
+const projectData = JSON.parse(readFileSync(new URL('projects.json', import.meta.url), 'utf8'));
+const casePaths = projectData.map(project => 'work/' + project.id + '/index.html');
+const paths = ['index.html', ...casePaths];
+const html = new Map([...paths, 'chronicle/index.html'].map(path => [
+  new URL(path, root).pathname,
+  readFileSync(new URL(path, root), 'utf8'),
+]));
+const matches = (page, pattern) => [...page.matchAll(pattern)].map(match => match[1]);
+let links = 0;
+
+for (const path of paths) {
+  const pageUrl = new URL(path, root);
+  const page = html.get(pageUrl.pathname);
+  const ids = matches(page, /\bid="([^"]+)"/g);
+  assert.equal(new Set(ids).size, ids.length, 'Duplicate IDs in ' + path);
+  assert.equal((page.match(/<h1\b/g) ?? []).length, 1, 'Expected one H1 in ' + path);
+  for (const link of matches(page, /\b(?:href|src)="([^"]+)"/g)) {
+    if (/^[a-z]+:/i.test(link)) continue;
+    const destination = new URL(link, pageUrl);
+    assert.ok(destination.pathname.startsWith(root.pathname), path + ' links outside the site: ' + link);
+    assert.ok(existsSync(fileURLToPath(destination)), path + ' has a broken link: ' + link);
+    if (destination.hash && html.has(destination.pathname)) {
+      const target = html.get(destination.pathname);
+      const id = decodeURIComponent(destination.hash.slice(1));
+      assert.ok(matches(target, /\bid="([^"]+)"/g).includes(id),
+        path + ' has a broken anchor: ' + link);
+    }
+    links++;
+  }
+}
+
+const homepage = html.get(new URL('index.html', root).pathname);
+const linkedCases = matches(homepage, /href="(work\/[^"]+\/index\.html)" data-legacy-case/g);
+assert.deepEqual([...linkedCases].sort(), [...casePaths].sort(), 'Homepage must link to every case study.');
+
+const critical = ['index.html', 'assets/styles.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
+const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
+assert.ok(rawBytes < 55_000, 'Homepage HTML + CSS + JS exceed 55 KB.');
+
+const preview = readFileSync(new URL('assets/social-card.png', root));
+assert.equal(preview.readUInt32BE(16), 1200);
+assert.equal(preview.readUInt32BE(20), 630);
+console.log(paths.length + ' pages, ' + links + ' local links/assets, ' + rawBytes + ' raw homepage bytes.');

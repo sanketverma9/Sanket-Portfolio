@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>SAP transport import orchestration | Sanket Verma</title>
+  <meta name="description" content="A safety-focused automation core for approved SAP transport imports.">
+  <link rel="canonical" href="https://sanketverma.online/work/sap/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SAP transport import orchestration | Sanket Verma">
+  <meta property="og:description" content="A safety-focused automation core for approved SAP transport imports.">
+  <meta property="og:url" content="https://sanketverma.online/work/sap/">
+  <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://sanketverma.online/assets/social-card.png">
+  <meta property="og:image:alt" content="Sanket Verma, Azure cloud and platform engineer">
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../../index.html" >
+        <span class="monogram" aria-hidden="true">SV</span><span>Sanket Verma</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html#work">Work</a>
+        <a href="../../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+<main id="main" tabindex="-1" class="case-page">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><span aria-current="page">Automation</span></nav>
+      <div class="case-hero">
+        <div><p class="eyebrow">Mock-tested prototype</p>
+          <h1>SAP transport import orchestration</h1>
+          <p class="case-intro">A safety-focused automation core for approved SAP transport imports.</p>
+
+        </div>
+        <div class="case-highlight"><p class="eyebrow">At a glance</p>
+          <strong>5-ticket mock demo · reported</strong><p>Project scope</p>
+          <ul class="tech-list" aria-label="Technologies"><li>Python</li><li>PyRFC design</li><li>SQLite</li><li>Remedy REST</li><li>ABAP wrapper design</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="shell case-layout">
+      <div class="case-body">
+        <section class="case-block" id="contribution">
+          <h2>My contribution</h2><p>Built a Python orchestration core, mock adapters and operating documentation for approved transport imports.</p>
+
+          <h3>The problem</h3><p>Transport import procedures require approval, validation, explicit return-code handling and reliable audit state.</p>
+        </section>
+        <section class="case-block" id="architecture">
+          <h2>Architecture and decisions</h2>
+          <p>Designed an orchestrator that maps approved tickets to import requests, validates transport identifiers, persists crash-safe state, maps SOP return codes and sends alerts. SAP and service desk mock adapters enable local testing.</p>
+          <ol class="architecture"><li><h3>Approved ticket</h3><p>Consume a ticket in the approved import state using the integration contract.</p></li>
+          <li><h3>Validate</h3><p>Validate transport identifiers and intended target before attempting an import.</p></li>
+          <li><h3>Import adapter</h3><p>Call a mock SAP adapter locally; real RFC requires SDK, credentials and completed ABAP functions.</p></li>
+          <li><h3>Map return code</h3><p>Map SOP return codes to success, warning, failed or rejected; persist the result.</p></li>
+          <li><h3>Record result</h3><p>Write status and alerts through the adapter; review ambiguous failures before retrying.</p></li></ol>
+          <div class="trade-off"><h3>Key trade-off</h3><p>Default-disabled production imports and crash-safe state reduce unintended execution. A dry run must also prohibit external Remedy mutations; this boundary remains a known blocker.</p></div>
+        </section>
+
+        <section class="case-block" id="results">
+          <h2>Results and validation</h2>
+          <p>Local mock demonstration and unit tests are reported in the project records. Production imports are disabled by default.</p>
+          <p class="boundary">Real RFC execution, ABAP wrapper and Remedy integration are unverified. The dry-run path requires review to ensure it cannot update external tickets.</p>
+
+        </section>
+        <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
+          <a href="../../work/remedy/index.html">Next case · Email-to-ticket integration playbook <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <aside class="case-side"><nav aria-label="On this page">
+        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
+        <a href="#results">Results and validation</a>
+      </nav></aside>
+    </div>
+  </main>
+<footer class="site-footer" id="contact">
+    <div class="shell footer-inner">
+      <div><h2>Let’s talk Azure.</h2>
+      <p>For roles in cloud architecture, platform engineering, or identity and FinOps, reach me on LinkedIn.</p></div>
+      <div class="footer-links">
+        <a class="button primary" href="https://www.linkedin.com/in/sanket-verma-azure/">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/sanketverma9">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="shell footer-meta">
+      <span>Sanket Verma · The Engineering Chronicle</span>
+      <a href="../../chronicle/index.html">Cinematic edition and labs <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

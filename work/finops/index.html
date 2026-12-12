@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Azure cost reconciliation at scale | Sanket Verma</title>
+  <meta name="description" content="Built a FinOps platform for 60+ Azure subscriptions across seven business units.">
+  <link rel="canonical" href="https://sanketverma.online/work/finops/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Azure cost reconciliation at scale | Sanket Verma">
+  <meta property="og:description" content="Built a FinOps platform for 60+ Azure subscriptions across seven business units.">
+  <meta property="og:url" content="https://sanketverma.online/work/finops/">
+  <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://sanketverma.online/assets/social-card.png">
+  <meta property="og:image:alt" content="Sanket Verma, Azure cloud and platform engineer">
+
+  <script src="../../evidence/finops/reconcile.js" defer></script>
+  <script src="../../assets/proof.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../../index.html" >
+        <span class="monogram" aria-hidden="true">SV</span><span>Sanket Verma</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html#work">Work</a>
+        <a href="../../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+<main id="main" tabindex="-1" class="case-page">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><span aria-current="page">FinOps &amp; data</span></nav>
+      <div class="case-hero">
+        <div><p class="eyebrow">Production · project-reported</p>
+          <h1>Azure cost reconciliation at scale</h1>
+          <p class="case-intro">I built an Azure cost platform to give finance and engineering a consistent view of spend across 60+ subscriptions and seven business units. Scheduled exports and a versioned cache replaced live cost queries in the dashboard path.</p>
+          <a class="text-link" href="#evidence">Jump to the runnable example <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="case-highlight"><p class="eyebrow">Reported outcome</p>
+          <strong>20.9 s → 7.0 s</strong><p>One reported workflow · 60+ subscriptions · seven business units</p>
+          <ul class="tech-list" aria-label="Technologies"><li>React / TypeScript</li><li>FastAPI</li><li>Microsoft Fabric</li><li>Azure Cost Management</li><li>Entra ID</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="shell case-layout">
+      <div class="case-body">
+        <section class="case-block" id="contribution">
+          <h2>My contribution</h2><p>Designed and built the cost platform, spanning ingestion, financial models, APIs, UI and production troubleshooting.</p>
+          <h3>Why it mattered</h3><p>The team gained a common way to review actual and amortized spend, allocate costs by business unit, and investigate differences against source records.</p>
+          <h3>The problem</h3><p>Live cost queries produced throttling, slow responses and inconsistent totals. Finance and engineering needed one trustworthy view of actual and amortized spend.</p>
+        </section>
+        <section class="case-block" id="architecture">
+          <h2>Architecture and decisions</h2>
+          <p>Shifted to scheduled cost-export ingestion and medallion data layers. Defined ownership joins, cost-basis selection, reconciliation checks, idempotent loads and an API serving layer. A versioned, pre-warmed cache keeps the prior data available during refresh.</p>
+          <ol class="architecture"><li><h3>Cost exports</h3><p>Schedule Azure Cost Management exports rather than issuing financial queries on every dashboard load.</p></li>
+          <li><h3>Fabric ingestion</h3><p>Load dated partitions into Fabric; use per-day fingerprints and a run ledger to support repeatable processing.</p></li>
+          <li><h3>Reconciled models</h3><p>Normalize ownership and charges; keep actual and amortized cost distinct and reconcile each basis to its corresponding source.</p></li>
+          <li><h3>FastAPI + cache</h3><p>Serve read-optimized totals and drilldowns via FastAPI; warm a versioned cache before switching versions.</p></li>
+          <li><h3>Scoped dashboard</h3><p>Use Entra sign-in and business-unit-scoped authorization; preserve cost basis in filters and CSV exports.</p></li></ol>
+          <div class="trade-off"><h3>Key trade-off</h3><p>Scheduled exports trade immediate freshness for lower API pressure and reproducibility. Versioned cache publication avoids serving partially refreshed data. Actual and amortized totals must never be combined.</p></div>
+        </section>
+        <section class="case-block" id="evidence">
+    <h2>Reproduce the reconciliation check</h2>
+    <p>Compare row IDs and integer cent amounts independently of the total. The same reference code runs both this example and the downloadable tests.</p>
+    <div class="proof-panel" data-ledger-proof>
+    <div class="proof-header">
+      <p class="eyebrow">FinOps · Synthetic ledger</p>
+      <h3>When $0 variance still fails</h3>
+      <p data-proof-description>Two amounts changed in opposite directions. The total still matches.</p>
+    </div>
+    <table class="proof-table">
+      <caption class="sr-only">Example source and ingested charges</caption>
+      <thead><tr><th scope="col">Charge ID</th><th scope="col">Source</th><th scope="col">Ingested</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">AZ-101</th><td>$125.00</td><td data-observed="0" data-changed="true">$150.00</td></tr>
+        <tr><th scope="row">AZ-102</th><td>$75.00</td><td data-observed="1" data-changed="true">$50.00</td></tr>
+        <tr data-duplicate-row hidden><th scope="row">AZ-101 (copy)</th><td>—</td><td>$125.00</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>$200.00</td><td data-observed-total>$200.00</td></tr></tfoot>
+    </table>
+    <div class="proof-readout" aria-live="polite" aria-atomic="true">
+      <div><span>Monetary variance</span><strong data-variance>$0.00</strong></div>
+      <div><span>Record integrity</span><strong data-proof-result data-matched="false">FAILED · 2 amounts changed</strong></div>
+    </div>
+    <div class="proof-controls" role="group" aria-label="Ledger examples">
+      <button type="button" data-example="offset" aria-pressed="true" hidden>Offsetting changes</button>
+      <button type="button" data-example="duplicate" aria-pressed="false" hidden>Duplicate charge</button>
+      <button type="button" data-example="match" aria-pressed="false" hidden>Clean ledger</button>
+    </div>
+
+  </div>
+    <div class="artifact"><h3>Reference implementation</h3>
+      <p>Run the example and its six tests with Node.js. They cover offsetting changes, duplicates, missing and unexpected records, signed amounts, invalid inputs, and order independence.</p>
+      <pre><code>node reconcile.js
+node --test reconcile.test.js</code></pre>
+      <div class="actions">
+        <a class="button secondary" download href="../../evidence/finops/reconcile.js">Download source <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" download href="../../evidence/finops/reconcile.test.js">Download tests <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="small">This independently written example uses two fictional charges. It verifies a reconciliation invariant. Production timings and coverage are reported separately below.</p>
+    </div>
+  </section>
+        <section class="case-block" id="results">
+          <h2>Results and validation</h2>
+          <p>Project records report that one workflow went from 20.9 to 7.0 seconds, a 66.5% reduction in elapsed time. They also report 71 backend tests and 26 live reconciliation checks. The records available for this portfolio do not specify the benchmark workload or sample size.</p>
+          <p class="boundary">Reported production use and metrics come from project records, not an independent audit. Exact financial data and source code are not public.</p>
+          <a class="text-link" href="../../chronicle/index.html#lab-fin">Open the full FinOps lab <span aria-hidden="true">↗</span></a>
+        </section>
+        <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
+          <a href="../../work/delivery/index.html">Next case · Repeatable Azure infrastructure delivery <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <aside class="case-side"><nav aria-label="On this page">
+        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
+        <a href="#evidence">Runnable example</a><a href="#results">Results and validation</a>
+      </nav></aside>
+    </div>
+  </main>
+<footer class="site-footer" id="contact">
+    <div class="shell footer-inner">
+      <div><h2>Let’s talk Azure.</h2>
+      <p>For roles in cloud architecture, platform engineering, or identity and FinOps, reach me on LinkedIn.</p></div>
+      <div class="footer-links">
+        <a class="button primary" href="https://www.linkedin.com/in/sanket-verma-azure/">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/sanketverma9">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="shell footer-meta">
+      <span>Sanket Verma · The Engineering Chronicle</span>
+      <a href="../../chronicle/index.html">Cinematic edition and labs <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

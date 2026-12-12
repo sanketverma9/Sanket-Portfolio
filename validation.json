@@ -1,0 +1,459 @@
+{
+  "passed": 84,
+  "total": 84,
+  "method": "Chromium Playwright set_content, no network; not a live-host test",
+  "checks": [
+    {
+      "test": "1440px no overflow",
+      "passed": true,
+      "detail": {
+        "bodyWidth": 1440,
+        "viewport": 1440,
+        "cta": 696.451171875,
+        "headline": "Cloud platforms.\nBuilt for scale.",
+        "dups": []
+      }
+    },
+    {
+      "test": "1440px CTA visible",
+      "passed": true,
+      "detail": 696
+    },
+    {
+      "test": "1440px unique IDs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "1440px no runtime errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "1440px professional overview reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "1440px brief opens FinOps case",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "1440px dossier no overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case finops: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case finops: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case identity: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case identity: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case itsm: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case itsm: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case toolkit: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case toolkit: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case snapshot: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case snapshot: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case delivery: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case delivery: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case sap: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case sap: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case remedy: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case remedy: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case sso: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case sso: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case dns: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case dns: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case containers: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case containers: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case data: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case data: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case aws: opens and has complete architecture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "case aws: distinct stage notes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "FinOps basis toggle",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "FinOps duplicate integrity fails",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "FinOps duplicate restore",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "FinOps missing integrity fails",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "FinOps missing restore",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "FinOps offset integrity fails",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Offsetting errors: exact zero monetary variance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Offsetting errors: visualization reports failed integrity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "FinOps offset restore",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Identity requires review",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Identity approval",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Identity stale plan blocks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Identity Owner blocked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ITSM threshold 59",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ITSM threshold 60",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ITSM threshold 84",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ITSM threshold 85",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ITSM unknown triage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "desktop all interactions no errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "1024px no overflow",
+      "passed": true,
+      "detail": {
+        "bodyWidth": 1024,
+        "viewport": 1024,
+        "cta": 569.3698120117188,
+        "headline": "Cloud platforms.\nBuilt for scale.",
+        "dups": []
+      }
+    },
+    {
+      "test": "1024px CTA visible",
+      "passed": true,
+      "detail": 569
+    },
+    {
+      "test": "1024px unique IDs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "1024px no runtime errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "1024px professional overview reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "1024px brief opens FinOps case",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "1024px dossier no overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "768px no overflow",
+      "passed": true,
+      "detail": {
+        "bodyWidth": 768,
+        "viewport": 768,
+        "cta": 686.7601928710938,
+        "headline": "Cloud platforms.\nBuilt for scale.",
+        "dups": []
+      }
+    },
+    {
+      "test": "768px CTA visible",
+      "passed": true,
+      "detail": 687
+    },
+    {
+      "test": "768px unique IDs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "768px no runtime errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "768px professional overview reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "768px brief opens FinOps case",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "768px dossier no overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "390px no overflow",
+      "passed": true,
+      "detail": {
+        "bodyWidth": 390,
+        "viewport": 390,
+        "cta": 704.031494140625,
+        "headline": "Cloud platforms.\nBuilt for scale.",
+        "dups": []
+      }
+    },
+    {
+      "test": "390px CTA visible",
+      "passed": true,
+      "detail": 704
+    },
+    {
+      "test": "390px unique IDs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "390px no runtime errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "390px professional overview reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "390px brief opens FinOps case",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "390px dossier no overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "320px no overflow",
+      "passed": true,
+      "detail": {
+        "bodyWidth": 320,
+        "viewport": 320,
+        "cta": 450.953125,
+        "headline": "Cloud platforms.\nBuilt for scale.",
+        "dups": []
+      }
+    },
+    {
+      "test": "320px CTA visible",
+      "passed": true,
+      "detail": 451
+    },
+    {
+      "test": "320px unique IDs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "320px no runtime errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "320px timeline within viewport",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "320px professional overview reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "320px brief opens FinOps case",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "320px dossier no overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "reduced motion scrub disabled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "reduced motion static canvas renders",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "reduced motion no runtime errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "candidate_sha256": "8b822c7aedfbcd98d2a5edac4ae5574cbf441e52489f0016823ba7c3addc2248",
+  "baseline_git_blob_sha1": "2823227f4866ea319b50bd5ac8c11d70e29f1416"
+}

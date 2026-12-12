@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Email-to-ticket integration playbook | Sanket Verma</title>
+  <meta name="description" content="A production-minded Power Automate integration pattern for BMC Remedy.">
+  <link rel="canonical" href="https://sanketverma.online/work/remedy/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Email-to-ticket integration playbook | Sanket Verma">
+  <meta property="og:description" content="A production-minded Power Automate integration pattern for BMC Remedy.">
+  <meta property="og:url" content="https://sanketverma.online/work/remedy/">
+  <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://sanketverma.online/assets/social-card.png">
+  <meta property="og:image:alt" content="Sanket Verma, Azure cloud and platform engineer">
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../../index.html" >
+        <span class="monogram" aria-hidden="true">SV</span><span>Sanket Verma</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html#work">Work</a>
+        <a href="../../index.html#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+<main id="main" tabindex="-1" class="case-page">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html#work">Selected work</a>
+        <span aria-hidden="true">/</span><span aria-current="page">AI &amp; service design</span></nav>
+      <div class="case-hero">
+        <div><p class="eyebrow">Technical playbook</p>
+          <h1>Email-to-ticket integration playbook</h1>
+          <p class="case-intro">A production-minded Power Automate integration pattern for BMC Remedy.</p>
+
+        </div>
+        <div class="case-highlight"><p class="eyebrow">At a glance</p>
+          <strong>Failure-aware integration design</strong><p>Project scope</p>
+          <ul class="tech-list" aria-label="Technologies"><li>Power Automate</li><li>BMC Remedy REST</li><li>Azure Key Vault</li><li>Postman</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="shell case-layout">
+      <div class="case-body">
+        <section class="case-block" id="contribution">
+          <h2>My contribution</h2><p>Authored a reusable integration playbook for Power Automate and the Remedy REST API.</p>
+
+          <h3>The problem</h3><p>Email-based requests can produce duplicate tickets, loops and fragile authentication when connected to service management APIs.</p>
+        </section>
+        <section class="case-block" id="architecture">
+          <h2>Architecture and decisions</h2>
+          <p>Defined prerequisite ownership, API validation, service-account authentication, secure inputs/outputs and secret storage. Filtered system senders, correlated incident-number replies to work logs and deduplicated by message ID. Designed retry, failure and final logout scopes.</p>
+          <ol class="architecture"><li><h3>Mailbox</h3><p>Trigger from the designated mailbox; exclude system-generated senders.</p></li>
+          <li><h3>Filter + dedupe</h3><p>Deduplicate by message ID and distinguish replies using an existing incident reference.</p></li>
+          <li><h3>Authenticate</h3><p>Validate the API in Postman first; use a service account, secure inputs/outputs and managed secret handling.</p></li>
+          <li><h3>Ticket / work log</h3><p>Create an incident for new mail or add a work log to the correlated ticket.</p></li>
+          <li><h3>Alert + logout</h3><p>Use scoped failure handling, alerts and final logout; assess retry safety for non-idempotent operations.</p></li></ol>
+          <div class="trade-off"><h3>Key trade-off</h3><p>Avoid treating every email as a new incident. Correlation and deduplication reduce loops; ambiguous create failures require special handling before retries.</p></div>
+        </section>
+
+        <section class="case-block" id="results">
+          <h2>Results and validation</h2>
+          <p>Reusable implementation runbook with failure cases, testing, rollout and native email-engine alternatives.</p>
+          <p class="boundary">This is a design and operational guide, not evidence of a live production integration.</p>
+
+        </section>
+        <div class="next-case"><a href="../../index.html#archive">Browse all case studies</a>
+          <a href="../../work/sso/index.html">Next case · Enterprise identity &amp; SSO engineering <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <aside class="case-side"><nav aria-label="On this page">
+        <a href="#contribution">My contribution</a><a href="#architecture">Architecture and decisions</a>
+        <a href="#results">Results and validation</a>
+      </nav></aside>
+    </div>
+  </main>
+<footer class="site-footer" id="contact">
+    <div class="shell footer-inner">
+      <div><h2>Let’s talk Azure.</h2>
+      <p>For roles in cloud architecture, platform engineering, or identity and FinOps, reach me on LinkedIn.</p></div>
+      <div class="footer-links">
+        <a class="button primary" href="https://www.linkedin.com/in/sanket-verma-azure/">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/sanketverma9">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="shell footer-meta">
+      <span>Sanket Verma · The Engineering Chronicle</span>
+      <a href="../../chronicle/index.html">Cinematic edition and labs <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
