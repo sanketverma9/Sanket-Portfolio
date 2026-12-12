@@ -1,0 +1,41 @@
+{
+  "runtime": "Node 24.16.0",
+  "platform": "win32 x64",
+  "warmups": 5,
+  "repetitions": 31,
+  "results": [
+    {
+      "recordsPerLedger": 1000,
+      "aggregate": {
+        "medianMs": 0.026,
+        "p95Ms": 0.144
+      },
+      "record": {
+        "medianMs": 0.385,
+        "p95Ms": 0.907
+      }
+    },
+    {
+      "recordsPerLedger": 10000,
+      "aggregate": {
+        "medianMs": 0.05,
+        "p95Ms": 0.062
+      },
+      "record": {
+        "medianMs": 3.312,
+        "p95Ms": 6.58
+      }
+    },
+    {
+      "recordsPerLedger": 50000,
+      "aggregate": {
+        "medianMs": 0.428,
+        "p95Ms": 0.635
+      },
+      "record": {
+        "medianMs": 61.731,
+        "p95Ms": 104.65
+      }
+    }
+  ]
+}

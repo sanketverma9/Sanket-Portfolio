@@ -8,6 +8,7 @@ Open `index.html` to review the portfolio or `chronicle/index.html` to explore t
 node src/build.mjs
 node src/check.mjs
 node --test evidence/finops/reconcile.test.js evidence/chronicle/models.test.js
+node evidence/finops/benchmark.js
 ```
 
 Edit `src/projects.json` for project records, `src/research.mjs` for research framing, or `src/chronicle.html` for the Chronicle, then rebuild. `assets/social-card.png` was rendered at 1200 × 630 from `src/social-preview.html`. Update that preview and raster together when the headline or featured result changes.

@@ -38,6 +38,12 @@ with sync_playwright() as playwright:
             page.locator(f'[data-confidence="{confidence}"]').click()
             assert page.locator("#route-verdict").inner_text() == verdict
         assert not faults, faults
+        page.goto((ROOT / "index.html").as_uri())
+        for section in ("work", "experience", "evidence"):
+            page.locator(f'.header-inner a[href="#{section}"]').click()
+            page.wait_for_url(f"**/index.html#{section}")
+            assert page.locator(f"#{section}").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
         page.close()
 
     page = browser.new_page(viewport={"width": 390, "height": 844}, java_script_enabled=False)

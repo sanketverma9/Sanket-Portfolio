@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { studies } from './research.mjs';
 
 const projects = JSON.parse(readFileSync(new URL('./projects.json', import.meta.url), 'utf8'));
+const benchmark = JSON.parse(readFileSync(new URL('../evidence/finops/benchmark-results.json', import.meta.url), 'utf8'));
 const homepage = 'https://sanketverma.online/';
 const linkedIn = 'https://www.linkedin.com/in/sanket-verma-azure/';
 const github = 'https://github.com/sanketverma9';
@@ -69,6 +70,7 @@ function header(prefix, overview) {
       </a>
       <nav aria-label="Main navigation">
         <a href="${overview ? '' : prefix + 'index.html'}#work">Work</a>
+        <a href="${overview ? '' : prefix + 'index.html'}#evidence">Evidence</a>
         <a href="${overview ? '' : prefix + 'index.html'}#experience">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -178,19 +180,45 @@ function archiveRow(id) {
 }
 
 const homeDescription = 'Sanket Verma builds secure Azure platforms, repeatable cloud delivery, and FinOps and identity systems. Explore engineering case studies and runnable evidence.';
+const reviewBrief = `<aside class="review-brief" aria-labelledby="review-heading">
+    <div class="review-heading"><h2 id="review-heading">Engineering at a glance</h2>
+      <a href="chronicle/index.html">Open the Chronicle ${arrow}</a></div>
+    <dl>
+      <div><dt>Operating scope</dt><dd><a href="#experience">60+ Azure subscriptions <small>Across seven business units</small></a></dd></div>
+      <div><dt>Reported outcome</dt><dd><a href="${caseFile('finops')}#results">20.9 s → 7.0 s <small>One FinOps workflow</small></a></dd></div>
+      <div><dt>Technical evidence</dt><dd><a href="#evidence">Methods, experiments, and limits <small>FinOps, Terraform delivery, and access governance</small></a></dd></div>
+    </dl>
+  </aside>`;
+
+const engineeringEvidence = `<section class="evidence-section" id="evidence" aria-labelledby="evidence-title">
+    <div class="shell">
+      <div class="section-title"><h2 id="evidence-title">Architecture and evidence</h2></div>
+      <div class="evidence-grid">
+        <div>
+          <p class="evidence-intro">Follow the engineering decision into the method, the artifact, and the limits of what it demonstrates.</p>
+          <ul class="evidence-paths">
+            <li><a href="${caseFile('finops')}#benchmark"><strong>Can the ledger be trusted?</strong> ${arrow}<small>Run the synthetic benchmark and compare totals with record-level checks.</small></a></li>
+            <li><a href="${caseFile('delivery')}#architecture"><strong>How does deployment authenticate?</strong> ${arrow}<small>Inspect OIDC federation, Terraform boundaries, and what was verified in UAT.</small></a></li>
+            <li><a href="${caseFile('identity')}#evidence"><strong>What makes an approval valid?</strong> ${arrow}<small>Reproduce a stale approval and see why execution is denied.</small></a></li>
+          </ul>
+        </div>
+        ${ledgerProof('')}
+      </div>
+    </div>
+  </section>`;
+
 const home = `<main id="main" tabindex="-1">
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">Azure cloud &amp;<br class="hero-break"> platform engineer</h1>
-      <p class="hero-description">I build secure cloud platforms, automate infrastructure delivery, and make Azure spending and access changes easier to verify.</p>
-      <p class="hero-context">Cloud Engineer at Godrej Industries Group <span aria-hidden="true">·</span> 60+ Azure subscriptions across seven business units</p>
-      <p class="hero-outcome"><a href="${caseFile('finops')}">20.9 s → 7.0 s</a> on one reported FinOps workflow</p>
+      <p class="hero-description">I build secure Azure platforms, automate delivery, and make cloud costs and access changes easier to verify.</p>
+      <p class="hero-context">Cloud Engineer at Godrej Industries Group</p>
       <div class="actions">
         <a class="button primary" href="#work">View selected work <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="${linkedIn}">LinkedIn ${arrow}</a>
       </div>
     </div>
-    ${ledgerProof('')}
+    ${reviewBrief}
   </section>
 
   <section class="shell selected" id="work" aria-labelledby="work-title">
@@ -198,6 +226,8 @@ const home = `<main id="main" tabindex="-1">
       <a class="text-link" href="#archive">All 13 case studies <span aria-hidden="true">↓</span></a></div>
     <div class="card-grid">${Object.keys(featured).map(card).join('\n    ')}</div>
   </section>
+
+  ${engineeringEvidence}
 
   <section class="experience-band" id="experience" aria-labelledby="experience-title">
     <div class="shell experience-grid">
@@ -241,6 +271,26 @@ node --test reconcile.test.js</code></pre>
         <a class="button secondary" download href="../../evidence/finops/reconcile.test.js">Download tests <span aria-hidden="true">↓</span></a>
       </div>
       <p class="small">This independently written example uses two fictional charges. It verifies a reconciliation invariant. Production timings and coverage are reported separately below.</p>
+    </div>
+    <div class="artifact" id="benchmark">
+      <h3>Reproducible synthetic benchmark</h3>
+      <p>Two offsetting charge changes leave $0 variance. Record reconciliation detects both errors in every run.</p>
+      <table class="research-table benchmark-table">
+        <caption>Elapsed time per check in milliseconds. One sample run, with synthetic inputs.</caption>
+        <thead><tr><th scope="col">Rows per ledger</th><th scope="col">Totals only<br>Median / p95</th><th scope="col">Record check<br>Median / p95</th></tr></thead>
+        <tbody>${benchmark.results.map(row => `<tr><th scope="row">${row.recordsPerLedger.toLocaleString('en-US')}</th><td>${row.aggregate.medianMs.toFixed(3)} / ${row.aggregate.p95Ms.toFixed(3)}</td><td>${row.record.medianMs.toFixed(3)} / ${row.record.p95Ms.toFixed(3)}</td></tr>`).join('')}</tbody>
+      </table>
+      <details class="benchmark-method">
+        <summary>Benchmark method and limits</summary>
+        <p>${escape(benchmark.runtime)} · ${escape(benchmark.platform)} · ${benchmark.warmups} warm-ups and ${benchmark.repetitions} timed runs per size. Inputs are created before timing. Run order alternates. The 95th percentile uses the nearest rank, and timings include runtime and operating-system noise.</p>
+        <p>This measures the trade-off between two checks on synthetic data. It does not reproduce the reported 20.9 s → 7.0 s production workflow.</p>
+      </details>
+      <pre><code>node benchmark.js</code></pre>
+      <p class="small">Save the benchmark and reconciler in the same folder. Timings vary across machines.</p>
+      <div class="actions">
+        <a class="button secondary" download href="../../evidence/finops/benchmark.js">Download benchmark ↓</a>
+        <a class="button secondary" download href="../../evidence/finops/benchmark-results.json">Download sample results ↓</a>
+      </div>
     </div>
   </section>`,
   identity: `<section class="case-block" id="evidence">

@@ -16,7 +16,6 @@ function followExistingLink() {
     '#finops-chapter': 'chronicle/index.html#finops-chapter',
     '#identity-chapter': 'chronicle/index.html#identity-chapter',
     '#ai-chapter': 'chronicle/index.html#ai-chapter',
-    '#evidence': '#work',
     '#library': '#archive',
     '#lab-fin': 'chronicle/index.html#lab-fin',
     '#lab-id': 'chronicle/index.html#lab-id',

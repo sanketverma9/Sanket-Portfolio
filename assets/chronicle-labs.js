@@ -9,7 +9,9 @@
   function setResult(panel, verdict, detail, tone, notify = true) {
     $(panel + '-verdict').textContent = verdict;
     $(panel + '-detail').textContent = detail;
-    $(panel + '-verdict').closest('.result').dataset.tone = tone;
+    const result = $(panel + '-verdict').closest('.result');
+    result.dataset.tone = tone;
+    result.closest('.chapter').dataset.experiment = tone;
     if (notify) document.dispatchEvent(new CustomEvent('experiment-change', { detail: tone }));
   }
 

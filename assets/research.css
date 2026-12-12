@@ -28,6 +28,9 @@
 .research-table thead { background:#efe8df; }
 .research-table thead th { color:var(--ink);font-size:.83rem; }
 .research-table tbody th { font-weight:650; }
+.benchmark-method { margin-top:.85rem;padding-top:.5rem;border-top:1px solid var(--line);font-size:.85rem; }
+.benchmark-method summary { cursor:pointer;font-weight:680;color:var(--accent); }
+.benchmark-method summary:focus-visible { outline-offset:3px; }
 .artifact-link { margin-left:.65rem; }
 @media(max-width:890px){.paper .case-layout{grid-template-columns:1fr}.paper .case-side{display:none}}
 @media(max-width:420px){

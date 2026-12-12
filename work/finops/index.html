@@ -31,6 +31,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="../../index.html#work">Work</a>
+        <a href="../../index.html#evidence">Evidence</a>
         <a href="../../index.html#experience">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -121,6 +122,26 @@ node --test reconcile.test.js</code></pre>
         <a class="button secondary" download href="../../evidence/finops/reconcile.test.js">Download tests <span aria-hidden="true">↓</span></a>
       </div>
       <p class="small">This independently written example uses two fictional charges. It verifies a reconciliation invariant. Production timings and coverage are reported separately below.</p>
+    </div>
+    <div class="artifact" id="benchmark">
+      <h3>Reproducible synthetic benchmark</h3>
+      <p>Two offsetting charge changes leave $0 variance. Record reconciliation detects both errors in every run.</p>
+      <table class="research-table benchmark-table">
+        <caption>Elapsed time per check in milliseconds. One sample run, with synthetic inputs.</caption>
+        <thead><tr><th scope="col">Rows per ledger</th><th scope="col">Totals only<br>Median / p95</th><th scope="col">Record check<br>Median / p95</th></tr></thead>
+        <tbody><tr><th scope="row">1,000</th><td>0.026 / 0.144</td><td>0.385 / 0.907</td></tr><tr><th scope="row">10,000</th><td>0.050 / 0.062</td><td>3.312 / 6.580</td></tr><tr><th scope="row">50,000</th><td>0.428 / 0.635</td><td>61.731 / 104.650</td></tr></tbody>
+      </table>
+      <details class="benchmark-method">
+        <summary>Benchmark method and limits</summary>
+        <p>Node 24.16.0 · win32 x64 · 5 warm-ups and 31 timed runs per size. Inputs are created before timing. Run order alternates. The 95th percentile uses the nearest rank, and timings include runtime and operating-system noise.</p>
+        <p>This measures the trade-off between two checks on synthetic data. It does not reproduce the reported 20.9 s → 7.0 s production workflow.</p>
+      </details>
+      <pre><code>node benchmark.js</code></pre>
+      <p class="small">Save the benchmark and reconciler in the same folder. Timings vary across machines.</p>
+      <div class="actions">
+        <a class="button secondary" download href="../../evidence/finops/benchmark.js">Download benchmark ↓</a>
+        <a class="button secondary" download href="../../evidence/finops/benchmark-results.json">Download sample results ↓</a>
+      </div>
     </div>
   </section>
         <section class="case-block" id="limitations">

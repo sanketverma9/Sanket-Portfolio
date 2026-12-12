@@ -36,9 +36,14 @@
         <p class="hero-deck">A balanced ledger, an approved request, and a confident prediction can all hide a failure. Three studies reveal what each system has to prove before it can act.</p>
         <div class="actions"><a class="button primary" href="#systems">Explore the studies <span aria-hidden="true">↓</span></a><a class="text-link" href="#lab-fin">Run the first experiment <span aria-hidden="true">↗</span></a></div>
       </div>
-      <div class="opening-caption" aria-hidden="true">
-        <span>Financial integrity</span><span>Access control</span><span>Decision routing</span>
-      </div>
+      <figure class="cloud-map">
+        <figcaption><span class="map-mark" aria-hidden="true"></span> Engineering systems map</figcaption>
+        <ul class="cloud-lanes">
+          <li><a href="#finops-chapter"><strong>Cloud financial data</strong><span class="lane-nodes"><span>Azure Cost Management</span><span>Fabric</span><span>FastAPI</span></span></a></li>
+          <li><a href="#identity-chapter"><strong>Access control</strong><span class="lane-nodes"><span>Microsoft Entra ID</span><span>Review gate</span><span>Scoped executor</span></span></a></li>
+          <li><a href="#ai-chapter"><strong>Service operations</strong><span class="lane-nodes"><span>Classifier</span><span>Catalog policy</span><span>Service queue</span></span></a></li>
+        </ul>
+      </figure>
     </section>
 
     <section class="scene interlude frame" id="systems" data-scene="0.55" aria-labelledby="systems-title">
@@ -54,7 +59,7 @@
       </div>
     </section>
 
-    <section class="scene chapter frame ledger" id="finops-chapter" data-scene="1" aria-labelledby="fin-title">
+    <section class="scene chapter frame ledger" id="finops-chapter" data-scene="1" data-experiment="fail" aria-labelledby="fin-title">
       <div class="chapter-intro">
         <p class="kicker"><span>01</span> Financial integrity</p>
         <h2 id="fin-title">The total <em>balances.</em><br>The ledger fails.</h2>
@@ -237,7 +242,7 @@ if (typeof module !== &#39;undefined&#39; &amp;&amp; module.exports) {
       </section>
     </section>
 
-    <section class="scene chapter frame routing" id="ai-chapter" data-scene="3" aria-labelledby="routing-title">
+    <section class="scene chapter frame routing" id="ai-chapter" data-scene="3" data-experiment="pass" aria-labelledby="routing-title">
       <div class="chapter-intro">
         <p class="kicker"><span>03</span> Decision routing</p>
         <h2 id="routing-title">Confidence is<br><em>one signal.</em></h2>
