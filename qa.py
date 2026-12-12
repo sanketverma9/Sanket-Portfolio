@@ -16,6 +16,14 @@ with sync_playwright() as playwright:
         page.goto((ROOT / "chronicle" / "index.html").as_uri())
         assert page.locator("html").get_attribute("data-motion") == "off"
         assert page.evaluate("document.documentElement.scrollWidth") <= width
+        current_url = page.url
+        for panel in ("lab-fin", "lab-id", "lab-ai"):
+            details = page.locator(f"#{panel} .lab-source")
+            details.locator("summary").click()
+            assert details.locator("pre").is_visible()
+            assert details.locator("a[download]").count() == 2
+            assert page.url == current_url
+            details.locator("summary").click()
         page.locator('[data-ledger="replace"]').click()
         assert page.locator("#ledger-variance").inner_text() == "$0.00"
         assert page.locator("#ledger-verdict").inner_text() == "Failed"

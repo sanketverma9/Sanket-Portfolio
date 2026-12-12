@@ -12,6 +12,7 @@ const featured = {
     summary: 'Built a FinOps platform for 60+ Azure subscriptions across seven business units.',
     result: '20.9 s → 7.0 s',
     resultLabel: 'One reported workflow',
+    inspection: ['Reproduce the reconciliation check', 'evidence'],
     overview: 'I built an Azure cost platform to give finance and engineering a consistent view of spend across 60+ subscriptions and seven business units. Scheduled exports and a versioned cache replaced live cost queries in the dashboard path.',
     why: 'The team gained a common way to review actual and amortized spend, allocate costs by business unit, and investigate differences against source records.',
   },
@@ -21,6 +22,7 @@ const featured = {
     summary: 'Improved shared Terraform delivery and diagnosed private network and container startup issues.',
     result: 'OIDC + Terraform',
     resultLabel: 'Federated Azure deployments',
+    inspection: ['Inspect the deployment architecture', 'architecture'],
     overview: 'I contributed to shared Terraform and GitHub Actions delivery patterns for Azure workloads. My work included UAT provisioning, workload identity federation, private endpoints, and troubleshooting DNS and container startup.',
     why: 'Federated CI uses short-lived Azure credentials. Reusable modules and explicit health checks make infrastructure changes easier to review and diagnose.',
   },
@@ -30,6 +32,7 @@ const featured = {
     summary: 'Built an access workflow that binds approval to an exact plan and checks it again before execution.',
     result: 'Plan → approve → verify',
     resultLabel: 'Separate execution identity',
+    inspection: ['Test a stale access approval', 'evidence'],
     overview: 'I built the request, planning, and execution components for an Azure and Entra access workflow. Approval applies to a scoped plan. Before a separate executor acts, it checks that the plan and target are still valid.',
     why: 'An approval can become stale as soon as the request or environment changes. Binding approval to a plan and rechecking before execution makes the decision auditable.',
   },
@@ -163,6 +166,7 @@ function card(id) {
     <h3><a href="${caseFile(id)}" data-legacy-case>${escape(item.title)} ${arrow}</a></h3>
     <p>${escape(item.summary)}</p>
     <div class="card-proof"><strong>${escape(item.result)}</strong><span>${escape(item.resultLabel)}</span></div>
+    <a class="card-evidence" href="${caseFile(id)}#${item.inspection[1]}">${escape(item.inspection[0])} ${arrow}</a>
   </article>`;
 }
 
@@ -380,8 +384,11 @@ for (const project of projects) {
     scripts: project.id === 'finops' ? proofScripts : [],
   }));
 }
+const embeddedSource = file => escape(readFileSync(new URL(file, root), 'utf8').trimEnd());
 write('chronicle/index.html', readFileSync(new URL('chronicle.html', import.meta.url), 'utf8')
-  .replace('%%CASE_IDS%%', ids.join(' ')));
+  .replace('%%CASE_IDS%%', ids.join(' '))
+  .replace('%%RECONCILE_SOURCE%%', () => embeddedSource('evidence/finops/reconcile.js'))
+  .replaceAll('%%MODEL_SOURCE%%', () => embeddedSource('evidence/chronicle/models.js')));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   ['', ...projects.map(({ id }) => casePath(id)), 'chronicle/'].map(path => '  <url><loc>' + homepage + path + '</loc></url>').join('\n') +
   '\n</urlset>\n');

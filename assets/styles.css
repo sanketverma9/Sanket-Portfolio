@@ -228,6 +228,7 @@ button { font: inherit; cursor: pointer; }
 .card-proof strong, .card-proof span { display: block; }
 .card-proof strong { color: var(--accent); font-size: 1.1rem; letter-spacing: -.04em; }
 .card-proof span { color: var(--muted); font-size: .77rem; line-height: 1.5; }
+.card-evidence { align-self: flex-start; font-size: .8rem; font-weight: 680; }
 
 .experience-band { padding-block: clamp(2.8rem, 6vw, 5.5rem); background: #e8ede5; border-block: 1px solid var(--line); }
 .experience-grid { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: clamp(1.4rem, 6vw, 5rem); }

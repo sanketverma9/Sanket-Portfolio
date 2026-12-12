@@ -59,10 +59,11 @@
         <p class="kicker"><span>01</span> Financial integrity</p>
         <h2 id="fin-title">The total <em>balances.</em><br>The ledger fails.</h2>
         <p>Two charges can move in opposite directions and preserve the sum. Change the ingestion scenario and compare the aggregate with the record-level verdict.</p>
+        <ol class="system-path" aria-label="FinOps architecture"><li>Azure Cost Management</li><li>Microsoft Fabric</li><li>FastAPI serving layer</li></ol>
         <a class="text-link" href="../work/finops/index.html">Read the FinOps study <span aria-hidden="true">↗</span></a>
       </div>
       <section class="lab" id="lab-fin" aria-labelledby="lab-fin-title">
-        <div class="lab-heading"><div><p class="lab-label">Synthetic experiment</p><h3 id="lab-fin-title">Reconcile an Azure cost export</h3></div><a href="../evidence/finops/reconcile.js">Source <span aria-hidden="true">↗</span></a></div>
+        <div class="lab-heading"><p class="lab-label">Synthetic experiment</p><h3 id="lab-fin-title">Reconcile an Azure cost export</h3></div>
         <div class="experiment-controls" role="group" aria-label="Ledger scenarios">
           <button type="button" data-ledger="offset" aria-pressed="true" disabled>Offsetting changes</button>
           <button type="button" data-ledger="duplicate" aria-pressed="false" disabled>Duplicate charge</button>
@@ -83,6 +84,12 @@
           <span>Variance <strong id="ledger-variance">$0.00</strong></span><span>Integrity <strong id="ledger-verdict">Failed</strong></span><p id="ledger-detail">Two record amounts changed. Their differences cancel exactly.</p>
         </div>
         <p class="lab-note">Amounts are compared in integer cents. Keys, multiplicity, and values are checked separately from the sum.</p>
+        <details class="lab-source">
+          <summary>View method and source</summary>
+          <p>The reconciler indexes both ledgers by record ID, compares their values and counts, and reports monetary variance as a separate signal.</p>
+          <pre tabindex="0" aria-label="FinOps reconciliation source"><code>%%RECONCILE_SOURCE%%</code></pre>
+          <div class="source-actions"><a href="../evidence/finops/reconcile.js" download>Download reconciler ↓</a><a href="../evidence/finops/reconcile.test.js" download>Download tests ↓</a></div>
+        </details>
       </section>
     </section>
 
@@ -91,10 +98,11 @@
         <p class="kicker"><span>02</span> Authorization</p>
         <h2 id="identity-title">Approval has<br>a <em>boundary.</em></h2>
         <p>An approver reviewed a specific role and scope. Change either after review and test whether the executor refuses the stale request.</p>
+        <ol class="system-path" aria-label="Identity architecture"><li>Microsoft Entra ID</li><li>Plan and review</li><li>Scoped executor</li></ol>
         <a class="text-link" href="../work/identity/index.html">Read the identity study <span aria-hidden="true">↗</span></a>
       </div>
       <section class="lab" id="lab-id" aria-labelledby="lab-id-title">
-        <div class="lab-heading"><div><p class="lab-label">Synthetic experiment</p><h3 id="lab-id-title">Invalidate an approved access plan</h3></div><a href="../evidence/chronicle/models.js">Source <span aria-hidden="true">↗</span></a></div>
+        <div class="lab-heading"><p class="lab-label">Synthetic experiment</p><h3 id="lab-id-title">Invalidate an approved access plan</h3></div>
         <form id="identity-form">
           <div class="field-row">
             <label>Resource scope<select name="scope"><option value="research">Research subscription</option><option value="operations">Operations subscription</option></select></label>
@@ -111,6 +119,12 @@
           <span>Executor <strong id="identity-verdict">No plan</strong></span><p id="identity-detail">Generate a plan, approve it, then switch scopes before attempting execution.</p>
         </div>
         <p class="lab-note">The reviewer and executor are simulated. The lab cannot change permissions on any real system.</p>
+        <details class="lab-source">
+          <summary>View method and source</summary>
+          <p><code>planAccess</code> captures the allowed grant. <code>executeAccess</code> requires approval for that plan and compares it with the current request before acting.</p>
+          <pre tabindex="0" aria-label="Access and routing policy source"><code>%%MODEL_SOURCE%%</code></pre>
+          <div class="source-actions"><a href="../evidence/chronicle/models.js" download>Download policy model ↓</a><a href="../evidence/chronicle/models.test.js" download>Download tests ↓</a></div>
+        </details>
       </section>
     </section>
 
@@ -119,10 +133,11 @@
         <p class="kicker"><span>03</span> Decision routing</p>
         <h2 id="routing-title">Confidence is<br><em>one signal.</em></h2>
         <p>The proposed category is an input. Only the service catalog names a destination, and incomplete or uncertain requests stop short of automatic routing.</p>
+        <ol class="system-path" aria-label="Routing architecture"><li>Classifier proposal</li><li>Service catalog policy</li><li>Queue or human review</li></ol>
         <a class="text-link" href="../work/itsm/index.html">Read the routing study <span aria-hidden="true">↗</span></a>
       </div>
       <section class="lab" id="lab-ai" aria-labelledby="lab-ai-title">
-        <div class="lab-heading"><div><p class="lab-label">Synthetic experiment</p><h3 id="lab-ai-title">Probe the routing threshold</h3></div><a href="../evidence/chronicle/models.js">Source <span aria-hidden="true">↗</span></a></div>
+        <div class="lab-heading"><p class="lab-label">Synthetic experiment</p><h3 id="lab-ai-title">Probe the routing threshold</h3></div>
         <form id="routing-form">
           <div class="field-row">
             <label>Proposed category<select name="intent"><option value="access">Access request</option><option value="spend">Cost incident</option><option value="outage">Service outage</option><option value="unknown">Unknown</option></select></label>
@@ -138,6 +153,12 @@
           <span>Decision <strong id="route-verdict">Route</strong></span><p id="route-detail">Catalog destination: Identity operations.</p>
         </div>
         <p class="lab-note">Confidence is a chosen input. The experiment evaluates policy behavior without an AI model or a ticketing service.</p>
+        <details class="lab-source">
+          <summary>View method and source</summary>
+          <p><code>routeTicket</code> applies the confidence thresholds and required-field check. It can select a destination only from the catalog.</p>
+          <pre tabindex="0" aria-label="Access and routing policy source"><code>%%MODEL_SOURCE%%</code></pre>
+          <div class="source-actions"><a href="../evidence/chronicle/models.js" download>Download policy model ↓</a><a href="../evidence/chronicle/models.test.js" download>Download tests ↓</a></div>
+        </details>
       </section>
     </section>
 
