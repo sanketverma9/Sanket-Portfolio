@@ -41,7 +41,13 @@ with sync_playwright() as p:
         assert contrast(*data["footer"])>=4.5,data
         assert min(data["nav"])>=44,data
         if w==1440: assert data["card"]<760,data
-        if w==390: assert data["card"]<760,data
+        if w==390: 
+            assert data["card"]<700,data
+            assert page.locator(".work-card h3").first.bounding_box()["y"]<844,data
+        assert page.evaluate("Array.from(document.querySelectorAll('.work-card')).every(c=>c.querySelector('h3').getBoundingClientRect().top<c.querySelector('.study-visual').getBoundingClientRect().top)"),data
+        if w==1440:
+            starts=page.locator(".study-visual").evaluate_all("els=>els.map(e=>e.getBoundingClientRect().top)")
+            assert max(starts)-min(starts)<=2,starts
         print("DESIGN",w,json.dumps(data),flush=True)
         if w in (1440,390): capture(page,"home-"+str(w))
         page.close()
@@ -59,6 +65,11 @@ with sync_playwright() as p:
             page.goto((ROOT/path).as_uri())
             page.evaluate("window.scrollTo(0,0)")
         capture(page,key)
+        page.close()
+    if os.environ.get("DESIGN_PREVIEW")=="1":
+        page=open_page(browser,"src/social-preview.html",1200,630)
+        assert page.evaluate("document.documentElement.scrollHeight")==630
+        print("SOCIAL_PREVIEW_PNG="+base64.b64encode(page.screenshot(type="png")).decode(),flush=True)
         page.close()
     browser.close()
 print("Design regression checks passed.")

@@ -176,8 +176,8 @@ function card(id) {
   return `<article class="work-card" id="case-${id}">
     <div class="card-top"><p class="eyebrow">${escape(project.kind)}</p>
     <span class="status">${escape(item.status)}</span></div>
-    <div class="study-visual">${studyGraphics[id]}</div>
     <h3><a href="${caseFile(id)}" data-legacy-case>${escape(item.title)} ${arrow}</a></h3>
+    <div class="study-visual">${studyGraphics[id]}</div>
     <p>${escape(item.summary)}</p>
     <div class="card-proof"><strong>${escape(item.result)}</strong><span>${escape(item.resultLabel)}</span></div>
     <a class="card-evidence" href="${caseFile(id)}#${item.inspection[1]}">${escape(item.inspection[0])} ${arrow}</a>
@@ -221,7 +221,7 @@ const engineeringEvidence = `<section class="evidence-section" id="evidence" ari
 const home = `<main id="main" tabindex="-1">
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow hero-kicker">Independent thinking · Practical engineering</p>
+      <p class="eyebrow hero-kicker">First principles · Real solutions</p>
       <h1 id="hero-title">Technology engineer.<br class="hero-break"> <span>Problem solver.</span></h1>
       <p class="hero-description">I investigate unfamiliar systems, learn what the problem demands, and build solutions that work. The problem determines the technology.</p>
       <p class="hero-context">Engineering since 2022 · Architecture, implementation and troubleshooting</p>

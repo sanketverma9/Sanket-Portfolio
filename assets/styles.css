@@ -519,3 +519,11 @@ button { font: inherit; cursor: pointer; }
 .technology-details p { padding:0 0 .55rem; }
 .professional-brief:not(.solutions-intro) h1 { font-size:clamp(2.6rem,5.8vw,4.3rem); }
 @media(max-width:680px){.domain-index{grid-template-columns:repeat(2,minmax(0,1fr))}.domain-index a{padding-inline:.5rem}.solutions-intro{padding-block:1.5rem}}
+
+/* Aligned project metadata and title rows; place the title before its visual. */
+.work-card .card-top { display:grid; grid-template-columns:1fr; gap:.2rem; }
+.work-card .card-top .status { margin:0; }
+.work-card h3 { margin:0; }
+@media(min-width:891px){.work-card h3{min-height:2.55em}}
+@media(min-width:681px) and (max-width:890px){.work-card h3{min-height:3.8em}}
+@media(min-width:356px) and (max-width:680px){.hero .actions .button{flex:1 1 0;min-width:0;font-size:.8rem;padding-inline:.45rem;gap:.3rem;text-align:center}.hero .actions .button span{flex:none}}
