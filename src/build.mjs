@@ -229,7 +229,7 @@ const home = `<main id="main" tabindex="-1">
         <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="solutions/index.html">Explore solution areas <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="hero-proofline"><strong>6</strong> selected studies <span aria-hidden="true">·</span> <strong>4</strong> runnable labs <span aria-hidden="true">·</span> Source and tests available</p>
+      <p class="hero-proofline"><strong>6</strong> selected studies <span aria-hidden="true">·</span> <strong>5</strong> interactive labs <span aria-hidden="true">·</span> Source and tests available</p>
       <div class="hero-links"><a class="hero-brief-link" href="brief/index.html">Professional brief <span aria-hidden="true">↗</span></a>
       <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a><a class="hero-brief-link mobile-chronicle" href="chronicle/index.html">Chronicle <span aria-hidden="true">↗</span></a></div>
     </div>
@@ -307,7 +307,7 @@ const home = `<main id="main" tabindex="-1">
     </details>
     <div class="chronicle-callout">
       <div><h3>The Engineering Chronicle</h3>
-      <p>Explore the cinematic edition, the full FinOps lab, access approvals, and service routing.</p></div>
+      <p>Explore six investigations, including <a href="research/diagnosis/index.html">fault diagnosis</a> and distributed recovery.</p></div>
       <a class="button secondary" href="chronicle/index.html">Open the Chronicle ${arrow}</a>
     </div>
   </section>
