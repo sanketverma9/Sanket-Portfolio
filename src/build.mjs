@@ -212,6 +212,7 @@ const home = `<main id="main" tabindex="-1">
         <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="#review">Review by role <span aria-hidden="true">↓</span></a>
       </div>
+      <a class="hero-brief-link" href="brief/index.html">Professional brief · print or share <span aria-hidden="true">↗</span></a>
     </div>
     ${reviewBrief}
   </section>
@@ -471,6 +472,6 @@ write('chronicle/index.html', readFileSync(new URL('chronicle.html', import.meta
   .replace('%%RECONCILE_SOURCE%%', () => embeddedSource('evidence/finops/reconcile.js'))
   .replaceAll('%%MODEL_SOURCE%%', () => embeddedSource('evidence/chronicle/models.js')));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  ['', ...projects.map(({ id }) => casePath(id)), 'chronicle/'].map(path => '  <url><loc>' + homepage + path + '</loc></url>').join('\n') +
+  ['', ...projects.map(({ id }) => casePath(id)), 'chronicle/', 'brief/'].map(path => '  <url><loc>' + homepage + path + '</loc></url>').join('\n') +
   '\n</urlset>\n');
 console.log('Built the portfolio homepage, Chronicle, and ' + projects.length + ' case studies.');
