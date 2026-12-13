@@ -173,7 +173,7 @@ function archiveRow(id) {
     <span class="status">${escape(project.status)}</span>${arrow}</a></li>`;
 }
 
-const homeDescription = 'Sanket Verma designs Azure platform controls for infrastructure delivery, identity governance, and financial accountability. Explore architecture decisions, operational case studies, and runnable evidence.';
+const homeDescription = 'Sanket Verma explores and builds enterprise technology solutions across the Microsoft ecosystem and beyond, grounded in Azure, security, automation and systems integration.';
 const reviewBrief = `<aside class="review-brief" aria-labelledby="review-heading">
     <div class="review-heading"><h2 id="review-heading">Platform decisions</h2>
       <a href="chronicle/index.html">Open the Chronicle ${arrow}</a></div>
@@ -205,15 +205,16 @@ const engineeringEvidence = `<section class="evidence-section" id="evidence" ari
 const home = `<main id="main" tabindex="-1">
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title">Azure cloud &amp;<br class="hero-break"> platform engineer</h1>
-      <p class="hero-description">I build Azure platforms around three priorities: repeatable infrastructure delivery, controlled access, and cloud costs that finance and engineering can trust.</p>
+      <h1 id="hero-title">Technology engineer.<br class="hero-break"> Problem solver.</h1>
+      <p class="hero-description">I investigate complex technology problems, learn the tools they require, and build practical solutions. My foundation is Azure, security, automation and enterprise systems; my scope extends across the Microsoft ecosystem and beyond.</p>
       <p class="hero-context">Cloud Engineer at Godrej Industries Group · Engineering since 2022</p>
       <div class="actions">
         <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
-        <a class="button secondary" href="#review">Review by role <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="solutions/index.html">Explore solution areas <span aria-hidden="true">↗</span></a>
       </div>
       <p class="hero-proofline"><strong>13</strong> case studies <span aria-hidden="true">·</span> <strong>4</strong> runnable labs <span aria-hidden="true">·</span> Source and tests available</p>
       <a class="hero-brief-link" href="brief/index.html">Professional brief · print or share <span aria-hidden="true">↗</span></a>
+      <a class="hero-brief-link" href="#review">Technical review by role <span aria-hidden="true">↓</span></a>
     </div>
     ${reviewBrief}
   </section>
@@ -470,7 +471,7 @@ if (ids.length !== projects.length || new Set(ids).size !== ids.length || ids.so
 }
 
 write('index.html', document({
-  title: 'Sanket Verma | Azure Cloud & Platform Engineer',
+  title: 'Sanket Verma | Technology Engineer & Microsoft Ecosystem Solutions',
   description: homeDescription,
   page: home,
   scripts: [...proofScripts, 'assets/legacy-links.js'],
@@ -497,6 +498,6 @@ write('chronicle/index.html', readFileSync(new URL('chronicle.html', import.meta
   .replace('%%RECONCILE_SOURCE%%', () => embeddedSource('evidence/finops/reconcile.js'))
   .replaceAll('%%MODEL_SOURCE%%', () => embeddedSource('evidence/chronicle/models.js')));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  ['', ...projects.map(({ id }) => casePath(id)), 'chronicle/', 'brief/'].map(path => '  <url><loc>' + homepage + path + '</loc></url>').join('\n') +
+  ['', ...projects.map(({ id }) => casePath(id)), 'chronicle/', 'brief/', 'solutions/'].map(path => '  <url><loc>' + homepage + path + '</loc></url>').join('\n') +
   '\n</urlset>\n');
 console.log('Built the portfolio homepage, Chronicle, and ' + projects.length + ' case studies.');
