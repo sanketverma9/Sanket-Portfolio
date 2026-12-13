@@ -62,6 +62,11 @@ with sync_playwright() as playwright:
             assert expected in page.locator("[data-path-verdict]").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth") <= width
         assert not faults, faults
+        page.goto((ROOT / "solutions" / "index.html").as_uri())
+        assert page.locator("#domains .route-card").count() == 14
+        assert page.locator("#approach").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        assert not faults, faults
         page.close()
 
     page = browser.new_page(viewport={"width": 390, "height": 844}, java_script_enabled=False)
