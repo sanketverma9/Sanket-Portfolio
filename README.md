@@ -13,11 +13,14 @@ node src/build.mjs
 node src/check.mjs
 node --test evidence/finops/reconcile.test.js evidence/chronicle/models.test.js evidence/network/diagnose.test.js
 node evidence/finops/benchmark.js
+python -m unittest discover -s evidence/workflow -p 'test_*.py' -v
 ```
 
 Edit `src/projects.json` for project records, `src/research.mjs` for research framing, or `src/chronicle.html` for the Chronicle, then rebuild. `assets/social-card.png` was rendered at 1200 × 630 from `src/social-preview.html`. Update that preview and raster together when the headline or featured result changes.
 
 `qa.py` exercises the four labs, five viewport widths, and all 13 articles without JavaScript. It requires Python, Playwright, and Chromium. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed browser. `AUDIT.md` and `validation.json` document an earlier version.
+
+The SAP orchestration investigation links an independent Python/SQLite reference for ambiguous commits, durable uncertainty, idempotent replay and reconciliation. It uses two synthetic databases and no external systems.
 
 ## Publication
 
