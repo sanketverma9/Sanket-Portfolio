@@ -1,6 +1,6 @@
 # Sanket Verma · Engineering portfolio
 
-Open `index.html` to review the portfolio or `chronicle/index.html` to explore the animated edition. The Chronicle uses a continuous canvas across all chapters and honors the system's reduced-motion preference. Its three synthetic labs run locally; a fourth is available in the private data connectivity case study. All 13 research case studies are readable without JavaScript.
+Open `index.html` to review the portfolio or `chronicle/index.html` to explore the animated edition. The Chronicle uses a continuous canvas across all chapters and honors the system's reduced-motion preference. Its three synthetic labs run locally; a fourth is available in the private data connectivity case study. The library preserves all 13 records: three flagship studies, three technical investigations and seven field notes, readable without JavaScript.
 
 The [professional brief](brief/index.html) is a script-free, print-friendly overview. The quality workflow checks reproducible generated output, link integrity, model tests, and Chromium regression tests on pull requests and portfolio branches.
 
