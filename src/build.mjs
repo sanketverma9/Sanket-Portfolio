@@ -231,7 +231,7 @@ const home = `<main id="main" tabindex="-1">
       </div>
       <p class="hero-proofline"><strong>6</strong> selected studies <span aria-hidden="true">·</span> <strong>4</strong> runnable labs <span aria-hidden="true">·</span> Source and tests available</p>
       <div class="hero-links"><a class="hero-brief-link" href="brief/index.html">Professional brief <span aria-hidden="true">↗</span></a>
-      <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a></div>
+      <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a><a class="hero-brief-link mobile-chronicle" href="chronicle/index.html">Chronicle <span aria-hidden="true">↗</span></a></div>
     </div>
     ${reviewBrief}
   </section>

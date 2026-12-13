@@ -7,6 +7,13 @@
   <title>The Engineering Chronicle | Sanket Verma</title>
   <meta name="description" content="An interactive collection of engineering studies on financial integrity, authorization, and automated routing.">
   <link rel="canonical" href="https://sanketverma.online/chronicle/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Engineering Chronicle | Sanket Verma">
+  <meta property="og:description" content="Interactive engineering studies, reproducible experiments and source code on financial integrity, authorization, AI decisions and system recovery.">
+  <meta property="og:url" content="https://sanketverma.online/chronicle/">
+  <meta property="og:image" content="https://sanketverma.online/assets/social-card.png">
+  <meta property="og:image:alt" content="Sanket Verma, technology engineer and problem solver">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/chronicle.css">
   <script defer src="../evidence/finops/reconcile.js"></script>
@@ -19,10 +26,10 @@
   <div class="atmosphere" aria-hidden="true"><canvas id="observatory"></canvas><div class="vignette"></div></div>
   <header class="masthead">
     <div class="mast-inner frame">
-      <a class="wordmark" href="#arrival"><span aria-hidden="true">◉</span> <span>The Engineering Chronicle</span></a>
+      <a class="wordmark" href="#arrival"><span class="chronicle-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 9h10l-8 7h9l-9 7M17 9l5 14 5-14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>The Engineering Chronicle</span></a>
       <nav aria-label="Chronicle navigation">
         <a href="#systems">Studies</a><a href="#lab-fin">Labs</a>
-        <a href="../index.html">Portfolio <span aria-hidden="true">↗</span></a>
+        <a href="#library">Library</a><a href="../index.html">Portfolio <span aria-hidden="true">↗</span></a>
       </nav>
       <button id="motion-control" class="motion-control" type="button" aria-pressed="false" hidden>Motion off</button>
     </div>
@@ -35,13 +42,14 @@
         <h1 id="chronicle-title">Systems<br>under <em>stress.</em></h1>
         <p class="hero-deck">A balanced ledger, an approved request, and a confident prediction can all hide a failure. Three studies reveal what each system has to prove before it can act.</p>
         <div class="actions"><a class="button primary" href="#systems">Explore the studies <span aria-hidden="true">↓</span></a><a class="text-link" href="#lab-fin">Run the first experiment <span aria-hidden="true">↗</span></a></div>
+        <p class="opening-meta">3 interactive studies · Synthetic experiments · Downloadable source</p>
       </div>
       <figure class="cloud-map">
-        <figcaption><span class="map-mark" aria-hidden="true"></span> Engineering systems map</figcaption>
+        <figcaption><span class="map-mark" aria-hidden="true"></span> Experiment directory</figcaption>
         <ul class="cloud-lanes">
-          <li><a href="#finops-chapter"><strong>Cloud financial data</strong><span class="lane-nodes"><span>Azure Cost Management</span><span>Fabric</span><span>FastAPI</span></span></a></li>
-          <li><a href="#identity-chapter"><strong>Access control</strong><span class="lane-nodes"><span>Microsoft Entra ID</span><span>Review gate</span><span>Scoped executor</span></span></a></li>
-          <li><a href="#ai-chapter"><strong>Service operations</strong><span class="lane-nodes"><span>Classifier</span><span>Catalog policy</span><span>Service queue</span></span></a></li>
+          <li><a href="#finops-chapter"><strong>01 / Financial integrity</strong><span class="lane-nodes"><span>Azure Cost Management</span><span>Fabric</span><span>FastAPI</span></span></a></li>
+          <li><a href="#identity-chapter"><strong>02 / Authorization</strong><span class="lane-nodes"><span>Microsoft Entra ID</span><span>Review gate</span><span>Scoped executor</span></span></a></li>
+          <li><a href="#ai-chapter"><strong>03 / Decision routing</strong><span class="lane-nodes"><span>Classifier</span><span>Catalog policy</span><span>Service queue</span></span></a></li>
         </ul>
       </figure>
     </section>
@@ -53,7 +61,7 @@
         <p>Each study pairs an engineering decision with a counterexample you can run. The experiments use synthetic inputs and share their methods and limits.</p>
       </div>
       <div class="index-grid">
-        <a href="#finops-chapter"><span>01 / Finance</span><strong>Reconcile the records.</strong><span>A zero total can hide two errors. →</span></a>
+        <a href="#finops-chapter"><span>01 / Finance</span><strong>Reconcile the records.</strong><span>Zero variance can hide two errors. →</span></a>
         <a href="#identity-chapter"><span>02 / Identity</span><strong>Bind the approval.</strong><span>An approved plan can expire. →</span></a>
         <a href="#ai-chapter"><span>03 / Service operations</span><strong>Constrain the decision.</strong><span>A confident model can still abstain. →</span></a>
       </div>
@@ -309,7 +317,11 @@ if (typeof module !== &#39;undefined&#39; &amp;&amp; module.exports) {
     <section class="scene epilogue frame" id="library" data-scene="3.65" aria-labelledby="library-title">
       <p class="kicker">Research archive</p>
       <h2 id="library-title">Follow the evidence.</h2>
-      <p>The library separates selected engineering studies from focused operational field notes.</p>
+      <p>Continue exploring engineering problems beyond these three interactive chapters. Each linked reference includes its own scope and validation limits.</p>
+      <div class="library-grid">
+        <a href="../work/data/index.html#evidence"><span class="kicker">04 / Network diagnostics</span><strong>Isolate the failure boundary.</strong><span>Interactive private-path experiment ↗</span></a>
+        <a href="../work/sap/index.html#evidence"><span class="kicker">05 / Distributed recovery</span><strong>Recover from an ambiguous commit.</strong><span>Executable Python reference and tests ↗</span></a>
+      </div>
       <div class="actions"><a class="button primary" href="../index.html#work">Browse the studies <span aria-hidden="true">↗</span></a><a class="text-link" href="../index.html#experience">Professional experience <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>

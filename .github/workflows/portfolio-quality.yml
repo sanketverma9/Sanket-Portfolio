@@ -33,5 +33,7 @@ jobs:
         run: python qa.py
       - name: Visual design regression checks
         env:
-          DESIGN_PREVIEW: ${{ github.ref == 'refs/heads/portfolio/design-system' && '1' || '0' }}
+          DESIGN_PREVIEW: ${{ startsWith(github.ref, 'refs/heads/portfolio/') && '1' || '0' }}
         run: python design_qa.py
+      - name: Whole-site audit
+        run: python site_qa.py
