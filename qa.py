@@ -44,9 +44,23 @@ with sync_playwright() as playwright:
             page.wait_for_url(f"**/index.html#{section}")
             assert page.locator(f"#{section}").is_visible()
         assert page.evaluate("document.documentElement.scrollWidth") <= width
+        page.locator('a[href="#review"]').click()
+        assert page.locator("#review .route-card").count() == 4
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        for key, verdict in [("duplicate", "FAILED"), ("match", "MATCHED"), ("offset", "FAILED")]:
+            page.locator(f'[data-example="{key}"]').click()
+            assert verdict in page.locator("[data-proof-result]").inner_text()
+        page.locator('a[href="brief/index.html"]').click()
+        assert page.locator(".professional-brief h1").inner_text() == "Sanket Verma"
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        assert page.locator("#brief-work").is_visible()
+        assert not faults, faults
         page.close()
 
     page = browser.new_page(viewport={"width": 390, "height": 844}, java_script_enabled=False)
+    page.goto((ROOT / "brief" / "index.html").as_uri())
+    assert page.locator("#brief-career").is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth") <= 390
     for case in CASES:
         page.goto((ROOT / "work" / case / "index.html").as_uri())
         for section in ("abstract", "architecture", "results", "limitations"):
