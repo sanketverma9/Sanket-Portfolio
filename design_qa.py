@@ -69,7 +69,7 @@ with sync_playwright() as p:
         page.close()
     for w,h in VIEWS:
         page=open_page(browser,"chronicle/index.html",w,h)
-        assert page.locator(".library-grid a").count()==2
+        assert page.locator(".library-grid a").count()==3
         assert page.locator(".chronicle-mark").is_visible()
         data=page.evaluate("""() => ({
           width:document.documentElement.scrollWidth,

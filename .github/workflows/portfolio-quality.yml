@@ -22,7 +22,7 @@ jobs:
           node src/build.mjs
           git diff --exit-code
           node src/check.mjs
-          node --test evidence/finops/reconcile.test.js evidence/chronicle/models.test.js evidence/network/diagnose.test.js
+          node --test evidence/finops/reconcile.test.js evidence/chronicle/models.test.js evidence/network/diagnose.test.js evidence/diagnosis/diagnose.test.js
       - name: Durable workflow failure and concurrency tests
         run: python -m unittest discover -s evidence/workflow -p 'test_*.py' -v
       - name: Install browser test dependencies

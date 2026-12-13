@@ -532,6 +532,6 @@ write('chronicle/index.html', readFileSync(new URL('chronicle.html', import.meta
   .replace('%%RECONCILE_SOURCE%%', () => embeddedSource('evidence/finops/reconcile.js'))
   .replaceAll('%%MODEL_SOURCE%%', () => embeddedSource('evidence/chronicle/models.js')));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  ['', ...projects.map(({ id }) => casePath(id)), 'chronicle/', 'brief/', 'solutions/'].map(path => '  <url><loc>' + homepage + path + '</loc></url>').join('\n') +
+  ['', ...projects.map(({ id }) => casePath(id)), 'chronicle/', 'brief/', 'solutions/', 'research/diagnosis/'].map(path => '  <url><loc>' + homepage + path + '</loc></url>').join('\n') +
   '\n</urlset>\n');
 console.log('Built the portfolio homepage, Chronicle, and ' + projects.length + ' case studies.');
