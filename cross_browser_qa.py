@@ -36,4 +36,5 @@ with sync_playwright() as p:
   for v in result["violations"]:
    findings.append({"page":path,"id":v["id"],"impact":v["impact"],"targets":[n["target"] for n in v["nodes"]]})
  print("AXE_FINDINGS",json.dumps(findings),flush=True)
+ assert not findings, findings
  page.close();browser.close()
