@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
 const projectData = JSON.parse(readFileSync(new URL('projects.json', import.meta.url), 'utf8'));
 const casePaths = projectData.map(project => 'work/' + project.id + '/index.html');
-const paths = ['index.html', 'chronicle/index.html', 'brief/index.html', ...casePaths];
+const paths = ['index.html', 'chronicle/index.html', 'brief/index.html', 'solutions/index.html', ...casePaths];
 const html = new Map(paths.map(path => [
   new URL(path, root).pathname,
   readFileSync(new URL(path, root), 'utf8'),
@@ -53,6 +53,13 @@ assert.ok(brief.includes('rel="canonical" href="https://sanketverma.online/brief
 assert.ok(brief.includes('project-reported') && brief.includes('integration pending'));
 assert.ok(!/<script\b/i.test(brief), 'Professional brief must remain script-free.');
 assert.ok(readFileSync(new URL('sitemap.xml', root), 'utf8').includes('https://sanketverma.online/brief/'));
+
+const solutions = html.get(new URL('solutions/index.html', root).pathname);
+assert.ok(homepage.includes('href="solutions/index.html"'), 'Solution areas must be discoverable.');
+assert.equal((solutions.match(/class="route-card"/g) ?? []).length, 14);
+assert.ok(solutions.includes('not a completed client implementation'));
+assert.ok(solutions.includes('do not imply production experience'));
+assert.ok(readFileSync(new URL('sitemap.xml', root), 'utf8').includes('https://sanketverma.online/solutions/'));
 
 const critical = ['index.html', 'assets/styles.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
