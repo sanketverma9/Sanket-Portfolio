@@ -212,6 +212,7 @@ const home = `<main id="main" tabindex="-1">
         <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="#review">Review by role <span aria-hidden="true">↓</span></a>
       </div>
+      <p class="hero-proofline"><strong>13</strong> case studies <span aria-hidden="true">·</span> <strong>4</strong> runnable labs <span aria-hidden="true">·</span> Source and tests available</p>
       <a class="hero-brief-link" href="brief/index.html">Professional brief · print or share <span aria-hidden="true">↗</span></a>
     </div>
     ${reviewBrief}
@@ -232,7 +233,7 @@ const home = `<main id="main" tabindex="-1">
         <h3>Can delivery be repeatable and secure?</h3>
         <p>Federated deployment identity, Terraform boundaries, and private-network troubleshooting.</p>
         <a href="work/delivery/index.html#architecture">Inspect the architecture <span aria-hidden="true">↗</span></a>
-        <a href="work/data/index.html#architecture">Trace private connectivity <span aria-hidden="true">↗</span></a>
+        <a href="work/data/index.html#evidence">Run the private connectivity lab <span aria-hidden="true">↗</span></a>
       </article>
       <article class="route-card">
         <p class="eyebrow">02 / Security &amp; identity</p>
@@ -290,6 +291,30 @@ const home = `<main id="main" tabindex="-1">
 </main>`;
 
 const detailedEvidence = {
+  data: `<section class="case-block" id="evidence">
+    <h2>Private-path fault isolation lab</h2>
+    <p>Change the probe results to explore why a private DNS answer, successful TCP connection and authorized data operation are different evidence. This is a synthetic decision model, not a live Azure diagnostic.</p>
+    <div class="path-lab" data-path-lab>
+      <p class="eyebrow">Interactive reference experiment</p>
+      <div class="path-inputs">
+        <label>Private DNS<select name="dns" disabled><option value="pass" selected>Expected private address</option><option value="fail">Unexpected or failed lookup</option><option value="unknown">Not measured</option></select></label>
+        <label>Transport<select name="transport" disabled><option value="pass" selected>TCP connection succeeds</option><option value="fail">Connection fails</option><option value="unknown">Not measured</option></select></label>
+        <label>Data authorization<select name="authorization" disabled><option value="pass">Operation allowed</option><option value="fail" selected>Operation denied</option><option value="unknown">Not measured</option></select></label>
+      </div>
+      <ol class="path-stages" aria-label="Ordered evidence boundaries">
+        <li data-stage="dns" data-state="pass"><span>01 · Private DNS</span><strong>pass</strong></li>
+        <li data-stage="transport" data-state="pass"><span>02 · Transport</span><strong>pass</strong></li>
+        <li data-stage="authorization" data-state="fail"><span>03 · Authorization</span><strong>fail</strong></li>
+      </ol>
+      <p class="path-verdict" role="status" data-path-verdict>Blocked · Data authorization</p>
+      <noscript><p>The controls require JavaScript. The example above shows successful resolution and transport but denied data access.</p></noscript>
+    </div>
+    <div class="artifact"><h3>Reproduce the model</h3><p>All 27 combinations of the three probe states are covered, plus malformed input. The model stops at the first failed or unmeasured boundary; later probes are not interpreted as proof of a working path.</p>
+      <pre><code>node --test diagnose.test.js</code></pre>
+      <div class="actions"><a class="button secondary" download href="../../evidence/network/diagnose.js">Download model ↓</a><a class="button secondary" download href="../../evidence/network/diagnose.test.js">Download tests ↓</a></div>
+      <p class="small">Save both files together. Real Azure paths also depend on endpoint approval, TLS, service-specific firewall policy, credentials and runtime context. Consult <a href="https://learn.microsoft.com/en-us/troubleshoot/azure/private-link/troubleshoot-private-endpoint-connectivity-failure">Microsoft's private endpoint troubleshooting guide</a> for actual diagnostics. This model does not establish the cause or resolution of the original incident.</p>
+    </div>
+  </section>`,
   finops: `<section class="case-block" id="evidence">
     <h2>Reproduce the reconciliation check</h2>
     <p>Compare row IDs and integer cent amounts independently of the total. The same reference code runs both this example and the downloadable tests.</p>
@@ -463,7 +488,7 @@ for (const project of projects) {
     title: studies[project.id].title + ' | Sanket Verma',
     description: studies[project.id].abstract,
     path, prefix: '../../', page: caseStudy(project),
-    scripts: project.id === 'finops' ? proofScripts : [],
+    scripts: project.id === 'finops' ? proofScripts : project.id === 'data' ? ['evidence/network/diagnose.js', 'assets/path-lab.js'] : [],
   }));
 }
 const embeddedSource = file => escape(readFileSync(new URL(file, root), 'utf8').trimEnd());
