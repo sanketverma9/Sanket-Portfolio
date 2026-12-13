@@ -1,0 +1,31 @@
+name: Portfolio quality gate
+on:
+  pull_request:
+  push:
+    branches: [main, 'portfolio/**']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild and verify generated output
+        run: |
+          node src/build.mjs
+          git diff --exit-code
+          node src/check.mjs
+          node --test evidence/finops/reconcile.test.js evidence/chronicle/models.test.js evidence/network/diagnose.test.js
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Browser regression tests
+        run: python qa.py

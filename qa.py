@@ -44,9 +44,30 @@ with sync_playwright() as playwright:
             page.wait_for_url(f"**/index.html#{section}")
             assert page.locator(f"#{section}").is_visible()
         assert page.evaluate("document.documentElement.scrollWidth") <= width
+        page.locator('a[href="#review"]').click()
+        assert page.locator("#review .route-card").count() == 4
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        for key, verdict in [("duplicate", "FAILED"), ("match", "MATCHED"), ("offset", "FAILED")]:
+            page.locator(f'[data-example="{key}"]').click()
+            assert verdict in page.locator("[data-proof-result]").inner_text()
+        page.locator('a[href="brief/index.html"]').click()
+        assert page.locator(".professional-brief h1").inner_text() == "Sanket Verma"
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        assert page.locator("#brief-work").is_visible()
+        assert not faults, faults
+        page.goto((ROOT / "work" / "data" / "index.html").as_uri())
+        assert "Blocked" in page.locator("[data-path-verdict]").inner_text()
+        for layer, value, expected in [("dns", "unknown", "Insufficient evidence"), ("dns", "fail", "Blocked"), ("dns", "pass", "Blocked"), ("authorization", "pass", "Verified in model")]:
+            page.select_option(f'[name="{layer}"]', value)
+            assert expected in page.locator("[data-path-verdict]").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        assert not faults, faults
         page.close()
 
     page = browser.new_page(viewport={"width": 390, "height": 844}, java_script_enabled=False)
+    page.goto((ROOT / "brief" / "index.html").as_uri())
+    assert page.locator("#brief-career").is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth") <= 390
     for case in CASES:
         page.goto((ROOT / "work" / case / "index.html").as_uri())
         for section in ("abstract", "architecture", "results", "limitations"):
@@ -54,4 +75,4 @@ with sync_playwright() as playwright:
         assert page.locator(".architecture li").count() == 5
     browser.close()
 
-print("Verified five viewport widths, three labs, and 13 research case studies.")
+print("Verified five viewport widths, four labs, and 13 research case studies.")

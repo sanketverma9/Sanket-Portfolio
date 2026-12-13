@@ -128,7 +128,7 @@ function ledgerProof(prefix, expanded = false) {
     <div class="proof-header">
       <p class="eyebrow">FinOps · Synthetic ledger</p>
       <${proofHeading}>When $0 variance still fails</${proofHeading}>
-      <p data-proof-description>Two amounts changed in opposite directions. The total still matches.</p>
+      <p data-proof-description>Two amounts changed in opposite directions. The total still matches. Record-level reconciliation catches what a total-only check misses.</p>
     </div>
     <table class="proof-table">
       <caption class="sr-only">Example source and ingested charges</caption>
@@ -189,7 +189,7 @@ const engineeringEvidence = `<section class="evidence-section" id="evidence" ari
       <div class="section-title"><h2 id="evidence-title">Architecture and evidence</h2></div>
       <div class="evidence-grid">
         <div>
-          <p class="evidence-intro">Each study shows the decision, the trade-off, and the evidence behind it.</p>
+          <p class="evidence-intro">Inspect the decisions and trade-offs, then try the public reference experiments. The synthetic labs illustrate engineering principles; they are not live employer systems.</p>
           <ul class="evidence-paths">
             <li><a href="${caseFile('finops')}#benchmark"><strong>Can the ledger be trusted?</strong> ${arrow}<small>Run the synthetic benchmark and compare totals with record-level checks.</small></a></li>
             <li><a href="${caseFile('delivery')}#architecture"><strong>How does deployment authenticate?</strong> ${arrow}<small>Inspect OIDC federation, Terraform boundaries, and what was verified in UAT.</small></a></li>
@@ -206,12 +206,14 @@ const home = `<main id="main" tabindex="-1">
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">Azure cloud &amp;<br class="hero-break"> platform engineer</h1>
-      <p class="hero-description">I design and build Azure platform controls for how infrastructure is deployed, who can change access, and how finance and engineering verify cloud spend.</p>
-      <p class="hero-context">Cloud Engineer at Godrej Industries Group</p>
+      <p class="hero-description">I build Azure platforms around three priorities: repeatable infrastructure delivery, controlled access, and cloud costs that finance and engineering can trust.</p>
+      <p class="hero-context">Cloud Engineer at Godrej Industries Group · Engineering since 2022</p>
       <div class="actions">
-        <a class="button primary" href="#work">View selected work <span aria-hidden="true">↓</span></a>
-        <a class="button secondary" href="${linkedIn}">LinkedIn ${arrow}</a>
+        <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="#review">Review by role <span aria-hidden="true">↓</span></a>
       </div>
+      <p class="hero-proofline"><strong>13</strong> case studies <span aria-hidden="true">·</span> <strong>4</strong> runnable labs <span aria-hidden="true">·</span> Source and tests available</p>
+      <a class="hero-brief-link" href="brief/index.html">Professional brief · print or share <span aria-hidden="true">↗</span></a>
     </div>
     ${reviewBrief}
   </section>
@@ -220,6 +222,42 @@ const home = `<main id="main" tabindex="-1">
     <div class="section-title"><h2 id="work-title">Selected engineering work</h2>
       <a class="text-link" href="#archive">All 13 case studies <span aria-hidden="true">↓</span></a></div>
     <div class="card-grid">${Object.keys(featured).map(card).join('\n    ')}</div>
+  </section>
+
+  <section class="shell review-routes" id="review" aria-labelledby="review-title">
+    <div class="section-title"><h2 id="review-title">Choose your engineering review</h2>
+      <p>Four ways into the work, depending on the decisions your team needs to make.</p></div>
+    <div class="route-grid">
+      <article class="route-card">
+        <p class="eyebrow">01 / Platform &amp; architecture</p>
+        <h3>Can delivery be repeatable and secure?</h3>
+        <p>Federated deployment identity, Terraform boundaries, and private-network troubleshooting.</p>
+        <a href="work/delivery/index.html#architecture">Inspect the architecture <span aria-hidden="true">↗</span></a>
+        <a href="work/data/index.html#evidence">Run the private connectivity lab <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="route-card">
+        <p class="eyebrow">02 / Security &amp; identity</p>
+        <h3>Can an approved change still be unsafe?</h3>
+        <p>Plan-bound authorization, distinct execution identity, and stale-approval rejection.</p>
+        <a href="work/identity/index.html#architecture">Review the trust boundary <span aria-hidden="true">↗</span></a>
+        <a href="chronicle/index.html#lab-id">Try the approval lab <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="route-card">
+        <p class="eyebrow">03 / FinOps &amp; reliability</p>
+        <h3>Can finance trust the numbers?</h3>
+        <p>Separate cost bases, reconcile individual records, and publish a complete cache version.</p>
+        <a href="work/finops/index.html#results">Read the reported findings <span aria-hidden="true">↗</span></a>
+        <a href="work/finops/index.html#benchmark">Inspect the synthetic benchmark <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="route-card">
+        <p class="eyebrow">04 / AI &amp; automation</p>
+        <h3>Where should automation stop?</h3>
+        <p>Catalog-controlled service routing, confidence thresholds, and human escalation in a prototype.</p>
+        <a href="work/itsm/index.html#architecture">Review the design <span aria-hidden="true">↗</span></a>
+        <a href="chronicle/index.html#lab-ai">Try the routing lab <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <p class="evidence-note"><strong>How to read the evidence:</strong> production results are project-reported, UAT findings are not production measurements, and public labs use synthetic inputs. Case-study limitations explain what has not been independently verified.</p>
   </section>
 
   ${engineeringEvidence}
@@ -253,6 +291,30 @@ const home = `<main id="main" tabindex="-1">
 </main>`;
 
 const detailedEvidence = {
+  data: `<section class="case-block" id="evidence">
+    <h2>Private-path fault isolation lab</h2>
+    <p>Change the probe results to explore why a private DNS answer, successful TCP connection and authorized data operation are different evidence. This is a synthetic decision model, not a live Azure diagnostic.</p>
+    <div class="path-lab" data-path-lab>
+      <p class="eyebrow">Interactive reference experiment</p>
+      <div class="path-inputs">
+        <label>Private DNS<select name="dns" disabled><option value="pass" selected>Expected private address</option><option value="fail">Unexpected or failed lookup</option><option value="unknown">Not measured</option></select></label>
+        <label>Transport<select name="transport" disabled><option value="pass" selected>TCP connection succeeds</option><option value="fail">Connection fails</option><option value="unknown">Not measured</option></select></label>
+        <label>Data authorization<select name="authorization" disabled><option value="pass">Operation allowed</option><option value="fail" selected>Operation denied</option><option value="unknown">Not measured</option></select></label>
+      </div>
+      <ol class="path-stages" aria-label="Ordered evidence boundaries">
+        <li data-stage="dns" data-state="pass"><span>01 · Private DNS</span><strong>pass</strong></li>
+        <li data-stage="transport" data-state="pass"><span>02 · Transport</span><strong>pass</strong></li>
+        <li data-stage="authorization" data-state="fail"><span>03 · Authorization</span><strong>fail</strong></li>
+      </ol>
+      <p class="path-verdict" role="status" data-path-verdict>Blocked · Data authorization</p>
+      <noscript><p>The controls require JavaScript. The example above shows successful resolution and transport but denied data access.</p></noscript>
+    </div>
+    <div class="artifact"><h3>Reproduce the model</h3><p>All 27 combinations of the three probe states are covered, plus malformed input. The model stops at the first failed or unmeasured boundary; later probes are not interpreted as proof of a working path.</p>
+      <pre><code>node --test diagnose.test.js</code></pre>
+      <div class="actions"><a class="button secondary" download href="../../evidence/network/diagnose.js">Download model ↓</a><a class="button secondary" download href="../../evidence/network/diagnose.test.js">Download tests ↓</a></div>
+      <p class="small">Save both files together. Real Azure paths also depend on endpoint approval, TLS, service-specific firewall policy, credentials and runtime context. Consult <a href="https://learn.microsoft.com/en-us/troubleshoot/azure/private-link/troubleshoot-private-endpoint-connectivity-failure">Microsoft's private endpoint troubleshooting guide</a> for actual diagnostics. This model does not establish the cause or resolution of the original incident.</p>
+    </div>
+  </section>`,
   finops: `<section class="case-block" id="evidence">
     <h2>Reproduce the reconciliation check</h2>
     <p>Compare row IDs and integer cent amounts independently of the total. The same reference code runs both this example and the downloadable tests.</p>
@@ -426,7 +488,7 @@ for (const project of projects) {
     title: studies[project.id].title + ' | Sanket Verma',
     description: studies[project.id].abstract,
     path, prefix: '../../', page: caseStudy(project),
-    scripts: project.id === 'finops' ? proofScripts : [],
+    scripts: project.id === 'finops' ? proofScripts : project.id === 'data' ? ['evidence/network/diagnose.js', 'assets/path-lab.js'] : [],
   }));
 }
 const embeddedSource = file => escape(readFileSync(new URL(file, root), 'utf8').trimEnd());
@@ -435,6 +497,6 @@ write('chronicle/index.html', readFileSync(new URL('chronicle.html', import.meta
   .replace('%%RECONCILE_SOURCE%%', () => embeddedSource('evidence/finops/reconcile.js'))
   .replaceAll('%%MODEL_SOURCE%%', () => embeddedSource('evidence/chronicle/models.js')));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  ['', ...projects.map(({ id }) => casePath(id)), 'chronicle/'].map(path => '  <url><loc>' + homepage + path + '</loc></url>').join('\n') +
+  ['', ...projects.map(({ id }) => casePath(id)), 'chronicle/', 'brief/'].map(path => '  <url><loc>' + homepage + path + '</loc></url>').join('\n') +
   '\n</urlset>\n');
 console.log('Built the portfolio homepage, Chronicle, and ' + projects.length + ' case studies.');

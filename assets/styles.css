@@ -430,3 +430,56 @@ button { font: inherit; cursor: pointer; }
   .shell { width: 100%; }
   a { color: #111; }
 }
+
+/* Evidence-first review paths: static, keyboard-accessible and responsive. */
+.review-routes { padding-block: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid var(--line); }
+.route-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+.route-card { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; padding: clamp(1rem,2.5vw,1.5rem); background: var(--surface); border: 1px solid var(--line); border-radius: .45rem; }
+.route-card h3 { font-size: clamp(1.12rem,2vw,1.42rem); }
+.route-card > p:not(.eyebrow) { color: var(--muted); font-size: .91rem; line-height: 1.5; margin-bottom: .3rem; }
+.route-card a { display: inline-flex; align-items: center; gap: .4rem; min-height: 32px; font-weight: 680; font-size: .86rem; }
+.evidence-note { max-width: 85ch; margin-top: 1rem; padding: .85rem 1rem; border-left: 3px solid var(--accent); background: #e9eee5; color: var(--muted); font-size: .87rem; }
+.evidence-note strong { color: var(--ink); }
+@media (max-width: 680px) { .route-grid { grid-template-columns: 1fr; } .route-card a { min-height: 44px; } }
+@media print { .route-card { break-inside: avoid; } .review-routes { padding-block: 1rem; } }
+
+/* Print-friendly, independently addressable professional brief. */
+.professional-brief { max-width: 52rem; padding-block: clamp(2rem,5vw,4rem); }
+.professional-brief h1 { margin-top: .5rem; font-size: clamp(3rem,8vw,5.4rem); }
+.brief-role { font-size: clamp(1.2rem,3vw,1.65rem); font-weight: 650; margin-top: .6rem; }
+.brief-intro { max-width: 70ch; margin-top: .6rem; color: var(--muted); }
+.brief-contact { margin-top: .8rem; overflow-wrap: anywhere; }
+.brief-print { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+.professional-brief section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.professional-brief h2 { font-size: clamp(1.65rem,4vw,2.35rem); margin-bottom: .7rem; }
+.professional-brief article + article { margin-top: .9rem; }
+.professional-brief article h3 { font-size: 1rem; }
+.professional-brief article p { margin-top: .22rem; }
+.brief-evidence, .brief-footnote { color: var(--muted); font-size: .82rem; }
+.brief-footnote { margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: .65rem; }
+.hero-brief-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .87rem; font-weight: 650; margin-top: .3rem; }
+@media print {
+  .professional-brief { max-width: none; padding: 0; font-size: 10pt; line-height: 1.35; }
+  .professional-brief h1 { font-size: 30pt; letter-spacing: -.035em; }
+  .professional-brief h2 { font-size: 17pt; margin-bottom: 5pt; }
+  .professional-brief h3, .professional-brief article h3 { font-size: 11pt; }
+  .brief-role { font-size: 14pt; }
+  .professional-brief section { margin-top: 10pt; padding-top: 6pt; }
+  .professional-brief article { break-inside: avoid; }
+  .professional-brief article + article { margin-top: 5pt; }
+  .brief-evidence, .brief-footnote { font-size: 9pt; }
+}
+.hero-proofline { margin-top: .75rem; font-size: .8rem; color: var(--muted); }
+.hero-proofline strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.path-lab { margin-top: 1rem; padding: clamp(.85rem,2vw,1.4rem); border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); }
+.path-inputs, .path-stages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; margin-top: .8rem; }
+.path-inputs label { display: grid; gap: .3rem; font-size: .8rem; font-weight: 650; min-width: 0; }
+.path-inputs select { width: 100%; min-height: 44px; border: 1px solid #82998c; background: var(--surface); color: var(--ink); font: inherit; border-radius: .25rem; padding: .4rem; }
+.path-stages { list-style: none; padding: 0; }
+.path-stages li { padding: .65rem; border: 1px solid var(--line); border-radius: .25rem; font-size: .8rem; overflow-wrap: anywhere; }
+.path-stages strong { display: block; text-transform: uppercase; margin-top: .2rem; }
+.path-stages [data-state="pass"] { border-left: 4px solid #237356; }
+.path-stages [data-state="fail"] { border-left: 4px solid #a34c25; }
+.path-stages [data-state="unknown"], .path-stages [data-state="not evaluated"] { border-left: 4px solid #7d887e; }
+.path-verdict { font-weight: 700; margin-top: .85rem; padding: .6rem .75rem; background: #e9eee5; }
+@media (max-width: 680px) { .path-inputs, .path-stages { grid-template-columns: 1fr; } }

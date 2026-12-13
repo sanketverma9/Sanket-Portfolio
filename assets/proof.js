@@ -8,7 +8,7 @@ for (const panel of document.querySelectorAll('[data-ledger-proof]')) {
   const controls = [...panel.querySelectorAll('[data-example]')];
   const report = panel.querySelector('[data-proof-result]');
   const descriptions = {
-    offset: 'Two amounts changed in opposite directions. The total still matches.',
+    offset: 'Two amounts changed in opposite directions. The total still matches. Record-level reconciliation catches what a total-only check misses.',
     duplicate: 'The first charge appears twice, increasing the ingested total.',
     match: 'Each charge ID and amount matches its source record.',
   };
