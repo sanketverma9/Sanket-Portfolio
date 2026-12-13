@@ -86,8 +86,8 @@ function header(prefix, overview) {
 function footer(prefix) {
   return `<footer class="site-footer" id="contact">
     <div class="shell footer-inner">
-      <div><h2>${prefix ? "Let’s talk Azure." : "Let’s solve a technology problem."}</h2>
-      <p>${prefix ? "For roles in cloud architecture, platform engineering, or identity and FinOps, reach me on LinkedIn." : 'For employment, consulting, integration, automation or troubleshooting, explore my <a href="solutions/index.html">solution areas</a> or reach me on LinkedIn.'}</p></div>
+      <div><h2>Let’s solve a technology problem.</h2>
+      <p>For employment, consulting, integration, automation or troubleshooting, explore my <a href="${prefix}solutions/index.html">solution areas</a> or reach me on LinkedIn.</p></div>
       <div class="footer-links">
         <a class="button primary" href="${linkedIn}">Connect on LinkedIn ${arrow}</a>
         <a href="${github}">GitHub ${arrow}</a>
@@ -120,7 +120,7 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="${homepage}assets/social-card.png">
-  <meta property="og:image:alt" content="Sanket Verma, Azure cloud and platform engineer">
+  <meta property="og:image:alt" content="Sanket Verma, technology engineer and problem solver">
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}
   ${scripts.map(src => `<script src="${prefix + src}" defer></script>`).join('\n  ')}
 </head>
@@ -218,7 +218,7 @@ const home = `<main id="main" tabindex="-1">
     <div class="hero-copy">
       <h1 id="hero-title">Technology engineer.<br class="hero-break"> Problem solver.</h1>
       <p class="hero-description">I take on unfamiliar technology problems, break them down to first principles, learn what the problem demands, and turn that understanding into working solutions. No predefined technology stack: the problem determines the approach.</p>
-      <p class="hero-context">Cloud Engineer at Godrej Industries Group · Engineering since 2022</p>
+      <p class="hero-context">Engineering since 2022 · Architecture, implementation and troubleshooting</p>
       <div class="actions">
         <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="solutions/index.html">Explore solution areas <span aria-hidden="true">↗</span></a>
