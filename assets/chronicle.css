@@ -1,3 +1,4 @@
+@font-face{font-family:Inter;src:url("fonts/inter.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--night:#0b0c13;--ink:#f5f1e9;--muted:#c5c1cf;--muted2:#a7a4b8;--line:#42404e;--panel:#10121eea;--accent:#f8b898;--blue:#a9d8ff;--green:#9ee5c2;--serif:"Iowan Old Style",Georgia,serif;--sans:Inter,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--read:0}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:84px}

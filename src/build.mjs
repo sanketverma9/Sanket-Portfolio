@@ -77,7 +77,7 @@ function header(prefix, overview) {
         <a href="${overview ? '' : prefix + 'index.html'}#work">Work</a>
         <a href="${overview ? '' : prefix + 'index.html'}#evidence">Evidence</a>
         <a href="${overview ? '' : prefix + 'index.html'}#experience">Experience</a>
-        <a href="#contact">Contact</a>
+        ${overview ? '<a href="solutions/index.html">Capabilities</a>\n        ' : ''}<a href="#contact">Contact</a>
       </nav>
     </div>
   </header>`;
@@ -164,12 +164,19 @@ function ledgerProof(prefix, expanded = false) {
   </div>`;
 }
 
+const studyGraphics = {
+  "finops": "<svg viewBox=\"0 0 320 94\" role=\"img\" aria-label=\"Matching totals hide mismatched records\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><rect x=\"20\" y=\"15\" width=\"90\" height=\"62\" rx=\"5\"/><rect x=\"210\" y=\"15\" width=\"90\" height=\"62\" rx=\"5\"/><path d=\"M32 37h66M32 56h66M222 37h66M222 56h66M110 45h100\" stroke-dasharray=\"3 4\"/></g><g fill=\"currentColor\" font-size=\"10\" font-family=\"monospace\"><text x=\"31\" y=\"30\">SOURCE</text><text x=\"221\" y=\"30\">INGEST</text><text x=\"32\" y=\"50\">125 / 75</text><text x=\"222\" y=\"50\">150 / 50</text><text x=\"32\" y=\"69\">200</text><text x=\"222\" y=\"69\">200</text></g><circle cx=\"160\" cy=\"45\" r=\"16\" fill=\"#fdfcf8\" stroke=\"#a34c25\"/><path d=\"m154 39 12 12m0-12-12 12\" stroke=\"#a34c25\" stroke-width=\"2\"/></svg>",
+  "itsm": "<svg viewBox=\"0 0 320 94\" role=\"img\" aria-label=\"Policy routes, clarifies or defers classifier proposals\"><g stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"><rect x=\"15\" y=\"31\" width=\"82\" height=\"32\" rx=\"5\"/><path d=\"M97 47h23m80 0h22m0-30v60m0-60h16m-16 30h16m-16 30h16M160 18l40 29-40 29-40-29z\"/><rect x=\"238\" y=\"5\" width=\"69\" height=\"24\" rx=\"4\"/><rect x=\"238\" y=\"35\" width=\"69\" height=\"24\" rx=\"4\"/><rect x=\"238\" y=\"65\" width=\"69\" height=\"24\" rx=\"4\"/></g><g fill=\"currentColor\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\"><text x=\"56\" y=\"51\">CLASSIFY</text><text x=\"160\" y=\"51\">POLICY</text><text x=\"272\" y=\"21\">ROUTE</text><text x=\"272\" y=\"51\">CLARIFY</text><text x=\"272\" y=\"81\">DEFER</text></g></svg>",
+  "identity": "<svg viewBox=\"0 0 320 94\" role=\"img\" aria-label=\"Approved and current plans must match before execution\"><g stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"><rect x=\"12\" y=\"14\" width=\"88\" height=\"28\" rx=\"4\"/><rect x=\"12\" y=\"52\" width=\"88\" height=\"28\" rx=\"4\"/><path d=\"M100 28h24v19m-24 19h24V47h13m46 0h33M160 24l23 23-23 23-23-23z\"/><rect x=\"216\" y=\"31\" width=\"92\" height=\"32\" rx=\"4\"/></g><g fill=\"currentColor\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\"><text x=\"56\" y=\"32\">APPROVED</text><text x=\"56\" y=\"70\">CURRENT</text><text x=\"160\" y=\"51\">=</text><text x=\"262\" y=\"51\">EXECUTE</text></g></svg>"
+};
+
 function card(id) {
   const project = projectById(id);
   const item = featured[id];
   return `<article class="work-card" id="case-${id}">
     <div class="card-top"><p class="eyebrow">${escape(project.kind)}</p>
     <span class="status">${escape(item.status)}</span></div>
+    <div class="study-visual">${studyGraphics[id]}</div>
     <h3><a href="${caseFile(id)}" data-legacy-case>${escape(item.title)} ${arrow}</a></h3>
     <p>${escape(item.summary)}</p>
     <div class="card-proof"><strong>${escape(item.result)}</strong><span>${escape(item.resultLabel)}</span></div>
@@ -186,13 +193,11 @@ function archiveRow(id) {
 
 const homeDescription = 'Sanket Verma is a technology engineer and problem solver focused on understanding complex systems, building reliable solutions, and integrating software, infrastructure, data, security and automation.';
 const reviewBrief = `<aside class="review-brief" aria-labelledby="review-heading">
-    <div class="review-heading"><h2 id="review-heading">Engineering principles</h2>
-      <a href="chronicle/index.html">Open the Chronicle ${arrow}</a></div>
-    <dl>
-      <div><dt>Integrity</dt><dd><a href="${caseFile('finops')}#evidence">Verify the records, not just the total <small>Detect errors that aggregate checks conceal</small></a></dd></div>
-      <div><dt>Authority</dt><dd><a href="${caseFile('identity')}#evidence">Bind execution to exact approval <small>Detect changes between review and execution</small></a></dd></div>
-      <div><dt>Uncertainty</dt><dd><a href="${caseFile('sap')}#evidence">Recover without repeating an effect <small>Preserve durable state across an ambiguous API response</small></a></dd></div>
-    </dl>
+    <p class="eyebrow">Method / systems thinking</p>
+    <h2 id="review-heading">Understand. Build. Verify.</h2>
+    <svg class="method-map" viewBox="0 0 320 145" role="img" aria-label="Continuous engineering cycle: understand, design, build and validate"><g fill="none" stroke="#7d9e91" stroke-width="1.4"><path d="M83 36H237L276 73 237 110H83L44 73Z"/><path d="M83 36l154 74M237 36 83 110" stroke-dasharray="3 6"/><circle cx="160" cy="73" r="27" stroke="#cee3d7"/><circle cx="160" cy="73" r="20" stroke="#cee3d7" stroke-dasharray="2 4"/></g><g fill="#d5e9db" font-size="12" font-family="monospace" text-anchor="middle"><text x="83" y="22">UNDERSTAND</text><text x="237" y="22">DESIGN</text><text x="83" y="133">VALIDATE</text><text x="237" y="133">BUILD</text><text x="160" y="77" font-size="10">SYSTEM</text></g><g fill="#d5e9db"><circle cx="83" cy="36" r="5"/><circle cx="237" cy="36" r="5"/><circle cx="83" cy="110" r="5"/><circle cx="237" cy="110" r="5"/></g></svg>
+    <div class="principle-links"><a href="work/finops/index.html#evidence">Integrity <span aria-hidden="true">↗</span></a><a href="work/identity/index.html#evidence">Authority <span aria-hidden="true">↗</span></a><a href="work/sap/index.html#evidence">Recovery <span aria-hidden="true">↗</span></a></div>
+    <a class="chronicle-link" href="chronicle/index.html">Explore the Engineering Chronicle <span aria-hidden="true">↗</span></a>
   </aside>`;
 
 const engineeringEvidence = `<section class="evidence-section" id="evidence" aria-labelledby="evidence-title">
@@ -216,22 +221,23 @@ const engineeringEvidence = `<section class="evidence-section" id="evidence" ari
 const home = `<main id="main" tabindex="-1">
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title">Technology engineer.<br class="hero-break"> Problem solver.</h1>
-      <p class="hero-description">I take on unfamiliar technology problems, break them down to first principles, learn what the problem demands, and turn that understanding into working solutions. No predefined technology stack: the problem determines the approach.</p>
+      <p class="eyebrow hero-kicker">Independent thinking · Practical engineering</p>
+      <h1 id="hero-title">Technology engineer.<br class="hero-break"> <span>Problem solver.</span></h1>
+      <p class="hero-description">I investigate unfamiliar systems, learn what the problem demands, and build solutions that work. The problem determines the technology.</p>
       <p class="hero-context">Engineering since 2022 · Architecture, implementation and troubleshooting</p>
       <div class="actions">
         <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="solutions/index.html">Explore solution areas <span aria-hidden="true">↗</span></a>
       </div>
       <p class="hero-proofline"><strong>6</strong> selected studies <span aria-hidden="true">·</span> <strong>4</strong> runnable labs <span aria-hidden="true">·</span> Source and tests available</p>
-      <a class="hero-brief-link" href="brief/index.html">Professional brief · print or share <span aria-hidden="true">↗</span></a>
-      <a class="hero-brief-link" href="#review">Technical review by role <span aria-hidden="true">↓</span></a>
+      <div class="hero-links"><a class="hero-brief-link" href="brief/index.html">Professional brief <span aria-hidden="true">↗</span></a>
+      <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a></div>
     </div>
     ${reviewBrief}
   </section>
 
   <section class="shell selected" id="work" aria-labelledby="work-title">
-    <div class="section-title"><h2 id="work-title">Flagship engineering studies</h2>
+    <div class="section-title"><h2 id="work-title">Selected engineering work</h2>
       <a class="text-link" href="#archive">Investigations &amp; field notes <span aria-hidden="true">↓</span></a></div>
     <div class="card-grid">${Object.keys(featured).map(card).join('\n    ')}</div>
   </section>

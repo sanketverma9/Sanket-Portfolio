@@ -56,7 +56,7 @@ assert.ok(readFileSync(new URL('sitemap.xml', root), 'utf8').includes('https://s
 
 const solutions = html.get(new URL('solutions/index.html', root).pathname);
 assert.ok(homepage.includes('href="solutions/index.html"'), 'Solution areas must be discoverable.');
-assert.equal((solutions.match(/class="route-card"/g) ?? []).length, 14);
+assert.equal((solutions.match(/class="route-card" id="domain-\d+"/g) ?? []).length, 14);
 assert.ok(solutions.includes('not a completed client implementation'));
 assert.ok(solutions.includes('do not imply production experience'));
 assert.ok(readFileSync(new URL('sitemap.xml', root), 'utf8').includes('https://sanketverma.online/solutions/'));
@@ -71,6 +71,14 @@ const workflowCase = html.get(new URL('work/sap/index.html', root).pathname);
 assert.ok(workflowCase.includes('Independent experiment: the ambiguous commit'));
 assert.ok(workflowCase.includes('evidence/workflow/workflow.py') && workflowCase.includes('evidence/workflow/test_workflow.py'));
 assert.ok(workflowCase.includes('does not establish exactly-once behavior'));
+
+assert.equal((homepage.match(/class="study-visual"/g) ?? []).length,3);
+assert.ok(homepage.includes('class="method-map"') && homepage.includes('Capabilities</a>'));
+assert.equal((solutions.match(/id="domain-\d+"/g) ?? []).length,14);
+const fonts = ['assets/fonts/inter.woff2','assets/fonts/space-grotesk.woff2'];
+const fontBytes = fonts.reduce((n,path) => { const b=readFileSync(new URL(path,root));assert.equal(b.subarray(0,4).toString(),'wOF2');return n+b.byteLength; },0);
+assert.ok(fontBytes < 85000,'Combined local font budget exceeded');
+console.log('Local variable fonts: ' + fontBytes + ' bytes.');
 
 const critical = ['index.html', 'assets/styles.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);

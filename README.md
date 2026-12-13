@@ -25,3 +25,7 @@ The SAP orchestration investigation links an independent Python/SQLite reference
 ## Publication
 
 The root homepage, `brief/`, `solutions/`, `work/`, `assets/`, `chronicle/`, `evidence/`, `robots.txt`, and `sitemap.xml` can be served as static files. Preserve `CNAME` and `.nojekyll` for the existing GitHub Pages setup. Project outcomes are labeled by maturity and evidence source. The experiments use synthetic data.
+
+## Design system
+
+Locally hosted Inter and Space Grotesk Latin variable WOFF2 files are sourced from Fontsource; their SIL Open Font License texts are included beside the assets. The homepage and research pages share a light editorial design; the Chronicle deliberately retains a dark exhibition treatment. SVG study diagrams use existing project concepts, not stock imagery. No external font requests are required.
