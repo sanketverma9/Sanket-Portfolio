@@ -16,7 +16,7 @@ node evidence/finops/benchmark.js
 python -m unittest discover -s evidence/workflow -p 'test_*.py' -v
 ```
 
-Edit `src/projects.json` for project records, `src/research.mjs` for research framing, or `src/chronicle.html` for the Chronicle, then rebuild. `assets/social-card.png` was rendered at 1200 × 630 from `src/social-preview.html`. Update that preview and raster together when the headline or featured result changes.
+Edit `src/projects.json` for project records, `src/research.mjs` for research framing, or `src/chronicle.html` for the Chronicle, then rebuild. `assets/social-card.png` was rendered at 1200 × 630 from `src/social-preview.html`. Update that preview and raster together when the headline changes. Run `python src/render-social.py` after installing Playwright and Chromium to regenerate the 1200 × 630 preview.
 
 `qa.py` exercises the four labs, five viewport widths, and all 13 articles without JavaScript. It requires Python, Playwright, and Chromium. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed browser. `AUDIT.md` and `validation.json` document an earlier version.
 

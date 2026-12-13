@@ -64,6 +64,8 @@ assert.ok(readFileSync(new URL('sitemap.xml', root), 'utf8').includes('https://s
 assert.ok(!/Microsoft ecosystem and beyond|Microsoft Ecosystem Solutions/i.test(homepage + solutions + brief), 'Brand positioning must be vendor-independent.');
 assert.deepEqual(matches(homepage, /<article class="work-card" id="case-([^"]+)"/g), ['finops','itsm','identity']);
 assert.ok(homepage.includes('Engineering field notes') && homepage.includes('Technical investigations'));
+assert.ok(homepage.includes('<details class="field-notes" id="field-notes">'));
+assert.ok(homepage.includes('Recovering safely from ambiguous API commits'));
 
 const workflowCase = html.get(new URL('work/sap/index.html', root).pathname);
 assert.ok(workflowCase.includes('Independent experiment: the ambiguous commit'));

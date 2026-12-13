@@ -44,6 +44,12 @@ with sync_playwright() as playwright:
             page.wait_for_url(f"**/index.html#{section}")
             assert page.locator(f"#{section}").is_visible()
         assert page.evaluate("document.documentElement.scrollWidth") <= width
+        notes = page.locator("#field-notes")
+        assert notes.get_attribute("open") is None
+        notes.locator("summary").click()
+        assert notes.locator("li").count() == 7
+        assert notes.locator("li").first.is_visible()
+        notes.locator("summary").click()
         page.locator('a[href="#review"]').click()
         assert page.locator("#review .route-card").count() == 4
         assert page.evaluate("document.documentElement.scrollWidth") <= width

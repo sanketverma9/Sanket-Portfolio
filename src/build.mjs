@@ -180,8 +180,8 @@ function card(id) {
 function archiveRow(id) {
   const project = projectById(id);
   return `<li id="case-${id}"><a href="${caseFile(id)}" data-legacy-case>
-    <div><strong>${escape(project.title)}</strong><span>${escape(project.lead)}</span></div>
-    <span class="status">${escape(project.status)}</span>${arrow}</a></li>`;
+    <div><strong>${escape(id === 'sap' ? 'Recovering safely from ambiguous API commits' : project.title)}</strong><span>${escape(id === 'sap' ? 'Durable uncertainty, verified receipts and safe replay across system boundaries.' : project.lead)}</span></div>
+    <span class="status">${escape(id === 'sap' ? 'Mock prototype · tested reference' : project.status)}</span>${arrow}</a></li>`;
 }
 
 const homeDescription = 'Sanket Verma is a technology engineer and problem solver focused on understanding complex systems, building reliable solutions, and integrating software, infrastructure, data, security and automation.';
@@ -189,9 +189,9 @@ const reviewBrief = `<aside class="review-brief" aria-labelledby="review-heading
     <div class="review-heading"><h2 id="review-heading">Engineering principles</h2>
       <a href="chronicle/index.html">Open the Chronicle ${arrow}</a></div>
     <dl>
-      <div><dt>Delivery</dt><dd><a href="${caseFile('delivery')}#architecture">Federate deployment identity <small>Reusable Terraform patterns and short-lived Azure credentials</small></a></dd></div>
-      <div><dt>Access</dt><dd><a href="${caseFile('identity')}#architecture">Revalidate approved changes <small>Approval binds to the role and scope before a separate executor acts</small></a></dd></div>
-      <div><dt>Cost reporting</dt><dd><a href="${caseFile('finops')}#architecture">Publish reconciled cost data <small>Scheduled exports, record-level checks, and a versioned serving cache</small></a></dd></div>
+      <div><dt>Integrity</dt><dd><a href="${caseFile('finops')}#evidence">Verify the records, not just the total <small>Detect errors that aggregate checks conceal</small></a></dd></div>
+      <div><dt>Authority</dt><dd><a href="${caseFile('identity')}#evidence">Bind execution to exact approval <small>Detect changes between review and execution</small></a></dd></div>
+      <div><dt>Uncertainty</dt><dd><a href="${caseFile('sap')}#evidence">Recover without repeating an effect <small>Preserve durable state across an ambiguous API response</small></a></dd></div>
     </dl>
   </aside>`;
 
@@ -294,9 +294,11 @@ const home = `<main id="main" tabindex="-1">
       <p>Implementation and diagnostic work with transferable engineering decisions.</p>
     </div>
     <ul class="archive-list">${technicalOrder.map(archiveRow).join('\n    ')}</ul>
-    <h3 class="archive-subtitle">Engineering field notes</h3>
-    <p class="archive-note">Focused operational patterns and exploratory work, kept separate from the flagship studies. These are useful implementation references, not standalone demonstrations of advanced systems engineering.</p>
+    <details class="field-notes" id="field-notes">
+      <summary>Engineering field notes <span class="status">7 supporting records</span></summary>
+    <p class="archive-note">Operational references and exploratory work, separate from the selected studies.</p>
     <ul class="archive-list">${noteOrder.map(archiveRow).join('\n    ')}</ul>
+    </details>
     <div class="chronicle-callout">
       <div><h3>The Engineering Chronicle</h3>
       <p>Explore the cinematic edition, the full FinOps lab, access approvals, and service routing.</p></div>

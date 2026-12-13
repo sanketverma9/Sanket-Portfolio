@@ -13,6 +13,7 @@
   <meta property="og:description" content="A cross-domain approach to enterprise technology problems, with practical engagement scopes and linked engineering evidence.">
   <meta property="og:url" content="https://sanketverma.online/solutions/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sanketverma.online/assets/social-card.png">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -92,7 +93,7 @@
         <p class="eyebrow">09 / Technology domain</p>
         <h3>Software &amp; application engineering</h3>
         <p>Custom applications, API development, integrations and modernization.</p>
-        <p class="small"><strong>Technology scope:</strong> Python, Go, Java, C#, .NET, JavaScript, TypeScript, React, REST, gRPC, distributed systems and mobile/web architecture.</p>
+        <p class="small"><strong>Technology scope:</strong> Python, Go, Java, C, C++, Rust, C#, .NET, JavaScript, TypeScript, React, REST, gRPC, distributed systems, web, mobile and embedded software.</p>
         <a href="../work/aws/index.html">Local application exploration <span aria-hidden="true">↗</span></a>
       </article>
       <article class="route-card">
@@ -106,7 +107,7 @@
         <p class="eyebrow">11 / Technology domain</p>
         <h3>IT operations &amp; service management</h3>
         <p>Incident diagnosis, operational runbooks, service desk integration and lifecycle automation.</p>
-        <p class="small"><strong>Technology scope:</strong> Windows, Linux, networking, virtualization, storage, backup, disaster recovery, ITSM, observability and incident response.</p>
+        <p class="small"><strong>Technology scope:</strong> Windows, Linux, Unix, operating systems, networking, hardware, virtualization, storage, backup, disaster recovery, ITSM, observability and incident response.</p>
         <a href="../work/snapshot/index.html">Snapshot lifecycle case <span aria-hidden="true">↗</span></a>
       </article>
       <article class="route-card">
@@ -133,7 +134,7 @@
       </div>
     </section>
     <section class="shell review-routes" aria-labelledby="background-title">
-      <div class="section-title"><h2 id="background-title">Experience beyond cloud infrastructure</h2><p>Selected previously reported work; separate from proposed solution areas.</p></div>
+      <div class="section-title"><h2 id="background-title">Additional professional experience</h2><p>Selected previously reported work; separate from proposed solution areas.</p></div>
       <div class="route-grid">
         <article class="route-card prior-card"><h3>Modern work migrations</h3><p>Microsoft 365 migration work involving Google Workspace, GoDaddy email, Exchange Online and OneDrive, including troubleshooting and post-migration configuration.</p><p class="status">Professional experience · self-reported</p></article>
         <article class="route-card prior-card"><h3>Business systems integration</h3><p>Dynamics NAV to Business Central migration work and investigation of OData authentication and integration behavior.</p><p class="status">Professional experience · self-reported</p></article>
@@ -150,7 +151,7 @@
         <li><h3>Prototype and validate</h3><p>Use synthetic data or a sanctioned sandbox, test edge cases, and agree on success before production changes.</p></li>
         <li><h3>Deliver and hand over</h3><p>Agree scope and access, implement with change control, document the solution, and define monitoring and rollback.</p></li>
       </ol>
-      <div class="artifact"><h3>Reference solution: connected employee onboarding</h3><p>Illustrative design, not a completed client implementation. Connect HR intake to an approval workflow, identity provisioning, device compliance, access reviews and reporting.</p><ol class="architecture"><li><h3>Intake</h3><p>Power Apps or SharePoint captures a validated request in Dataverse or Lists.</p></li><li><h3>Approval</h3><p>Power Automate routes approvals with an auditable request ID and explicit ownership.</p></li><li><h3>Provisioning</h3><p>Microsoft Graph and Entra manage approved identity and group changes with least privilege; Intune handles enrollment policy.</p></li><li><h3>Integration</h3><p>Azure Functions or Logic Apps handles external HR/ERP interfaces, retries and idempotency.</p></li><li><h3>Measurement</h3><p>Power BI or Fabric reports completion time, exceptions and control coverage. Copilot may assist with approved knowledge retrieval, not bypass authorization.</p></li></ol><p>Acceptance checks: duplicate requests do not provision twice; denied requests create no access; failed integration retries are auditable; sensitive information is scoped; deprovisioning and rollback are tested.</p></div>
+      <div class="artifact"><h3>Reference architecture: reliable cross-system operations</h3><p>Illustrative design, not a completed client implementation. The same underlying problem appears in payments, ERP fulfillment, access provisioning and deployment automation: an external system may commit while the caller loses the response.</p><ol class="architecture"><li><h3>Intake and policy</h3><p>Validate the business request, identify the owner, bind approval to the specific change, and create a durable operation key.</p></li><li><h3>Durable state</h3><p>Use a transactional journal or outbox. Persist the intended operation before dispatch and retain payload identity across retries.</p></li><li><h3>External execution</h3><p>Choose the appropriate API, queue or integration adapter. Never assume a distributed transaction or universal idempotency contract.</p></li><li><h3>Reconciliation</h3><p>Compare authoritative receipts against the intended effect. Hold uncertain operations for investigation when safe replay cannot be established.</p></li><li><h3>Recovery and observability</h3><p>Expose exception states, audit events, retry policy, compensation limits, and operational recovery procedures.</p></li></ol><p>Acceptance checks: crash and acknowledgement loss preserve uncertainty, mismatched receipts cannot prove completion, and replay requires a stable key with atomic remote deduplication.</p><p><a class="text-link" href="../work/sap/index.html#evidence">Inspect the independent executable reference and failure tests ↗</a></p></div>
     </section>
     <section class="shell review-routes" id="contact" aria-labelledby="contact-title">
       <div class="section-title"><h2 id="contact-title">Bring me a problem.</h2><p>Employment, consulting, troubleshooting or project-based collaboration, subject to agreed availability and scope.</p></div>

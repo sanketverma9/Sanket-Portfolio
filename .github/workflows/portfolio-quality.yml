@@ -29,22 +29,5 @@ jobs:
         run: |
           python -m pip install playwright==1.58.0
           python -m playwright install --with-deps chromium
-      - name: Render social preview for release
-        if: github.ref == 'refs/heads/portfolio/engineering-depth'
-        run: |
-          python - <<'PY'
-          import base64
-          from pathlib import Path
-          from playwright.sync_api import sync_playwright
-          with sync_playwright() as playwright:
-              browser = playwright.chromium.launch()
-              page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
-              page.goto((Path.cwd() / "src/social-preview.html").as_uri())
-              assert page.evaluate("document.documentElement.scrollWidth") == 1200
-              assert page.evaluate("document.documentElement.scrollHeight") == 630
-              image = page.screenshot()
-              browser.close()
-          print("SOCIAL_PREVIEW_PNG=" + base64.b64encode(image).decode())
-          PY
       - name: Browser regression tests
         run: python qa.py

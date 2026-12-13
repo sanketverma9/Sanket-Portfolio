@@ -55,9 +55,9 @@
     <div class="review-heading"><h2 id="review-heading">Engineering principles</h2>
       <a href="chronicle/index.html">Open the Chronicle <span aria-hidden="true">↗</span></a></div>
     <dl>
-      <div><dt>Delivery</dt><dd><a href="work/delivery/index.html#architecture">Federate deployment identity <small>Reusable Terraform patterns and short-lived Azure credentials</small></a></dd></div>
-      <div><dt>Access</dt><dd><a href="work/identity/index.html#architecture">Revalidate approved changes <small>Approval binds to the role and scope before a separate executor acts</small></a></dd></div>
-      <div><dt>Cost reporting</dt><dd><a href="work/finops/index.html#architecture">Publish reconciled cost data <small>Scheduled exports, record-level checks, and a versioned serving cache</small></a></dd></div>
+      <div><dt>Integrity</dt><dd><a href="work/finops/index.html#evidence">Verify the records, not just the total <small>Detect errors that aggregate checks conceal</small></a></dd></div>
+      <div><dt>Authority</dt><dd><a href="work/identity/index.html#evidence">Bind execution to exact approval <small>Detect changes between review and execution</small></a></dd></div>
+      <div><dt>Uncertainty</dt><dd><a href="work/sap/index.html#evidence">Recover without repeating an effect <small>Preserve durable state across an ambiguous API response</small></a></dd></div>
     </dl>
   </aside>
   </section>
@@ -205,10 +205,11 @@
     <div><strong>Private data connectivity diagnostics</strong><span>Isolating gateway, identity, DNS and storage failures across analytics services.</span></div>
     <span class="status">Troubleshooting case study</span><span aria-hidden="true">↗</span></a></li>
     <li id="case-sap"><a href="work/sap/index.html" data-legacy-case>
-    <div><strong>SAP transport import orchestration</strong><span>A safety-focused automation core for approved SAP transport imports.</span></div>
-    <span class="status">Mock-tested prototype</span><span aria-hidden="true">↗</span></a></li></ul>
-    <h3 class="archive-subtitle">Engineering field notes</h3>
-    <p class="archive-note">Focused operational patterns and exploratory work, kept separate from the flagship studies. These are useful implementation references, not standalone demonstrations of advanced systems engineering.</p>
+    <div><strong>Recovering safely from ambiguous API commits</strong><span>Durable uncertainty, verified receipts and safe replay across system boundaries.</span></div>
+    <span class="status">Mock prototype · tested reference</span><span aria-hidden="true">↗</span></a></li></ul>
+    <details class="field-notes" id="field-notes">
+      <summary>Engineering field notes <span class="status">7 supporting records</span></summary>
+    <p class="archive-note">Operational references and exploratory work, separate from the selected studies.</p>
     <ul class="archive-list"><li id="case-containers"><a href="work/containers/index.html" data-legacy-case>
     <div><strong>Multi-component container operations</strong><span>Application runtime delivery and troubleshooting across cloud environments.</span></div>
     <span class="status">Operational engineering</span><span aria-hidden="true">↗</span></a></li>
@@ -230,6 +231,7 @@
     <li id="case-aws"><a href="work/aws/index.html" data-legacy-case>
     <div><strong>AWS application platform exploration</strong><span>Full-stack application integration and evaluation of AWS deployment alternatives.</span></div>
     <span class="status">Local implementation · research</span><span aria-hidden="true">↗</span></a></li></ul>
+    </details>
     <div class="chronicle-callout">
       <div><h3>The Engineering Chronicle</h3>
       <p>Explore the cinematic edition, the full FinOps lab, access approvals, and service routing.</p></div>
