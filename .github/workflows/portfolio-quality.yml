@@ -31,3 +31,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Browser regression tests
         run: python qa.py
+      - name: Visual design regression checks
+        env:
+          DESIGN_PREVIEW: ${{ github.ref == 'refs/heads/portfolio/design-system' && '1' || '0' }}
+        run: python design_qa.py

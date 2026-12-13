@@ -38,3 +38,6 @@
   .paper .case-block > p:not(.small){font-size:.97rem}
   .artifact-link{margin-left:0}
 }
+
+.case-visual { color:var(--accent); background:#edf2ec; padding:clamp(.7rem,2vw,1.4rem); border:1px solid var(--line); border-radius:.4rem; margin-bottom:.8rem; }
+.case-visual svg { width:100%; max-width:38rem; height:auto; display:block; margin:auto; }

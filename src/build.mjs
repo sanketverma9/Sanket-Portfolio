@@ -448,7 +448,7 @@ function caseStudy(project) {
         <section class="case-block" id="architecture">
           <h2>Method and architecture</h2>
           <p>${escape(sections.find(([key]) => key === 'Design & implementation')[1])}</p>
-          <figure class="method-figure">
+          <figure class="method-figure">${studyGraphics[id] ? '\n            <div class="case-visual">' + studyGraphics[id] + '</div>' : ''}
             <ol class="architecture">${flow.map((stage, i) => `<li><h3>${escape(stage)}</h3><p>${escape(stageNotes[i])}</p></li>`).join('\n          ')}</ol>
             <figcaption>Figure 1. Logical stages, ordered from input to verification.</figcaption>
           </figure>

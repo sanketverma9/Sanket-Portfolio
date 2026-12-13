@@ -58,7 +58,7 @@ const solutions = html.get(new URL('solutions/index.html', root).pathname);
 assert.ok(homepage.includes('href="solutions/index.html"'), 'Solution areas must be discoverable.');
 assert.equal((solutions.match(/class="route-card" id="domain-\d+"/g) ?? []).length, 14);
 assert.ok(solutions.includes('not a completed client implementation'));
-assert.ok(solutions.includes('do not imply production experience'));
+assert.ok(solutions.includes('not claims of production experience'));
 assert.ok(readFileSync(new URL('sitemap.xml', root), 'utf8').includes('https://sanketverma.online/solutions/'));
 
 assert.ok(!/Microsoft ecosystem and beyond|Microsoft Ecosystem Solutions/i.test(homepage + solutions + brief), 'Brand positioning must be vendor-independent.');
@@ -75,6 +75,9 @@ assert.ok(workflowCase.includes('does not establish exactly-once behavior'));
 assert.equal((homepage.match(/class="study-visual"/g) ?? []).length,3);
 assert.ok(homepage.includes('class="method-map"') && homepage.includes('Capabilities</a>'));
 assert.equal((solutions.match(/id="domain-\d+"/g) ?? []).length,14);
+assert.equal((solutions.match(/class="technology-details"/g) ?? []).length,14);
+for(const id of ['finops','itsm','identity']) assert.ok(html.get(new URL('work/'+id+'/index.html',root).pathname).includes('class="case-visual"'));
+
 const fonts = ['assets/fonts/inter.woff2','assets/fonts/space-grotesk.woff2'];
 const fontBytes = fonts.reduce((n,path) => { const b=readFileSync(new URL(path,root));assert.equal(b.subarray(0,4).toString(),'wOF2');return n+b.byteLength; },0);
 assert.ok(fontBytes < 85000,'Combined local font budget exceeded');
