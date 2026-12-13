@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
 const projectData = JSON.parse(readFileSync(new URL('projects.json', import.meta.url), 'utf8'));
 const casePaths = projectData.map(project => 'work/' + project.id + '/index.html');
-const paths = ['index.html', 'chronicle/index.html', ...casePaths];
+const paths = ['index.html', 'chronicle/index.html', 'brief/index.html', ...casePaths];
 const html = new Map(paths.map(path => [
   new URL(path, root).pathname,
   readFileSync(new URL(path, root), 'utf8'),
@@ -46,6 +46,13 @@ for (const target of ['work/delivery/index.html#architecture','work/data/index.h
 }
 assert.ok(review.includes('production results are project-reported') && review.includes('synthetic inputs'));
 assert.ok(homepage.includes('href="#review"'), 'Homepage needs a direct review entry point.');
+
+assert.ok(homepage.includes('href="brief/index.html"'), 'Professional brief must be discoverable.');
+const brief = html.get(new URL('brief/index.html', root).pathname);
+assert.ok(brief.includes('rel="canonical" href="https://sanketverma.online/brief/"'));
+assert.ok(brief.includes('project-reported') && brief.includes('integration pending'));
+assert.ok(!/<script\b/i.test(brief), 'Professional brief must remain script-free.');
+assert.ok(readFileSync(new URL('sitemap.xml', root), 'utf8').includes('https://sanketverma.online/brief/'));
 
 const critical = ['index.html', 'assets/styles.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
