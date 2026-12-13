@@ -83,6 +83,15 @@ const fontBytes = fonts.reduce((n,path) => { const b=readFileSync(new URL(path,r
 assert.ok(fontBytes < 85000,'Combined local font budget exceeded');
 console.log('Local variable fonts: ' + fontBytes + ' bytes.');
 
+assert.ok(homepage.includes('<strong>5</strong> interactive labs'));
+assert.ok(homepage.includes('href="research/diagnosis/index.html"'));
+assert.ok(brief.includes('five interactive labs'));
+const canonicals = paths.map(path => html.get(new URL(path,root).pathname).match(/<link rel="canonical" href="([^"]+)"/)?.[1]);
+assert.ok(canonicals.every(Boolean), 'Every public page must declare a canonical URL');
+assert.equal(new Set(canonicals).size, paths.length);
+const sitemap = readFileSync(new URL('sitemap.xml',root),'utf8');
+for (const canonical of canonicals) assert.ok(sitemap.includes('<loc>'+canonical+'</loc>'), 'Missing canonical in sitemap: '+canonical);
+
 const critical = ['index.html', 'assets/styles.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
 assert.ok(rawBytes < 55_000, 'Homepage HTML + CSS + JS exceed 55 KB.');
