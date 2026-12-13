@@ -41,7 +41,7 @@ assert.deepEqual([...linkedCases].sort(), [...casePaths].sort(), 'Homepage must 
 const review = homepage.match(/<section class="shell review-routes"[\s\S]*?<\/section>/)?.[0];
 assert.ok(review, 'Role-based review must be available without JavaScript.');
 assert.equal((review.match(/class="route-card"/g) ?? []).length, 4);
-for (const target of ['work/delivery/index.html#architecture','work/data/index.html#architecture','work/identity/index.html#architecture','chronicle/index.html#lab-id','work/finops/index.html#results','work/finops/index.html#benchmark','work/itsm/index.html#architecture','chronicle/index.html#lab-ai']) {
+for (const target of ['work/delivery/index.html#architecture','work/data/index.html#evidence','work/identity/index.html#architecture','chronicle/index.html#lab-id','work/finops/index.html#results','work/finops/index.html#benchmark','work/itsm/index.html#architecture','chronicle/index.html#lab-ai']) {
   assert.ok(review.includes('href="' + target + '"'), 'Missing review route: ' + target);
 }
 assert.ok(review.includes('production results are project-reported') && review.includes('synthetic inputs'));
