@@ -38,6 +38,15 @@ const homepage = html.get(new URL('index.html', root).pathname);
 const linkedCases = matches(homepage, /href="(work\/[^"]+\/index\.html)" data-legacy-case/g);
 assert.deepEqual([...linkedCases].sort(), [...casePaths].sort(), 'Homepage must link to every case study.');
 
+const review = homepage.match(/<section class="shell review-routes"[\s\S]*?<\/section>/)?.[0];
+assert.ok(review, 'Role-based review must be available without JavaScript.');
+assert.equal((review.match(/class="route-card"/g) ?? []).length, 4);
+for (const target of ['work/delivery/index.html#architecture','work/data/index.html#architecture','work/identity/index.html#architecture','chronicle/index.html#lab-id','work/finops/index.html#results','work/finops/index.html#benchmark','work/itsm/index.html#architecture','chronicle/index.html#lab-ai']) {
+  assert.ok(review.includes('href="' + target + '"'), 'Missing review route: ' + target);
+}
+assert.ok(review.includes('production results are project-reported') && review.includes('synthetic inputs'));
+assert.ok(homepage.includes('href="#review"'), 'Homepage needs a direct review entry point.');
+
 const critical = ['index.html', 'assets/styles.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
 assert.ok(rawBytes < 55_000, 'Homepage HTML + CSS + JS exceed 55 KB.');
