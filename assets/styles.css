@@ -483,3 +483,5 @@ button { font: inherit; cursor: pointer; }
 .path-stages [data-state="unknown"], .path-stages [data-state="not evaluated"] { border-left: 4px solid #7d887e; }
 .path-verdict { font-weight: 700; margin-top: .85rem; padding: .6rem .75rem; background: #e9eee5; }
 @media (max-width: 680px) { .path-inputs, .path-stages { grid-template-columns: 1fr; } }
+.archive-subtitle { font-size: 1.35rem; margin-top: 2rem; }
+.archive-note { max-width: 75ch; color: var(--muted); margin: .4rem 0 .85rem; font-size: .9rem; }
