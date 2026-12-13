@@ -65,6 +65,11 @@ assert.ok(!/Microsoft ecosystem and beyond|Microsoft Ecosystem Solutions/i.test(
 assert.deepEqual(matches(homepage, /<article class="work-card" id="case-([^"]+)"/g), ['finops','itsm','identity']);
 assert.ok(homepage.includes('Engineering field notes') && homepage.includes('Technical investigations'));
 
+const workflowCase = html.get(new URL('work/sap/index.html', root).pathname);
+assert.ok(workflowCase.includes('Independent experiment: the ambiguous commit'));
+assert.ok(workflowCase.includes('evidence/workflow/workflow.py') && workflowCase.includes('evidence/workflow/test_workflow.py'));
+assert.ok(workflowCase.includes('does not establish exactly-once behavior'));
+
 const critical = ['index.html', 'assets/styles.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
 assert.ok(rawBytes < 55_000, 'Homepage HTML + CSS + JS exceed 55 KB.');
