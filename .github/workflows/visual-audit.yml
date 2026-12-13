@@ -1,0 +1,45 @@
+name: Visual design audit
+on:
+  push:
+    branches: ['audit/visual-review']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Render and inspect design
+        run: |
+          python - <<'PY'
+          import base64, json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          root=Path.cwd()
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for key,path,w,h in [('home-desktop','index.html',1440,900),('home-mobile','index.html',390,844),('case-desktop','work/finops/index.html',1440,900),('solutions-mobile','solutions/index.html',390,844),('chronicle-desktop','chronicle/index.html',1440,900),('brief-desktop','brief/index.html',1440,900)]:
+                  page=browser.new_page(viewport={'width':w,'height':h}, reduced_motion='reduce')
+                  page.goto((root/path).as_uri())
+                  page.evaluate('document.fonts.ready')
+                  data=page.evaluate("""() => {
+                    const selectors=['h1','h2','.hero-description','.hero-context','.hero-proofline','.hero-brief-link','.hero .actions','.review-brief','.selected','.site-header','.work-card','.work-card > p','.status','.route-card','.route-card > p','.footer-inner p a','.case-block > p','.brief-intro'];
+                    const out={height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,fonts:[...document.fonts].map(f=>f.family),nodes:{}};
+                    for(const sel of selectors){const e=document.querySelector(sel);if(!e)continue;const s=getComputedStyle(e),r=e.getBoundingClientRect();out.nodes[sel]={x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height),font:s.fontFamily,size:s.fontSize,line:s.lineHeight,color:s.color,bg:s.backgroundColor};}
+                    return out;
+                  }""")
+                  print('AUDIT '+key+' '+json.dumps(data),flush=True)
+                  print('IMAGE_'+key+'='+base64.b64encode(page.screenshot(type='jpeg',quality=52)).decode(),flush=True)
+                  if key=='home-desktop':
+                      page.locator('#work').scroll_into_view_if_needed()
+                      print('IMAGE_home-work='+base64.b64encode(page.screenshot(type='jpeg',quality=48)).decode(),flush=True)
+                  page.close()
+              browser.close()
+          PY
