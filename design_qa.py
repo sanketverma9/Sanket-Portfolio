@@ -41,7 +41,8 @@ with sync_playwright() as p:
         assert contrast(*data["footer"])>=4.5,data
         assert min(data["nav"])>=44,data
         if w==1440: assert data["card"]<760,data
-        if w==390: 
+        if w==390:
+            assert page.locator(".mobile-chronicle").is_visible()
             assert data["card"]<700,data
             assert page.locator(".work-card h3").first.bounding_box()["y"]<844,data
         assert page.evaluate("Array.from(document.querySelectorAll('.work-card')).every(c=>c.querySelector('h3').getBoundingClientRect().top<c.querySelector('.study-visual').getBoundingClientRect().top)"),data
@@ -82,7 +83,10 @@ with sync_playwright() as p:
         assert all(x[1]=="loaded" for x in data["fonts"]),data
         assert page.locator("html").get_attribute("data-motion")=="off"
         print("CHRONICLE",w,json.dumps(data),flush=True)
-        if w in (1440,390): capture(page,"chronicle-new-"+str(w))
+        if w in (1440,390):
+            capture(page,"chronicle-new-"+str(w))
+            page.locator("#lab-fin").scroll_into_view_if_needed()
+            capture(page,"chronicle-lab-"+str(w))
         page.close()
     if os.environ.get("DESIGN_PREVIEW")=="1":
         page=open_page(browser,"src/social-preview.html",1200,630)

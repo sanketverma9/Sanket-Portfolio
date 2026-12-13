@@ -527,3 +527,6 @@ button { font: inherit; cursor: pointer; }
 @media(min-width:891px){.work-card h3{min-height:2.55em}}
 @media(min-width:681px) and (max-width:890px){.work-card h3{min-height:3.8em}}
 @media(min-width:356px) and (max-width:680px){.hero .actions .button{flex:1 1 0;min-width:0;font-size:.8rem;padding-inline:.45rem;gap:.3rem;text-align:center}.hero .actions .button span{flex:none}}
+
+.hero-links .mobile-chronicle{display:none}
+@media(max-width:680px){.hero-links .mobile-chronicle{display:inline-flex}}
