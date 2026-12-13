@@ -29,3 +29,7 @@ The root homepage, `brief/`, `solutions/`, `work/`, `assets/`, `chronicle/`, `ev
 ## Design system
 
 Locally hosted Inter and Space Grotesk Latin variable WOFF2 files are sourced from Fontsource; their SIL Open Font License texts are included beside the assets. The homepage and research pages share a light editorial design; the Chronicle deliberately retains a dark exhibition treatment. SVG study diagrams use existing project concepts, not stock imagery. No external font requests are required.
+
+## Independent fault diagnosis
+
+The research library links a bounded Boolean fault diagnosis model with exhaustive oracle checks. Run `node --test evidence/diagnosis/diagnose.test.js`. The capability page offers a local-only project brief formatter; it does not send or persist submissions. The cross-browser workflow checks Firefox and WebKit and reports automated WCAG findings from axe-core; it is not full accessibility certification.

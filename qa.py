@@ -71,9 +71,21 @@ with sync_playwright() as playwright:
             assert expected in page.locator("[data-path-verdict]").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth") <= width
         assert not faults, faults
+        page.goto((ROOT / "research" / "diagnosis" / "index.html").as_uri())
+        assert page.locator("#hypotheses li").count() == 3
+        page.select_option('[name="catalog"]', 'healthy')
+        page.select_option('[name="bound"]', '1')
+        assert page.locator("#hypotheses li").all_text_contents() == ["gateway"]
+        page.select_option('[name="worker"]', 'failed')
+        assert "No explanation" in page.locator("#diagnosis-verdict").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
         page.goto((ROOT / "solutions" / "index.html").as_uri())
         assert page.locator("#domains .route-card").count() == 14
         assert page.locator("#approach").is_visible()
+        page.locator(".engagement summary").click()
+        page.locator('[name="outcome"]').fill("Restore a fictional service")
+        page.locator("#prepare-brief").click()
+        assert "Restore a fictional service" in page.locator("#engagement-output").input_value()
         assert page.evaluate("document.documentElement.scrollWidth") <= width
         assert not faults, faults
         page.close()
