@@ -1,6 +1,6 @@
 # Sanket Verma · Engineering portfolio
 
-Open `index.html` to review the portfolio or `chronicle/index.html` to explore the animated edition. The Chronicle uses a continuous canvas across all chapters and honors the system's reduced-motion preference. Its three synthetic labs run locally; a fourth is available in the private data connectivity case study. All 13 research case studies are readable without JavaScript.
+Open `index.html` to review the portfolio or `chronicle/index.html` to explore the animated edition. The Chronicle uses a continuous canvas across all chapters and honors the system's reduced-motion preference. Its three synthetic labs run locally; a fourth is available in the private data connectivity case study. The library preserves all 13 records: three flagship studies, three technical investigations and seven field notes, readable without JavaScript.
 
 The [professional brief](brief/index.html) is a script-free, print-friendly overview. The quality workflow checks reproducible generated output, link integrity, model tests, and Chromium regression tests on pull requests and portfolio branches.
 
@@ -13,11 +13,14 @@ node src/build.mjs
 node src/check.mjs
 node --test evidence/finops/reconcile.test.js evidence/chronicle/models.test.js evidence/network/diagnose.test.js
 node evidence/finops/benchmark.js
+python -m unittest discover -s evidence/workflow -p 'test_*.py' -v
 ```
 
-Edit `src/projects.json` for project records, `src/research.mjs` for research framing, or `src/chronicle.html` for the Chronicle, then rebuild. `assets/social-card.png` was rendered at 1200 × 630 from `src/social-preview.html`. Update that preview and raster together when the headline or featured result changes.
+Edit `src/projects.json` for project records, `src/research.mjs` for research framing, or `src/chronicle.html` for the Chronicle, then rebuild. `assets/social-card.png` was rendered at 1200 × 630 from `src/social-preview.html`. Update that preview and raster together when the headline changes. Run `python src/render-social.py` after installing Playwright and Chromium to regenerate the 1200 × 630 preview.
 
 `qa.py` exercises the four labs, five viewport widths, and all 13 articles without JavaScript. It requires Python, Playwright, and Chromium. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed browser. `AUDIT.md` and `validation.json` document an earlier version.
+
+The SAP orchestration investigation links an independent Python/SQLite reference for ambiguous commits, durable uncertainty, idempotent replay and reconciliation. It uses two synthetic databases and no external systems.
 
 ## Publication
 

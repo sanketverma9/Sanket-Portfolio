@@ -44,6 +44,12 @@ with sync_playwright() as playwright:
             page.wait_for_url(f"**/index.html#{section}")
             assert page.locator(f"#{section}").is_visible()
         assert page.evaluate("document.documentElement.scrollWidth") <= width
+        notes = page.locator("#field-notes")
+        assert notes.get_attribute("open") is None
+        notes.locator("summary").click()
+        assert notes.locator("li").count() == 7
+        assert notes.locator("li").first.is_visible()
+        notes.locator("summary").click()
         page.locator('a[href="#review"]').click()
         assert page.locator("#review .route-card").count() == 4
         assert page.evaluate("document.documentElement.scrollWidth") <= width
@@ -77,7 +83,10 @@ with sync_playwright() as playwright:
         page.goto((ROOT / "work" / case / "index.html").as_uri())
         for section in ("abstract", "architecture", "results", "limitations"):
             assert page.locator(f"#{section}").is_visible(), (case, section)
-        assert page.locator(".architecture li").count() == 5
+        assert page.locator("#architecture .architecture li").count() == 5
+        if case == "sap":
+            assert page.locator("#evidence .architecture li").count() == 3
+            assert page.locator("#evidence a[download]").count() == 2
     browser.close()
 
 print("Verified five viewport widths, four labs, and 13 research case studies.")

@@ -15,13 +15,13 @@ const featured = {
     resultLabel: 'One reported workflow',
     inspection: ['Reproduce the reconciliation check', 'evidence'],
   },
-  delivery: {
-    title: 'Federated Azure infrastructure delivery',
-    status: 'Implementation · UAT reported',
-    summary: 'Improved shared Terraform delivery with federated credentials and diagnosed private connectivity and startup failures in UAT.',
-    result: 'OIDC + Terraform',
-    resultLabel: 'Federated Azure deployments',
-    inspection: ['Inspect the deployment architecture', 'architecture'],
+  itsm: {
+    title: 'Making AI-driven decisions safe to automate',
+    status: 'Architecture · prototype',
+    summary: 'Designed catalog-constrained AI classification, deterministic routing and approval policies that abstain when information is incomplete.',
+    result: 'Classify → constrain → abstain',
+    resultLabel: 'Policy-controlled automation',
+    inspection: ['Inspect the routing experiment', 'evidence'],
   },
   identity: {
     title: 'Approval controls for Azure access changes',
@@ -45,12 +45,23 @@ const roleHistory = [
   ['2022 – Aug 2025', 'Cloud Engineer → Senior Cloud Engineer', 'Intelegain Technologies',
     'Mentored five engineers while working on cloud modernization and infrastructure automation across client environments.'],
 ];
-const moreOrder = ['itsm', 'toolkit', 'containers', 'data', 'sso', 'snapshot', 'dns', 'sap', 'remedy', 'aws'];
+const technicalOrder = ['delivery', 'data', 'sap'];
+const noteOrder = ['containers', 'sso', 'toolkit', 'snapshot', 'dns', 'remedy', 'aws'];
+const moreOrder = [...technicalOrder, ...noteOrder];
+const caseIds = ['finops', 'delivery', 'identity', 'itsm', 'toolkit', 'containers', 'data', 'sso', 'snapshot', 'dns', 'sap', 'remedy', 'aws'];
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[char]));
 const projectById = id => projects.find(project => project.id === id);
-const projectTitle = project => featured[project.id]?.title ?? project.title;
+const caseFeatured = { finops: featured.finops, identity: featured.identity, delivery: {
+    title: 'Federated Azure infrastructure delivery',
+    status: 'Implementation · UAT reported',
+    summary: 'Improved shared Terraform delivery with federated credentials and diagnosed private connectivity and startup failures in UAT.',
+    result: 'OIDC + Terraform',
+    resultLabel: 'Federated Azure deployments',
+    inspection: ['Inspect the deployment architecture', 'architecture'],
+  } };
+const projectTitle = project => caseFeatured[project.id]?.title ?? project.title;
 const caseFile = id => 'work/' + id + '/index.html';
 const casePath = id => 'work/' + id + '/';
 const arrow = '<span aria-hidden="true">↗</span>';
@@ -75,8 +86,8 @@ function header(prefix, overview) {
 function footer(prefix) {
   return `<footer class="site-footer" id="contact">
     <div class="shell footer-inner">
-      <div><h2>${prefix ? "Let’s talk Azure." : "Let’s solve a technology problem."}</h2>
-      <p>${prefix ? "For roles in cloud architecture, platform engineering, or identity and FinOps, reach me on LinkedIn." : 'For employment, consulting, integration, automation or troubleshooting, explore my <a href="solutions/index.html">solution areas</a> or reach me on LinkedIn.'}</p></div>
+      <div><h2>Let’s solve a technology problem.</h2>
+      <p>For employment, consulting, integration, automation or troubleshooting, explore my <a href="${prefix}solutions/index.html">solution areas</a> or reach me on LinkedIn.</p></div>
       <div class="footer-links">
         <a class="button primary" href="${linkedIn}">Connect on LinkedIn ${arrow}</a>
         <a href="${github}">GitHub ${arrow}</a>
@@ -109,7 +120,7 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="${homepage}assets/social-card.png">
-  <meta property="og:image:alt" content="Sanket Verma, Azure cloud and platform engineer">
+  <meta property="og:image:alt" content="Sanket Verma, technology engineer and problem solver">
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}
   ${scripts.map(src => `<script src="${prefix + src}" defer></script>`).join('\n  ')}
 </head>
@@ -169,18 +180,18 @@ function card(id) {
 function archiveRow(id) {
   const project = projectById(id);
   return `<li id="case-${id}"><a href="${caseFile(id)}" data-legacy-case>
-    <div><strong>${escape(project.title)}</strong><span>${escape(project.lead)}</span></div>
-    <span class="status">${escape(project.status)}</span>${arrow}</a></li>`;
+    <div><strong>${escape(id === 'sap' ? 'Recovering safely from ambiguous API commits' : project.title)}</strong><span>${escape(id === 'sap' ? 'Durable uncertainty, verified receipts and safe replay across system boundaries.' : project.lead)}</span></div>
+    <span class="status">${escape(id === 'sap' ? 'Mock prototype · tested reference' : project.status)}</span>${arrow}</a></li>`;
 }
 
-const homeDescription = 'Sanket Verma explores and builds enterprise technology solutions across the Microsoft ecosystem and beyond, grounded in Azure, security, automation and systems integration.';
+const homeDescription = 'Sanket Verma is a technology engineer and problem solver focused on understanding complex systems, building reliable solutions, and integrating software, infrastructure, data, security and automation.';
 const reviewBrief = `<aside class="review-brief" aria-labelledby="review-heading">
-    <div class="review-heading"><h2 id="review-heading">Platform decisions</h2>
+    <div class="review-heading"><h2 id="review-heading">Engineering principles</h2>
       <a href="chronicle/index.html">Open the Chronicle ${arrow}</a></div>
     <dl>
-      <div><dt>Delivery</dt><dd><a href="${caseFile('delivery')}#architecture">Federate deployment identity <small>Reusable Terraform patterns and short-lived Azure credentials</small></a></dd></div>
-      <div><dt>Access</dt><dd><a href="${caseFile('identity')}#architecture">Revalidate approved changes <small>Approval binds to the role and scope before a separate executor acts</small></a></dd></div>
-      <div><dt>Cost reporting</dt><dd><a href="${caseFile('finops')}#architecture">Publish reconciled cost data <small>Scheduled exports, record-level checks, and a versioned serving cache</small></a></dd></div>
+      <div><dt>Integrity</dt><dd><a href="${caseFile('finops')}#evidence">Verify the records, not just the total <small>Detect errors that aggregate checks conceal</small></a></dd></div>
+      <div><dt>Authority</dt><dd><a href="${caseFile('identity')}#evidence">Bind execution to exact approval <small>Detect changes between review and execution</small></a></dd></div>
+      <div><dt>Uncertainty</dt><dd><a href="${caseFile('sap')}#evidence">Recover without repeating an effect <small>Preserve durable state across an ambiguous API response</small></a></dd></div>
     </dl>
   </aside>`;
 
@@ -206,13 +217,13 @@ const home = `<main id="main" tabindex="-1">
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">Technology engineer.<br class="hero-break"> Problem solver.</h1>
-      <p class="hero-description">I investigate complex technology problems, learn the tools they require, and build practical solutions. My foundation is Azure, security, automation and enterprise systems; my scope extends across the Microsoft ecosystem and beyond.</p>
-      <p class="hero-context">Cloud Engineer at Godrej Industries Group · Engineering since 2022</p>
+      <p class="hero-description">I take on unfamiliar technology problems, break them down to first principles, learn what the problem demands, and turn that understanding into working solutions. No predefined technology stack: the problem determines the approach.</p>
+      <p class="hero-context">Engineering since 2022 · Architecture, implementation and troubleshooting</p>
       <div class="actions">
         <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="solutions/index.html">Explore solution areas <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="hero-proofline"><strong>13</strong> case studies <span aria-hidden="true">·</span> <strong>4</strong> runnable labs <span aria-hidden="true">·</span> Source and tests available</p>
+      <p class="hero-proofline"><strong>6</strong> selected studies <span aria-hidden="true">·</span> <strong>4</strong> runnable labs <span aria-hidden="true">·</span> Source and tests available</p>
       <a class="hero-brief-link" href="brief/index.html">Professional brief · print or share <span aria-hidden="true">↗</span></a>
       <a class="hero-brief-link" href="#review">Technical review by role <span aria-hidden="true">↓</span></a>
     </div>
@@ -220,14 +231,14 @@ const home = `<main id="main" tabindex="-1">
   </section>
 
   <section class="shell selected" id="work" aria-labelledby="work-title">
-    <div class="section-title"><h2 id="work-title">Selected engineering work</h2>
-      <a class="text-link" href="#archive">All 13 case studies <span aria-hidden="true">↓</span></a></div>
+    <div class="section-title"><h2 id="work-title">Flagship engineering studies</h2>
+      <a class="text-link" href="#archive">Investigations &amp; field notes <span aria-hidden="true">↓</span></a></div>
     <div class="card-grid">${Object.keys(featured).map(card).join('\n    ')}</div>
   </section>
 
   <section class="shell review-routes" id="review" aria-labelledby="review-title">
     <div class="section-title"><h2 id="review-title">Choose your engineering review</h2>
-      <p>Four ways into the work, depending on the decisions your team needs to make.</p></div>
+      <p>Four perspectives on the engineering problems, independent of role or technology stack.</p></div>
     <div class="route-grid">
       <article class="route-card">
         <p class="eyebrow">01 / Platform &amp; architecture</p>
@@ -279,10 +290,15 @@ const home = `<main id="main" tabindex="-1">
 
   <section class="shell archive" id="archive" aria-labelledby="archive-title">
     <div class="section-title">
-      <h2 id="archive-title">More engineering work</h2>
-      <p>Prototypes, implementation notes, and operational case studies.</p>
+      <h2 id="archive-title">Technical investigations</h2>
+      <p>Implementation and diagnostic work with transferable engineering decisions.</p>
     </div>
-    <ul class="archive-list">${moreOrder.map(archiveRow).join('\n    ')}</ul>
+    <ul class="archive-list">${technicalOrder.map(archiveRow).join('\n    ')}</ul>
+    <details class="field-notes" id="field-notes">
+      <summary>Engineering field notes <span class="status">7 supporting records</span></summary>
+    <p class="archive-note">Operational references and exploratory work, separate from the selected studies.</p>
+    <ul class="archive-list">${noteOrder.map(archiveRow).join('\n    ')}</ul>
+    </details>
     <div class="chronicle-callout">
       <div><h3>The Engineering Chronicle</h3>
       <p>Explore the cinematic edition, the full FinOps lab, access approvals, and service routing.</p></div>
@@ -292,6 +308,18 @@ const home = `<main id="main" tabindex="-1">
 </main>`;
 
 const detailedEvidence = {
+  sap: `<section class="case-block" id="evidence">
+    <h2>Independent experiment: the ambiguous commit</h2>
+    <p>A request can commit remotely and still time out before its caller receives a response. Retrying a non-idempotent operation could repeat an irreversible effect. This independently authored reference tests durable uncertainty across two separate SQLite databases, standing in for the local workflow journal and an external system.</p>
+    <div class="artifact">
+      <h3>Three invariants</h3>
+      <ol class="architecture"><li><h3>Persist before sending</h3><p>Record the stable operation key, payload fingerprint and unknown state before attempting the side effect.</p></li><li><h3>Reconcile before guessing</h3><p>Only a matching remote receipt proves completion. A missing receipt does not prove that an in-flight request will never commit.</p></li><li><h3>Constrain replay</h3><p>Replay an uncertain operation only when the remote contract provides atomic idempotency for the same key and payload. Otherwise preserve uncertainty for investigation.</p></li></ol>
+      <p>The tests exercise response loss after remote commit, interruption before local completion, conflicting payloads, missing and mismatched evidence, restart recovery, and 20 concurrent replay attempts against the idempotent reference adapter.</p>
+      <pre><code>python -m unittest -v test_workflow.py</code></pre>
+      <div class="actions"><a class="button secondary" download href="../../evidence/workflow/workflow.py">Download implementation ↓</a><a class="button secondary" download href="../../evidence/workflow/test_workflow.py">Download tests ↓</a></div>
+      <p class="small">Save both files together. Python standard library only; no SAP, cloud account, credentials or external side effects. The model stores fingerprints rather than production request payloads and assumes durable local storage, authoritative receipts and an explicit remote idempotency contract. It does not establish exactly-once behavior for SAP, Remedy or any other real API. Production adapters need separate authorization, retention, observability, reconciliation and recovery controls.</p>
+    </div>
+  </section>`,
   data: `<section class="case-block" id="evidence">
     <h2>Private-path fault isolation lab</h2>
     <p>Change the probe results to explore why a private DNS answer, successful TCP connection and authorized data operation are different evidence. This is a synthetic decision model, not a live Azure diagnostic.</p>
@@ -370,7 +398,7 @@ node --test reconcile.test.js</code></pre>
 function caseStudy(project) {
   const { id, kind, role, sections, flow, stageNotes, decision, chips } = project;
   const study = studies[id];
-  const item = featured[id];
+  const item = caseFeatured[id];
   const title = study.title;
   const lab = labs[id];
   const headline = id === 'finops' ? item.result : project.proof;
@@ -471,7 +499,7 @@ if (ids.length !== projects.length || new Set(ids).size !== ids.length || ids.so
 }
 
 write('index.html', document({
-  title: 'Sanket Verma | Technology Engineer & Microsoft Ecosystem Solutions',
+  title: 'Sanket Verma | Technology Engineer & Problem Solver',
   description: homeDescription,
   page: home,
   scripts: [...proofScripts, 'assets/legacy-links.js'],
@@ -494,7 +522,7 @@ for (const project of projects) {
 }
 const embeddedSource = file => escape(readFileSync(new URL(file, root), 'utf8').trimEnd());
 write('chronicle/index.html', readFileSync(new URL('chronicle.html', import.meta.url), 'utf8')
-  .replace('%%CASE_IDS%%', ids.join(' '))
+  .replace('%%CASE_IDS%%', caseIds.join(' '))
   .replace('%%RECONCILE_SOURCE%%', () => embeddedSource('evidence/finops/reconcile.js'))
   .replaceAll('%%MODEL_SOURCE%%', () => embeddedSource('evidence/chronicle/models.js')));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
