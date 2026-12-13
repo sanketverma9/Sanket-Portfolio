@@ -1,6 +1,6 @@
 # Sanket Verma · Engineering portfolio
 
-Open `index.html` to review the portfolio or `chronicle/index.html` to explore the animated edition. The Chronicle uses a continuous canvas across all chapters and honors the system's reduced-motion preference. Its three synthetic labs run locally. All 13 research case studies are readable without JavaScript.
+Open `index.html` to review the portfolio or `chronicle/index.html` to explore the animated edition. The Chronicle uses a continuous canvas across all chapters and honors the system's reduced-motion preference. Its three synthetic labs run locally; a fourth is available in the private data connectivity case study. All 13 research case studies are readable without JavaScript.
 
 The [professional brief](brief/index.html) is a script-free, print-friendly overview. The quality workflow checks reproducible generated output, link integrity, model tests, and Chromium regression tests on pull requests and portfolio branches.
 
@@ -9,13 +9,13 @@ The [professional brief](brief/index.html) is a script-free, print-friendly over
 ```sh
 node src/build.mjs
 node src/check.mjs
-node --test evidence/finops/reconcile.test.js evidence/chronicle/models.test.js
+node --test evidence/finops/reconcile.test.js evidence/chronicle/models.test.js evidence/network/diagnose.test.js
 node evidence/finops/benchmark.js
 ```
 
 Edit `src/projects.json` for project records, `src/research.mjs` for research framing, or `src/chronicle.html` for the Chronicle, then rebuild. `assets/social-card.png` was rendered at 1200 × 630 from `src/social-preview.html`. Update that preview and raster together when the headline or featured result changes.
 
-`qa.py` exercises the three labs, five viewport widths, and all 13 articles without JavaScript. It requires Python, Playwright, and Chromium. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed browser. `AUDIT.md` and `validation.json` document an earlier version.
+`qa.py` exercises the four labs, five viewport widths, and all 13 articles without JavaScript. It requires Python, Playwright, and Chromium. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an installed browser. `AUDIT.md` and `validation.json` document an earlier version.
 
 ## Publication
 
