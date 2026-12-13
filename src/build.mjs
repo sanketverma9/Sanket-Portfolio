@@ -15,13 +15,13 @@ const featured = {
     resultLabel: 'One reported workflow',
     inspection: ['Reproduce the reconciliation check', 'evidence'],
   },
-  delivery: {
-    title: 'Federated Azure infrastructure delivery',
-    status: 'Implementation · UAT reported',
-    summary: 'Improved shared Terraform delivery with federated credentials and diagnosed private connectivity and startup failures in UAT.',
-    result: 'OIDC + Terraform',
-    resultLabel: 'Federated Azure deployments',
-    inspection: ['Inspect the deployment architecture', 'architecture'],
+  itsm: {
+    title: 'Making AI-driven decisions safe to automate',
+    status: 'Architecture · prototype',
+    summary: 'Designed catalog-constrained AI classification, deterministic routing and approval policies that abstain when information is incomplete.',
+    result: 'Classify → constrain → abstain',
+    resultLabel: 'Policy-controlled automation',
+    inspection: ['Inspect the routing experiment', 'evidence'],
   },
   identity: {
     title: 'Approval controls for Azure access changes',
@@ -45,12 +45,23 @@ const roleHistory = [
   ['2022 – Aug 2025', 'Cloud Engineer → Senior Cloud Engineer', 'Intelegain Technologies',
     'Mentored five engineers while working on cloud modernization and infrastructure automation across client environments.'],
 ];
-const moreOrder = ['itsm', 'toolkit', 'containers', 'data', 'sso', 'snapshot', 'dns', 'sap', 'remedy', 'aws'];
+const technicalOrder = ['delivery', 'data', 'sap'];
+const noteOrder = ['containers', 'sso', 'toolkit', 'snapshot', 'dns', 'remedy', 'aws'];
+const moreOrder = [...technicalOrder, ...noteOrder];
+const caseIds = ['finops', 'delivery', 'identity', 'itsm', 'toolkit', 'containers', 'data', 'sso', 'snapshot', 'dns', 'sap', 'remedy', 'aws'];
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[char]));
 const projectById = id => projects.find(project => project.id === id);
-const projectTitle = project => featured[project.id]?.title ?? project.title;
+const caseFeatured = { finops: featured.finops, identity: featured.identity, delivery: {
+    title: 'Federated Azure infrastructure delivery',
+    status: 'Implementation · UAT reported',
+    summary: 'Improved shared Terraform delivery with federated credentials and diagnosed private connectivity and startup failures in UAT.',
+    result: 'OIDC + Terraform',
+    resultLabel: 'Federated Azure deployments',
+    inspection: ['Inspect the deployment architecture', 'architecture'],
+  } };
+const projectTitle = project => caseFeatured[project.id]?.title ?? project.title;
 const caseFile = id => 'work/' + id + '/index.html';
 const casePath = id => 'work/' + id + '/';
 const arrow = '<span aria-hidden="true">↗</span>';
@@ -173,9 +184,9 @@ function archiveRow(id) {
     <span class="status">${escape(project.status)}</span>${arrow}</a></li>`;
 }
 
-const homeDescription = 'Sanket Verma explores and builds enterprise technology solutions across the Microsoft ecosystem and beyond, grounded in Azure, security, automation and systems integration.';
+const homeDescription = 'Sanket Verma is a technology engineer and problem solver focused on understanding complex systems, building reliable solutions, and integrating software, infrastructure, data, security and automation.';
 const reviewBrief = `<aside class="review-brief" aria-labelledby="review-heading">
-    <div class="review-heading"><h2 id="review-heading">Platform decisions</h2>
+    <div class="review-heading"><h2 id="review-heading">Engineering principles</h2>
       <a href="chronicle/index.html">Open the Chronicle ${arrow}</a></div>
     <dl>
       <div><dt>Delivery</dt><dd><a href="${caseFile('delivery')}#architecture">Federate deployment identity <small>Reusable Terraform patterns and short-lived Azure credentials</small></a></dd></div>
@@ -206,13 +217,13 @@ const home = `<main id="main" tabindex="-1">
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">Technology engineer.<br class="hero-break"> Problem solver.</h1>
-      <p class="hero-description">I investigate complex technology problems, learn the tools they require, and build practical solutions. My foundation is Azure, security, automation and enterprise systems; my scope extends across the Microsoft ecosystem and beyond.</p>
+      <p class="hero-description">I take on unfamiliar technology problems, break them down to first principles, learn what the problem demands, and turn that understanding into working solutions. No predefined technology stack: the problem determines the approach.</p>
       <p class="hero-context">Cloud Engineer at Godrej Industries Group · Engineering since 2022</p>
       <div class="actions">
         <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="solutions/index.html">Explore solution areas <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="hero-proofline"><strong>13</strong> case studies <span aria-hidden="true">·</span> <strong>4</strong> runnable labs <span aria-hidden="true">·</span> Source and tests available</p>
+      <p class="hero-proofline"><strong>6</strong> selected studies <span aria-hidden="true">·</span> <strong>4</strong> runnable labs <span aria-hidden="true">·</span> Source and tests available</p>
       <a class="hero-brief-link" href="brief/index.html">Professional brief · print or share <span aria-hidden="true">↗</span></a>
       <a class="hero-brief-link" href="#review">Technical review by role <span aria-hidden="true">↓</span></a>
     </div>
@@ -220,14 +231,14 @@ const home = `<main id="main" tabindex="-1">
   </section>
 
   <section class="shell selected" id="work" aria-labelledby="work-title">
-    <div class="section-title"><h2 id="work-title">Selected engineering work</h2>
-      <a class="text-link" href="#archive">All 13 case studies <span aria-hidden="true">↓</span></a></div>
+    <div class="section-title"><h2 id="work-title">Flagship engineering studies</h2>
+      <a class="text-link" href="#archive">Investigations &amp; field notes <span aria-hidden="true">↓</span></a></div>
     <div class="card-grid">${Object.keys(featured).map(card).join('\n    ')}</div>
   </section>
 
   <section class="shell review-routes" id="review" aria-labelledby="review-title">
     <div class="section-title"><h2 id="review-title">Choose your engineering review</h2>
-      <p>Four ways into the work, depending on the decisions your team needs to make.</p></div>
+      <p>Four perspectives on the engineering problems, independent of role or technology stack.</p></div>
     <div class="route-grid">
       <article class="route-card">
         <p class="eyebrow">01 / Platform &amp; architecture</p>
@@ -279,10 +290,13 @@ const home = `<main id="main" tabindex="-1">
 
   <section class="shell archive" id="archive" aria-labelledby="archive-title">
     <div class="section-title">
-      <h2 id="archive-title">More engineering work</h2>
-      <p>Prototypes, implementation notes, and operational case studies.</p>
+      <h2 id="archive-title">Technical investigations</h2>
+      <p>Implementation and diagnostic work with transferable engineering decisions.</p>
     </div>
-    <ul class="archive-list">${moreOrder.map(archiveRow).join('\n    ')}</ul>
+    <ul class="archive-list">${technicalOrder.map(archiveRow).join('\n    ')}</ul>
+    <h3 class="archive-subtitle">Engineering field notes</h3>
+    <p class="archive-note">Focused operational patterns and exploratory work, kept separate from the flagship studies. These are useful implementation references, not standalone demonstrations of advanced systems engineering.</p>
+    <ul class="archive-list">${noteOrder.map(archiveRow).join('\n    ')}</ul>
     <div class="chronicle-callout">
       <div><h3>The Engineering Chronicle</h3>
       <p>Explore the cinematic edition, the full FinOps lab, access approvals, and service routing.</p></div>
@@ -370,7 +384,7 @@ node --test reconcile.test.js</code></pre>
 function caseStudy(project) {
   const { id, kind, role, sections, flow, stageNotes, decision, chips } = project;
   const study = studies[id];
-  const item = featured[id];
+  const item = caseFeatured[id];
   const title = study.title;
   const lab = labs[id];
   const headline = id === 'finops' ? item.result : project.proof;
@@ -471,7 +485,7 @@ if (ids.length !== projects.length || new Set(ids).size !== ids.length || ids.so
 }
 
 write('index.html', document({
-  title: 'Sanket Verma | Technology Engineer & Microsoft Ecosystem Solutions',
+  title: 'Sanket Verma | Technology Engineer & Problem Solver',
   description: homeDescription,
   page: home,
   scripts: [...proofScripts, 'assets/legacy-links.js'],
@@ -494,7 +508,7 @@ for (const project of projects) {
 }
 const embeddedSource = file => escape(readFileSync(new URL(file, root), 'utf8').trimEnd());
 write('chronicle/index.html', readFileSync(new URL('chronicle.html', import.meta.url), 'utf8')
-  .replace('%%CASE_IDS%%', ids.join(' '))
+  .replace('%%CASE_IDS%%', caseIds.join(' '))
   .replace('%%RECONCILE_SOURCE%%', () => embeddedSource('evidence/finops/reconcile.js'))
   .replaceAll('%%MODEL_SOURCE%%', () => embeddedSource('evidence/chronicle/models.js')));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
