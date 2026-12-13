@@ -61,6 +61,10 @@ assert.ok(solutions.includes('not a completed client implementation'));
 assert.ok(solutions.includes('do not imply production experience'));
 assert.ok(readFileSync(new URL('sitemap.xml', root), 'utf8').includes('https://sanketverma.online/solutions/'));
 
+assert.ok(!/Microsoft ecosystem and beyond|Microsoft Ecosystem Solutions/i.test(homepage + solutions + brief), 'Brand positioning must be vendor-independent.');
+assert.deepEqual(matches(homepage, /<article class="work-card" id="case-([^"]+)"/g), ['finops','itsm','identity']);
+assert.ok(homepage.includes('Engineering field notes') && homepage.includes('Technical investigations'));
+
 const critical = ['index.html', 'assets/styles.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
 assert.ok(rawBytes < 55_000, 'Homepage HTML + CSS + JS exceed 55 KB.');
