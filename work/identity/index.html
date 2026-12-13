@@ -63,6 +63,7 @@
           <h2>Method and architecture</h2>
           <p>Designed a plan–review–execute workflow with scoped discovery, fingerprints, optimistic concurrency and stale-plan detection. Defined eligible PIM access for people and groups, active access for application identities, constrained Graph permissions and separate web/executor responsibilities.</p>
           <figure class="method-figure">
+            <div class="case-visual"><svg viewBox="0 0 320 94" role="img" aria-label="Approved and current plans must match before execution"><g stroke="currentColor" stroke-width="1.4" fill="none"><rect x="12" y="14" width="88" height="28" rx="4"/><rect x="12" y="52" width="88" height="28" rx="4"/><path d="M100 28h24v19m-24 19h24V47h13m46 0h33M160 24l23 23-23 23-23-23z"/><rect x="216" y="31" width="92" height="32" rx="4"/></g><g fill="currentColor" font-size="10" font-family="monospace" text-anchor="middle"><text x="56" y="32">APPROVED</text><text x="56" y="70">CURRENT</text><text x="160" y="51">=</text><text x="262" y="51">EXECUTE</text></g></svg></div>
             <ol class="architecture"><li><h3>Request</h3><p>Authenticate via Entra and discover eligible resources within the requester’s authorized business-unit scope.</p></li>
           <li><h3>Scoped plan</h3><p>Create a reviewable plan with target resource, role, fingerprint and expected state.</p></li>
           <li><h3>Approval gate</h3><p>Separate requester and approval authority; associate the plan with a change record.</p></li>
