@@ -66,6 +66,24 @@ with sync_playwright() as p:
             page.evaluate("window.scrollTo(0,0)")
         capture(page,key)
         page.close()
+    for w,h in VIEWS:
+        page=open_page(browser,"chronicle/index.html",w,h)
+        assert page.locator(".library-grid a").count()==2
+        assert page.locator(".chronicle-mark").is_visible()
+        data=page.evaluate("""() => ({
+          width:document.documentElement.scrollWidth,
+          height:document.documentElement.scrollHeight,
+          nav:[...document.querySelectorAll('.mast-inner nav a')].map(e=>e.getBoundingClientRect().height),
+          controls:[...document.querySelectorAll('.experiment-controls button')].map(e=>e.getBoundingClientRect().height),
+          fonts:[...document.fonts].map(f=>[f.family,f.status]),
+          opening:Math.round(document.querySelector('.opening').getBoundingClientRect().height)
+        })""")
+        assert min(data["nav"]+data["controls"])>=44,data
+        assert all(x[1]=="loaded" for x in data["fonts"]),data
+        assert page.locator("html").get_attribute("data-motion")=="off"
+        print("CHRONICLE",w,json.dumps(data),flush=True)
+        if w in (1440,390): capture(page,"chronicle-new-"+str(w))
+        page.close()
     if os.environ.get("DESIGN_PREVIEW")=="1":
         page=open_page(browser,"src/social-preview.html",1200,630)
         assert page.evaluate("document.documentElement.scrollHeight")==630
