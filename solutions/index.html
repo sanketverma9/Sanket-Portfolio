@@ -14,6 +14,8 @@
   <meta property="og:url" content="https://sanketverma.online/solutions/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sanketverma.online/assets/social-card.png">
+  <link rel="stylesheet" href="../assets/engagement.css">
+  <script defer src="../assets/engagement.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -157,6 +159,16 @@
     <section class="shell review-routes" id="contact" aria-labelledby="contact-title">
       <div class="section-title"><h2 id="contact-title">Bring me a problem.</h2><p>Employment, consulting, troubleshooting or project-based collaboration, subject to agreed availability and scope.</p></div>
       <p>Share the business outcome, systems involved, current issue, deadline and constraints. I can help assess the approach, define deliverables and determine whether a prototype, implementation or specialist collaboration is appropriate.</p>
+      <details class="engagement"><summary>Prepare a project brief</summary>
+      <p>Optional local-only tool. Nothing is sent or stored by this website. Avoid passwords, credentials, personal records or confidential system details.</p>
+      <form id="engagement-form">
+        <label>Engagement type<select name="type"><option>Technical assessment</option><option>Troubleshooting</option><option>Design and implementation</option><option>Research and prototype</option><option>Employment discussion</option></select></label>
+        <label>Desired outcome<textarea name="outcome" rows="3" maxlength="1500" placeholder="What should be different when the work is complete?"></textarea></label>
+        <label>Current context and constraints<textarea name="context" rows="3" maxlength="1500" placeholder="Systems, symptoms, dependencies, deadline and budget if relevant."></textarea></label>
+        <button class="button secondary" type="button" id="prepare-brief" disabled>Prepare brief</button>
+        <label>Generated brief<textarea id="engagement-output" rows="8" readonly></textarea></label>
+        <p class="small">Copy the generated text manually and send it using your preferred contact channel.</p>
+      </form><noscript><p>JavaScript is required to format a brief. You can still contact me directly below.</p></noscript></details>
       <div class="actions"><a class="button primary" href="https://www.linkedin.com/in/sanket-verma-azure/">Discuss on LinkedIn ↗</a><a class="button secondary" href="../brief/index.html">Professional brief ↗</a><a class="button secondary" href="../index.html#work">Engineering evidence ↗</a></div>
     </section>
   </main>

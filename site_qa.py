@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
 PROJECTS = json.loads((ROOT/"src/projects.json").read_text())
-PAGES = ["index.html", "solutions/index.html", "brief/index.html", "chronicle/index.html"] + ["work/"+p["id"]+"/index.html" for p in PROJECTS]
+PAGES = ["index.html", "solutions/index.html", "brief/index.html", "chronicle/index.html", "research/diagnosis/index.html"] + ["work/"+p["id"]+"/index.html" for p in PROJECTS]
 VIEWS = [(320,568),(390,844),(1440,900)]
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))

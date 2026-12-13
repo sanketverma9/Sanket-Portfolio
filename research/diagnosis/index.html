@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>Diagnosing ambiguous system failures | Sanket Verma</title>
+<meta name="description" content="An independent executable experiment in bounded fault diagnosis, competing hypotheses and discriminating probes.">
+<link rel="canonical" href="https://sanketverma.online/research/diagnosis/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/diagnosis.css">
+<meta property="og:title" content="Diagnosing ambiguous system failures | Sanket Verma">
+<meta property="og:description" content="A reproducible experiment in bounded fault diagnosis and uncertainty.">
+<meta property="og:url" content="https://sanketverma.online/research/diagnosis/">
+<meta property="og:image" content="https://sanketverma.online/assets/social-card.png">
+<meta property="og:type" content="article">
+<script defer src="../../evidence/diagnosis/diagnose.js"></script>
+<script defer src="../../assets/diagnosis.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner"><a class="wordmark" href="../../index.html"><span class="monogram" aria-hidden="true">SV</span><span>Sanket Verma</span></a><nav aria-label="Main navigation"><a href="../../chronicle/index.html">Chronicle</a><a href="../../solutions/index.html">Capabilities</a><a href="../../index.html#contact">Contact</a></nav></div></header>
+<main id="main" class="shell diagnosis-page" tabindex="-1">
+<p class="eyebrow">Independent reference experiment / 06</p>
+<h1>When the symptoms<br> do not identify the fault.</h1>
+<p class="diagnosis-intro">Several different failures can produce the same telemetry. A trustworthy diagnostic system must preserve competing explanations, identify missing evidence, and resist premature remediation.</p>
+<section class="diagnosis-section" aria-labelledby="model-title">
+<h2 id="model-title">The dependency model</h2>
+<p>Four synthetic services depend on five components. Each service fails if any listed dependency fails. A healthy service rules out all its dependencies; unknown observations impose no constraint.</p>
+<div class="dependency-grid"><div><strong>Checkout</strong><span>Gateway · Orders · Database</span></div><div><strong>Search</strong><span>Gateway · Catalog · Database</span></div><div><strong>Worker</strong><span>Queue · Orders · Database</span></div><div><strong>Catalog</strong><span>Catalog · Database</span></div></div>
+</section>
+<section class="diagnosis-section" aria-labelledby="experiment-title">
+<h2 id="experiment-title">Explore the competing explanations</h2>
+<form id="diagnosis-form" class="diagnosis-form">
+<label>Checkout<select name="checkout" disabled><option value="failed" selected>Failed</option><option value="healthy">Healthy</option><option value="unknown">Unknown</option></select></label>
+<label>Search<select name="search" disabled><option value="failed" selected>Failed</option><option value="healthy">Healthy</option><option value="unknown">Unknown</option></select></label>
+<label>Worker<select name="worker" disabled><option value="failed">Failed</option><option value="healthy">Healthy</option><option value="unknown" selected>Unknown</option></select></label>
+<label>Catalog<select name="catalog" disabled><option value="failed">Failed</option><option value="healthy">Healthy</option><option value="unknown" selected>Unknown</option></select></label>
+<label>Maximum simultaneous faults<select name="bound" disabled><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+</form>
+<div id="diagnosis-result" role="status" aria-atomic="true"><strong id="diagnosis-verdict">Multiple minimal explanations remain.</strong><h3>Minimal hypotheses</h3><ul id="hypotheses"><li>database</li><li>gateway</li><li>catalog + orders</li></ul><p id="next-probe">A component-level observation can separate competing explanations.</p></div>
+<noscript><p>The static example is readable without JavaScript. Enable it to change the observations.</p></noscript>
+</section>
+<section class="diagnosis-section" aria-labelledby="method-title">
+<h2 id="method-title">Method and validation</h2>
+<p>Enumerate bounded candidate sets, eliminate those contradicted by healthy observations, and retain inclusion-minimal sets that explain all failures. Rank the next component check by how evenly it splits surviving hypotheses. The engine does not invent a probability distribution.</p>
+<p>Tests compare the search against a separate brute-force oracle for all 81 observation combinations at three fault bounds (243 comparisons), with malformed-input checks.</p>
+<pre><code>node --test diagnose.test.js</code></pre>
+<div class="actions"><a class="button secondary" href="../../evidence/diagnosis/diagnose.js" download>Download model ↓</a><a class="button secondary" href="../../evidence/diagnosis/diagnose.test.js" download>Download tests ↓</a></div>
+</section>
+<section class="diagnosis-section" aria-labelledby="limits-title">
+<h2 id="limits-title">Limits and operational implications</h2>
+<p>This is a bounded Boolean model, not an AI root-cause system or production deployment. Real systems have partial failures, noisy observations, conditional dependencies, timing, redundancy and common causes. A unique model explanation does not establish causality. Human verification remains necessary before changes. The search is exponential and capped at 15 components and three faults.</p>
+<p><a href="../../chronicle/index.html#library">Return to the research library ↗</a></p>
+</section>
+</main>
+</body>
+</html>
