@@ -75,8 +75,8 @@ function header(prefix, overview) {
 function footer(prefix) {
   return `<footer class="site-footer" id="contact">
     <div class="shell footer-inner">
-      <div><h2>Let’s talk Azure.</h2>
-      <p>For roles in cloud architecture, platform engineering, or identity and FinOps, reach me on LinkedIn.</p></div>
+      <div><h2>${prefix ? "Let’s talk Azure." : "Let’s solve a technology problem."}</h2>
+      <p>${prefix ? "For roles in cloud architecture, platform engineering, or identity and FinOps, reach me on LinkedIn." : 'For employment, consulting, integration, automation or troubleshooting, explore my <a href="solutions/index.html">solution areas</a> or reach me on LinkedIn.'}</p></div>
       <div class="footer-links">
         <a class="button primary" href="${linkedIn}">Connect on LinkedIn ${arrow}</a>
         <a href="${github}">GitHub ${arrow}</a>
