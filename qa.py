@@ -50,6 +50,21 @@ with sync_playwright() as playwright:
         assert network.locator(".trace li[data-state=pass]").count() == 3
         assert not faults, faults
         page.goto((ROOT / "index.html").as_uri())
+        simulator = page.locator(".system-preview")
+        scenario = simulator.locator("select")
+        status = simulator.get_by_role("status")
+        assert "Blocked at data access" in status.inner_text()
+        scenario.select_option("dns")
+        assert simulator.locator(".system-trace [data-tone=held]").count() == 2
+        simulator.get_by_role("button", name="Access").click()
+        assert "Execution denied" in status.inner_text()
+        scenario.select_option("approved")
+        assert "Authorized in the model" in status.inner_text()
+        simulator.get_by_role("button", name="Cost").click()
+        assert simulator.locator(".system-trace li").first.locator("strong").inner_text() == "$0.00"
+        assert "Publication held" in status.inner_text()
+        scenario.select_option("match")
+        assert "Ready to publish in the model" in status.inner_text()
         for section in ("work", "experience", "evidence"):
             page.locator(f'.header-inner a[href="#{section}"]').click()
             page.wait_for_url(f"**/index.html#{section}")

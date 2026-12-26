@@ -94,9 +94,13 @@ assert.equal(new Set(canonicals).size, paths.length);
 const sitemap = readFileSync(new URL('sitemap.xml',root),'utf8');
 for (const canonical of canonicals) assert.ok(sitemap.includes('<loc>'+canonical+'</loc>'), 'Missing canonical in sitemap: '+canonical);
 
-const critical = ['index.html', 'assets/styles.css', 'assets/portfolio.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
+const critical = [
+  'index.html', 'assets/styles.css', 'assets/portfolio.css', 'evidence/finops/reconcile.js',
+  'evidence/network/diagnose.js', 'evidence/chronicle/models.js', 'assets/system-preview.js',
+  'assets/proof.js', 'assets/legacy-links.js',
+];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
-assert.ok(rawBytes < 58_000, 'Homepage HTML + CSS + JS exceed 58 KB.');
+assert.ok(rawBytes < 68_000, 'Homepage HTML + CSS + JS exceed 68 KB.');
 for (const [name, budget] of [['platform-study.webp', 160_000], ['platform-study-small.webp', 85_000]]) {
   const image = readFileSync(new URL('assets/' + name, root));
   assert.equal(image.subarray(8, 12).toString(), 'WEBP', name + ' must be WebP');

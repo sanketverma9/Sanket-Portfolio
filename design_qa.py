@@ -45,8 +45,10 @@ with sync_playwright() as p:
         if w==390:
             assert page.locator('.hero-links a[href="chronicle/index.html"]').is_visible()
             assert page.locator(".hero-cta").bounding_box()["y"]<650,data
+            assert page.locator(".system-modes button").first.bounding_box()["y"]<620,data
         assert page.locator(".work-index a .work-name").count()==3
-        assert page.locator(".hero-art img").evaluate("(img) => img.complete && img.naturalWidth > 0")
+        assert page.locator(".system-modes button:visible").count()==3
+        assert "Sanket Verma" not in page.locator(".wordmark").inner_text()
         if w==1440:
             page.keyboard.press("Tab")
             page.keyboard.press("Tab")

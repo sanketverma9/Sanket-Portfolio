@@ -57,8 +57,8 @@ function header(prefix, overview) {
   return `<a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="${prefix}index.html" ${overview ? 'aria-current="page"' : ''}>
-        <span class="monogram" aria-hidden="true">SV</span><span>Sanket Verma</span>
+      <a class="wordmark" href="${prefix}index.html"${overview ? ' aria-current="page" aria-label="Sanket Verma home"' : ''}>
+        <span class="monogram" aria-hidden="true">SV</span>${overview ? '' : '<span>Sanket Verma</span>'}
       </a>
       <nav aria-label="Main navigation">
         <a href="${overview ? '' : prefix + 'index.html'}#work">Work</a>
@@ -223,10 +223,28 @@ const home = `<main id="main" tabindex="-1">
         <p class="hero-description">I build the controls that govern how enterprise Azure is deployed, accessed and billed.</p>
         <a class="hero-cta" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
       </div>
-      <picture class="hero-art">
-        <source media="(max-width:680px)" srcset="assets/platform-study-small.webp">
-        <img src="assets/platform-study.webp" alt="" width="1040" height="1300" fetchpriority="high">
-      </picture>
+      <section class="system-preview" aria-labelledby="system-title">
+        <p class="eyebrow">Interactive Azure simulation</p>
+        <h2 id="system-title">Trace a failure.</h2>
+        <div class="system-modes" role="group" aria-label="System to inspect" hidden>
+          <button type="button" data-system="network" aria-pressed="true">Network</button>
+          <button type="button" data-system="access" aria-pressed="false">Access</button>
+          <button type="button" data-system="cost" aria-pressed="false">Cost</button>
+        </div>
+        <label class="system-scenario" hidden>Scenario
+          <select></select>
+        </label>
+        <ol class="system-trace" role="list" aria-label="Ordered checks">
+          <li data-tone="pass"><span>Private DNS</span><strong>Resolved</strong></li>
+          <li data-tone="pass"><span>Transport</span><strong>Reachable</strong></li>
+          <li data-tone="fail"><span>Data access</span><strong>Denied</strong></li>
+        </ol>
+        <div class="system-verdict" role="status" aria-atomic="true" data-tone="fail">
+          <strong>Blocked at data access</strong>
+          <p>The private endpoint is reachable. The workload still needs data permissions.</p>
+        </div>
+        <a class="system-link" href="chronicle/index.html#lab-network">Open the network experiment ${arrow}</a>
+      </section>
       <div class="hero-links">
         <a href="#experience">Cloud Engineer at Godrej Industries Group ${arrow}</a>
         <a href="brief/index.html">Professional brief ${arrow}</a>
@@ -545,7 +563,7 @@ write('index.html', document({
   title: 'Sanket Verma | Azure Platform Engineering, FinOps & Cloud Security',
   description: homeDescription,
   page: home,
-  scripts: [...proofScripts, 'assets/legacy-links.js'],
+  scripts: [...proofScripts, 'evidence/network/diagnose.js', 'evidence/chronicle/models.js', 'assets/system-preview.js', 'assets/legacy-links.js'],
   schema: {
     '@context': 'https://schema.org', '@type': 'ProfilePage', url: homepage,
     mainEntity: {
