@@ -86,8 +86,8 @@ function header(prefix, overview) {
 function footer(prefix) {
   return `<footer class="site-footer" id="contact">
     <div class="shell footer-inner">
-      <div><h2>Let’s solve a technology problem.</h2>
-      <p>For employment, consulting, integration, automation or troubleshooting, explore my <a href="${prefix}solutions/index.html">solution areas</a> or reach me on LinkedIn.</p></div>
+      <div><h2>Get in touch</h2>
+      <p>For cloud engineering roles, connect on LinkedIn. For project work, see my <a href="${prefix}solutions/index.html">Azure consulting engagements</a>.</p></div>
       <div class="footer-links">
         <a class="button primary" href="${linkedIn}">Connect on LinkedIn ${arrow}</a>
         <a href="${github}">GitHub ${arrow}</a>
@@ -120,7 +120,7 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
   <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="${homepage}assets/social-card.png">
-  <meta property="og:image:alt" content="Sanket Verma, technology engineer and problem solver">
+  <meta property="og:image:alt" content="Sanket Verma, Azure platform engineering, FinOps and cloud security">
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}
   ${scripts.map(src => `<script src="${prefix + src}" defer></script>`).join('\n  ')}
 </head>
@@ -191,13 +191,16 @@ function archiveRow(id) {
     <span class="status">${escape(id === 'sap' ? 'Mock prototype · tested reference' : project.status)}</span>${arrow}</a></li>`;
 }
 
-const homeDescription = 'Sanket Verma is a technology engineer and problem solver focused on understanding complex systems, building reliable solutions, and integrating software, infrastructure, data, security and automation.';
+const homeDescription = 'Sanket Verma builds Azure platforms, cost reporting and access controls. Explore case studies on Terraform and OIDC, private connectivity, FinOps and Entra ID.';
 const reviewBrief = `<aside class="review-brief" aria-labelledby="review-heading">
-    <p class="eyebrow">Method / systems thinking</p>
-    <h2 id="review-heading">Understand. Build. Verify.</h2>
-    <svg class="method-map" viewBox="0 0 320 145" role="img" aria-label="Continuous engineering cycle: understand, design, build and validate"><g fill="none" stroke="#7d9e91" stroke-width="1.4"><path d="M83 36H237L276 73 237 110H83L44 73Z"/><path d="M83 36l154 74M237 36 83 110" stroke-dasharray="3 6"/><circle cx="160" cy="73" r="27" stroke="#cee3d7"/><circle cx="160" cy="73" r="20" stroke="#cee3d7" stroke-dasharray="2 4"/></g><g fill="#d5e9db" font-size="12" font-family="monospace" text-anchor="middle"><text x="83" y="22">UNDERSTAND</text><text x="237" y="22">DESIGN</text><text x="83" y="133">VALIDATE</text><text x="237" y="133">BUILD</text><text x="160" y="77" font-size="10">SYSTEM</text></g><g fill="#d5e9db"><circle cx="83" cy="36" r="5"/><circle cx="237" cy="36" r="5"/><circle cx="83" cy="110" r="5"/><circle cx="237" cy="110" r="5"/></g></svg>
-    <div class="principle-links"><a href="work/finops/index.html#evidence">Integrity <span aria-hidden="true">↗</span></a><a href="work/identity/index.html#evidence">Authority <span aria-hidden="true">↗</span></a><a href="work/sap/index.html#evidence">Recovery <span aria-hidden="true">↗</span></a></div>
-    <a class="chronicle-link" href="chronicle/index.html">Explore the Engineering Chronicle <span aria-hidden="true">↗</span></a>
+    <p class="eyebrow">Azure platform / engineering decisions</p>
+    <h2 id="review-heading">Three controls in practice</h2>
+    <ul class="control-map">
+      <li><a href="${caseFile('delivery')}#architecture"><small>Delivery</small><strong>Federate the deployment identity</strong>${arrow}</a></li>
+      <li><a href="${caseFile('identity')}#evidence"><small>Access</small><strong>Bind approval to the exact plan</strong>${arrow}</a></li>
+      <li><a href="${caseFile('finops')}#evidence"><small>Cost</small><strong>Reconcile spend at record level</strong>${arrow}</a></li>
+    </ul>
+    <a class="chronicle-link" href="chronicle/index.html">Open the interactive Chronicle ${arrow}</a>
   </aside>`;
 
 const engineeringEvidence = `<section class="evidence-section" id="evidence" aria-labelledby="evidence-title">
@@ -205,7 +208,7 @@ const engineeringEvidence = `<section class="evidence-section" id="evidence" ari
       <div class="section-title"><h2 id="evidence-title">Architecture and evidence</h2></div>
       <div class="evidence-grid">
         <div>
-          <p class="evidence-intro">Inspect the decisions and trade-offs, then try the public reference experiments. The synthetic labs illustrate engineering principles; they are not live employer systems.</p>
+          <p class="evidence-intro">Run the reference experiments with synthetic inputs. Each study explains the decision, the evidence and what still needs to be tested.</p>
           <ul class="evidence-paths">
             <li><a href="${caseFile('finops')}#benchmark"><strong>Can the ledger be trusted?</strong> ${arrow}<small>Run the synthetic benchmark and compare totals with record-level checks.</small></a></li>
             <li><a href="${caseFile('delivery')}#architecture"><strong>How does deployment authenticate?</strong> ${arrow}<small>Inspect OIDC federation, Terraform boundaries, and what was verified in UAT.</small></a></li>
@@ -221,17 +224,16 @@ const engineeringEvidence = `<section class="evidence-section" id="evidence" ari
 const home = `<main id="main" tabindex="-1">
   <section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow hero-kicker">First principles · Real solutions</p>
-      <h1 id="hero-title">Technology engineer.<br class="hero-break"> <span>Problem solver.</span></h1>
-      <p class="hero-description">I investigate unfamiliar systems, learn what the problem demands, and build solutions that work. The problem determines the technology.</p>
-      <p class="hero-context">Engineering since 2022 · Architecture, implementation and troubleshooting</p>
+      <p class="eyebrow hero-kicker">Sanket Verma · Cloud Engineer</p>
+      <h1 id="hero-title">Azure platform<br class="hero-break"> engineering<span>.</span></h1>
+      <p class="hero-description">I build deployment, access and cost controls for enterprise Azure. My work spans federated Terraform delivery, private connectivity, Entra ID approvals and reconciled FinOps reporting.</p>
+      <p class="hero-context"><a href="#experience">Cloud engineering since 2022</a> · Cloud Engineer at Godrej Industries Group</p>
       <div class="actions">
-        <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
-        <a class="button secondary" href="solutions/index.html#engagements">Explore consulting <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="#work">Review my work <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="solutions/index.html#engagements">Discuss a project ${arrow}</a>
       </div>
-      <p class="hero-proofline"><strong>6</strong> selected studies <span aria-hidden="true">·</span> <strong>5</strong> interactive labs <span aria-hidden="true">·</span> Source and tests available</p>
-      <div class="hero-links"><a class="hero-brief-link" href="brief/index.html">Professional brief <span aria-hidden="true">↗</span></a>
-      <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a><a class="hero-brief-link mobile-chronicle" href="chronicle/index.html">Chronicle <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-links"><a class="hero-brief-link" href="brief/index.html">Professional brief ${arrow}</a>
+      <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a></div>
     </div>
     ${reviewBrief}
   </section>
@@ -243,32 +245,31 @@ const home = `<main id="main" tabindex="-1">
   </section>
 
   <section class="shell review-routes" id="review" aria-labelledby="review-title">
-    <div class="section-title"><h2 id="review-title">Choose your engineering review</h2>
-      <p>Four perspectives on the engineering problems, independent of role or technology stack.</p></div>
+    <div class="section-title"><h2 id="review-title">Review by discipline</h2></div>
     <div class="route-grid">
       <article class="route-card">
-        <p class="eyebrow">01 / Platform &amp; architecture</p>
+        <p class="eyebrow">Platform &amp; architecture</p>
         <h3>Can delivery be repeatable and secure?</h3>
         <p>Federated deployment identity, Terraform boundaries, and private-network troubleshooting.</p>
         <a href="work/delivery/index.html#architecture">Inspect the architecture <span aria-hidden="true">↗</span></a>
         <a href="work/data/index.html#evidence">Run the private connectivity lab <span aria-hidden="true">↗</span></a>
       </article>
       <article class="route-card">
-        <p class="eyebrow">02 / Security &amp; identity</p>
+        <p class="eyebrow">Security &amp; identity</p>
         <h3>Can an approved change still be unsafe?</h3>
         <p>Plan-bound authorization, distinct execution identity, and stale-approval rejection.</p>
         <a href="work/identity/index.html#architecture">Review the trust boundary <span aria-hidden="true">↗</span></a>
         <a href="chronicle/index.html#lab-id">Try the approval lab <span aria-hidden="true">↗</span></a>
       </article>
       <article class="route-card">
-        <p class="eyebrow">03 / FinOps &amp; reliability</p>
+        <p class="eyebrow">FinOps &amp; reliability</p>
         <h3>Can finance trust the numbers?</h3>
         <p>Separate cost bases, reconcile individual records, and publish a complete cache version.</p>
         <a href="work/finops/index.html#results">Read the reported findings <span aria-hidden="true">↗</span></a>
         <a href="work/finops/index.html#benchmark">Inspect the synthetic benchmark <span aria-hidden="true">↗</span></a>
       </article>
       <article class="route-card">
-        <p class="eyebrow">04 / AI &amp; automation</p>
+        <p class="eyebrow">AI &amp; automation</p>
         <h3>Where should automation stop?</h3>
         <p>Catalog-controlled service routing, confidence thresholds, and human escalation in a prototype.</p>
         <a href="work/itsm/index.html#architecture">Review the design <span aria-hidden="true">↗</span></a>
@@ -307,7 +308,7 @@ const home = `<main id="main" tabindex="-1">
     </details>
     <div class="chronicle-callout">
       <div><h3>The Engineering Chronicle</h3>
-      <p>Explore six investigations, including <a href="research/diagnosis/index.html">fault diagnosis</a> and distributed recovery.</p></div>
+      <p>Five interactive labs, plus investigations into <a href="research/diagnosis/index.html">fault diagnosis</a> and distributed recovery.</p></div>
       <a class="button secondary" href="chronicle/index.html">Open the Chronicle ${arrow}</a>
     </div>
   </section>
@@ -401,6 +402,15 @@ node --test reconcile.test.js</code></pre>
   </section>`,
 };
 
+const decisionsAtAGlance = {
+  finops: 'Reconcile the exported records before publishing costs. The public fixture shows two changed amounts that cancel out in the aggregate.',
+  delivery: 'Federate the deployment identity and scope it to the Terraform environment. The available verification covers UAT.',
+  identity: 'Bind approval to the exact role, scope and plan. The reference experiment shows why a changed plan must return for approval.',
+  itsm: 'Constrain classifier proposals to approved catalog actions. The prototype defers requests that lack enough evidence to route.',
+  data: 'Probe private DNS, transport and data authorization from the failing runtime. The public lab shows why each boundary needs its own evidence.',
+  sap: 'Persist an uncertain operation and reconcile against a verified receipt before replay. The independent experiment tests response loss after commit.',
+};
+
 function caseStudy(project) {
   const { id, kind, role, sections, flow, stageNotes, decision, chips } = project;
   const study = studies[id];
@@ -432,6 +442,7 @@ function caseStudy(project) {
         <h1>${escape(title)}</h1>
         <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
           ${detailedEvidence[id] ? '<a href="#evidence">Run the experiment ↓</a>' : ''}</div>
+        ${decisionsAtAGlance[id] ? `<p class="decision-summary">${escape(decisionsAtAGlance[id])} <a href="#results">See findings ↓</a></p>` : ''}
       </header>
     </div>
     <div class="shell case-layout">
@@ -505,7 +516,7 @@ if (ids.length !== projects.length || new Set(ids).size !== ids.length || ids.so
 }
 
 write('index.html', document({
-  title: 'Sanket Verma | Technology Engineer & Problem Solver',
+  title: 'Sanket Verma | Azure Platform Engineering, FinOps & Cloud Security',
   description: homeDescription,
   page: home,
   scripts: [...proofScripts, 'assets/legacy-links.js'],

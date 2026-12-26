@@ -7,9 +7,9 @@
   padding-block: clamp(2.5rem, 7vw, 6rem);
 }
 .consultancy-hero h1 {
-  max-width: 12ch;
+  max-width: 17ch;
   margin: .6rem 0 1rem;
-  font-size: clamp(2.8rem, 6.4vw, 6.4rem);
+  font-size: clamp(2.8rem, 5.1vw, 5.4rem);
   line-height: 1;
 }
 .consultancy-hero p:not(.eyebrow) { max-width: 56ch; line-height: 1.58; }
@@ -41,7 +41,27 @@
 .consultancy-history h2 { font-size: clamp(1.55rem, 3vw, 2.45rem); }
 .consultancy-history p { margin-top: .6rem; max-width: 74ch; }
 .capability-disclosure > summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: .7rem 0; }
+.decision-handoff {
+  margin-bottom: 2rem;
+  padding: clamp(1.1rem, 3.8vw, 3rem);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  background: var(--surface);
+}
+.decision-handoff h2 { margin: .55rem 0 .7rem; max-width: 24ch; font-size: clamp(1.8rem, 4.2vw, 3.5rem); }
+.decision-handoff header > p:last-child { max-width: 70ch; }
+.handoff-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem clamp(1.25rem, 4vw, 3.5rem); align-items: start; margin-block: 1.2rem; }
+.handoff-body table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.handoff-body caption { padding-bottom: .4rem; text-align: left; font-weight: 650; }
+.handoff-body :is(td, th) { padding: .4rem .25rem; border-bottom: 1px solid var(--line); text-align: right; }
+.handoff-body th:first-child { text-align: left; }
+.handoff-body tbody th { font-weight: 500; }
+.handoff-body tfoot { background: #e9eee7; font-weight: 700; }
+.handoff-body dl { display: grid; gap: .72rem; margin: 0; font-size: .9rem; }
+.handoff-body dt { color: var(--accent); font-weight: 700; }
+.handoff-body dd { margin: 0; }
+.handoff-note { color: var(--muted); font-size: .85rem; }
 @media (max-width: 720px) {
-  .consultancy-hero, .consultancy-offer { grid-template-columns: 1fr; }
+  .consultancy-hero, .consultancy-offer, .handoff-body { grid-template-columns: 1fr; }
   .consultancy-hero h1 { font-size: clamp(2.7rem, 10vw, 4.6rem); }
 }

@@ -73,7 +73,7 @@ assert.ok(workflowCase.includes('evidence/workflow/workflow.py') && workflowCase
 assert.ok(workflowCase.includes('does not establish exactly-once behavior'));
 
 assert.equal((homepage.match(/class="study-visual"/g) ?? []).length,3);
-assert.ok(homepage.includes('class="method-map"') && homepage.includes('href="solutions/index.html#engagements">Consulting</a>'));
+assert.ok(homepage.includes('class="control-map"') && homepage.includes('href="solutions/index.html#engagements">Consulting</a>'));
 assert.equal((solutions.match(/id="domain-\d+"/g) ?? []).length,14);
 assert.equal((solutions.match(/class="technology-details"/g) ?? []).length,14);
 for(const id of ['finops','itsm','identity']) assert.ok(html.get(new URL('work/'+id+'/index.html',root).pathname).includes('class="case-visual"'));
@@ -83,7 +83,7 @@ const fontBytes = fonts.reduce((n,path) => { const b=readFileSync(new URL(path,r
 assert.ok(fontBytes < 85000,'Combined local font budget exceeded');
 console.log('Local variable fonts: ' + fontBytes + ' bytes.');
 
-assert.ok(homepage.includes('<strong>5</strong> interactive labs'));
+assert.ok(homepage.includes('Five interactive labs'));
 assert.ok(homepage.includes('href="research/diagnosis/index.html"'));
 assert.ok(brief.includes('five interactive labs'));
 const canonicals = paths.map(path => html.get(new URL(path,root).pathname).match(/<link rel="canonical" href="([^"]+)"/)?.[1]);

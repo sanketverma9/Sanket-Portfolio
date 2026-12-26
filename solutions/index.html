@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <title>Technology solutions &amp; consulting | Sanket Verma</title>
-  <meta name="description" content="Explore technology consulting and engineering across software, distributed systems, cloud, security, data, AI, enterprise applications, integration and IT operations.">
+  <title>Azure Consulting | Cost, Private Connectivity &amp; Terraform | Sanket Verma</title>
+  <meta name="description" content="Independent Azure assessments for cost and recovery, private connectivity and federated Terraform delivery. Review scoped engagements and a sample decision handoff.">
   <link rel="canonical" href="https://sanketverma.online/solutions/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css">
-  <meta property="og:title" content="Technology solutions &amp; consulting | Sanket Verma">
-  <meta property="og:description" content="A cross-domain approach to enterprise technology problems, with practical engagement scopes and linked engineering evidence.">
+  <meta property="og:title" content="Azure Engineering Consulting | Sanket Verma">
+  <meta property="og:description" content="Azure cost and recovery, private connectivity and Terraform delivery. See what the engineering handoff looks like.">
   <meta property="og:url" content="https://sanketverma.online/solutions/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sanketverma.online/assets/social-card.png">
@@ -27,9 +27,9 @@
     <section class="shell consultancy-hero" aria-labelledby="solution-title">
       <div>
         <p class="eyebrow">Sanket Verma · Independent Azure engineering</p>
-        <h1 id="solution-title">Find what your cloud is hiding.</h1>
-        <p>When billing totals agree but records are wrong, a workload reaches its endpoint but loses access to data, or a pipeline depends on a stored credential, I trace the failure and give your team a decision it can defend.</p>
-        <div class="actions"><a class="button primary" href="#contact">Discuss an engagement</a><a class="button secondary" href="#engagements">See the work and deliverables ↓</a></div>
+        <h1 id="solution-title">Azure changes backed by evidence.</h1>
+        <p>I help teams work out what they can safely pause, where a private connection fails, and how to retire stored deployment credentials. You receive the findings, the recommended change and the checks needed before acting.</p>
+        <div class="actions"><a class="button primary" href="#contact">Discuss an engagement</a><a class="button secondary" href="#sample-handoff">Read a sample handoff ↓</a></div>
       </div>
       <aside class="consultancy-proof" aria-label="FinOps proof">
         <p class="eyebrow">Runnable evidence / Cost reconciliation</p>
@@ -44,7 +44,7 @@
       <article class="consultancy-offer">
         <div><p class="eyebrow">FinOps and recovery</p><h3>Can we cut this bill without losing the ability to restart?</h3></div>
         <div><p>I reconcile the cost baseline, map dependencies and check what would survive a shutdown. The handoff explains which resources to retain, resize or pause, what charges remain, and what has to be verified before restart.</p>
-        <a href="../work/finops/index.html#architecture">Evidence: export reconciliation and versioned publication ↗</a></div>
+        <a href="#sample-handoff">Read the sample cost and recovery decision ↓</a></div>
       </article>
       <article class="consultancy-offer">
         <div><p class="eyebrow">Private Azure connectivity</p><h3>Why does it work from a desktop but fail from the service?</h3></div>
@@ -56,6 +56,34 @@
         <div><p>I review the Terraform delivery path and map which workflow, environment and Azure scope need trust. The handoff specifies the federation boundary, expected permission failures, and how your team can validate promotion in UAT.</p>
         <a href="../work/delivery/index.html#architecture">Evidence: Terraform delivery and workload identity federation ↗</a></div>
       </article>
+    </section>
+    <section class="shell" id="sample-handoff" aria-labelledby="handoff-title">
+      <div class="decision-handoff">
+        <header>
+          <p class="eyebrow">Sample client deliverable · Synthetic figures</p>
+          <h2 id="handoff-title">Pause staging compute. Preserve the recovery path.</h2>
+          <p>Decision for the platform owner. Pause the staging VM only after a restore rehearsal proves that the workload can read a known test record and restart within the owner’s recovery window.</p>
+        </header>
+        <div class="handoff-body">
+          <table>
+            <caption>Illustrative monthly run rate in USD</caption>
+            <thead><tr><th scope="col">Cost line</th><th scope="col">Before</th><th scope="col">Paused</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">VM compute</th><td>$310</td><td>$0</td></tr>
+              <tr><th scope="row">Managed disks</th><td>$44</td><td>$44</td></tr>
+              <tr><th scope="row">Backup retention</th><td>$26</td><td>$26</td></tr>
+              <tr><th scope="row">Private networking</th><td>$18</td><td>$18</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Modeled total</th><td>$398</td><td>$88</td></tr></tfoot>
+          </table>
+          <dl>
+            <div><dt>Keep live</dt><dd>Disks, recovery points, private endpoint and DNS, plus the deployment and restore identities.</dd></div>
+            <div><dt>Evidence to sign off</dt><dd>VM deallocation, private name resolution from the workload, a successful restore, and the next finalized cost export.</dd></div>
+            <div><dt>Recovery action</dt><dd>Restart from the retained configuration, then verify application health and data access before reopening traffic.</dd></div>
+          </dl>
+        </div>
+        <p class="handoff-note">The example assumes usage-based compute and a full month deallocated. Commitments, variable usage and tax are excluded. <a href="https://learn.microsoft.com/azure/virtual-machines/states-billing">Azure VM states and billing</a></p>
+      </div>
     </section>
     <section class="shell consultancy-history" aria-labelledby="migration-title">
       <h2 id="migration-title">Complex migrations behind the work</h2>
