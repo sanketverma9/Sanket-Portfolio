@@ -47,6 +47,12 @@ with sync_playwright() as p:
             assert page.locator(".hero-cta").bounding_box()["y"]<650,data
         assert page.locator(".work-index a .work-name").count()==3
         assert page.locator(".hero-art img").evaluate("(img) => img.complete && img.naturalWidth > 0")
+        if w==1440:
+            page.keyboard.press("Tab")
+            page.keyboard.press("Tab")
+            page.locator(".hero-cta").focus()
+            colors=page.locator(".hero-cta").evaluate("(link) => [getComputedStyle(link).outlineColor,getComputedStyle(document.body).backgroundColor]")
+            assert contrast(*colors)>=3,colors
         print("DESIGN",w,json.dumps(data),flush=True)
         if w in (1440,390): capture(page,"home-"+str(w))
         page.close()
