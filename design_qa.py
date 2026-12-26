@@ -55,6 +55,11 @@ with sync_playwright() as p:
     for key,path,w,h in [("case-1440","work/finops/index.html",1440,900),("case-390","work/finops/index.html",390,844),("solutions-390","solutions/index.html",390,844),("brief-1440","brief/index.html",1440,900),("chronicle-1440","chronicle/index.html",1440,900)]:
         page=open_page(browser,path,w,h)
         print("PAGE",key,page.evaluate("document.documentElement.scrollHeight"),flush=True)
+        if key.startswith("case-"):
+            plate=page.locator(".engineering-plate")
+            assert plate.locator("table tbody tr").count()==2
+            assert plate.locator(".plate-verdict strong").inner_text()=="$0.00"
+            assert plate.bounding_box()["y"]<h
         if key=="solutions-390":
             page.locator(".capability-disclosure > summary").click()
             first=page.locator(".technology-details").first

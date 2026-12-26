@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#101412">
   <title>Reviewing DNS dependencies before record removal | Sanket Verma</title>
   <meta name="description" content="This operations study describes validating scope and dependencies before decommissioning DNS records. Its evidence concerns the review process and checks, rather than a quantitative reduction in incidents.">
   <link rel="canonical" href="https://sanketverma.online/work/dns/">
@@ -21,7 +21,7 @@
 
 
 </head>
-<body>
+<body class="design-site">
 <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -42,11 +42,23 @@
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Automation</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">Automation <span aria-hidden="true">/</span> Implementation · documented</p>
-        <h1>Reviewing DNS dependencies before record removal</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
-          </div>
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">Automation <span aria-hidden="true">/</span> Implementation · documented</p>
+            <h1>Reviewing DNS dependencies before record removal</h1>
 
+          </div>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>Developed discovery, export and guarded-decommission tooling for Azure public DNS.</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              <a href="#architecture">Inspect the architecture ↓</a></div>
+          </div>
+        </div>
+        <figure class="engineering-plate">
+    <figcaption class="eyebrow">Logical architecture</figcaption>
+    <ol class="plate-flow" role="list"><li>Inventory</li><li>Export</li><li>Review</li><li>Approved execution</li><li>Evidence</li></ol>
+    <p class="plate-finding"><span>Project scope</span>
+      <strong>Discovery separated from deletion</strong></p>
+  </figure>
       </header>
     </div>
     <div class="shell case-layout">

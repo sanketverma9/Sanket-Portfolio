@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#101412">
   <title>Binding access approval to a revalidated change plan | Sanket Verma</title>
   <meta name="description" content="The access workflow separates planning, review, and execution. Approval applies to a scoped change, and an executor checks current state before applying it. A public model exercises missing approval, modified role or scope, and an excluded privilege. Production integration and end-to-end behavior require separate evidence.">
   <link rel="canonical" href="https://sanketverma.online/work/identity/">
@@ -21,7 +21,7 @@
 
 
 </head>
-<body>
+<body class="design-site">
 <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -42,11 +42,23 @@
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Identity &amp; security</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">Identity &amp; security <span aria-hidden="true">/</span> Implemented · integration pending</p>
-        <h1>Binding access approval to a revalidated change plan</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
-          <a href="#evidence">Run the experiment ↓</a></div>
-        <p class="decision-summary">Bind approval to the exact role, scope and plan. The reference experiment shows why a changed plan must return for approval. <a href="#results">See findings ↓</a></p>
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">Identity &amp; security <span aria-hidden="true">/</span> Implemented · integration pending</p>
+            <h1>Binding access approval to a revalidated change plan</h1>
+            <p class="decision-summary">Bind approval to the exact role, scope and plan. The reference experiment shows why a changed plan must return for approval.</p>
+          </div>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>Designed and implemented the request, planning and execution components; deployment and test results are described in the project records.</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              <a href="#evidence">Run the experiment ↓</a></div>
+          </div>
+        </div>
+        <figure class="engineering-plate">
+    <figcaption class="eyebrow">Logical architecture</figcaption>
+    <ol class="plate-flow" role="list"><li>Request</li><li>Scoped plan</li><li>Approval gate</li><li>Revalidate</li><li>Execute + audit</li></ol>
+    <p class="plate-finding"><span>Reported test coverage; production integration pending</span>
+      <strong>257 Python + 14 frontend tests · reported</strong></p>
+  </figure>
       </header>
     </div>
     <div class="shell case-layout">

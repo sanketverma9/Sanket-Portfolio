@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#101412">
   <title>Evaluating a bounded AWS application platform prototype | Sanket Verma</title>
   <meta name="description" content="This exploratory case records a bounded AWS application platform design and the checks used to assess deployment feasibility. It distinguishes architectural feasibility from evidence of cost, scale, or sustained operation.">
   <link rel="canonical" href="https://sanketverma.online/work/aws/">
@@ -21,7 +21,7 @@
 
 
 </head>
-<body>
+<body class="design-site">
 <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -42,11 +42,23 @@
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Platform engineering</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">Platform engineering <span aria-hidden="true">/</span> Local implementation · research</p>
-        <h1>Evaluating a bounded AWS application platform prototype</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
-          </div>
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">Platform engineering <span aria-hidden="true">/</span> Local implementation · research</p>
+            <h1>Evaluating a bounded AWS application platform prototype</h1>
 
+          </div>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>Developed local application components and evaluated AWS platform migration options.</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              <a href="#architecture">Inspect the architecture ↓</a></div>
+          </div>
+        </div>
+        <figure class="engineering-plate">
+    <figcaption class="eyebrow">Logical architecture</figcaption>
+    <ol class="plate-flow" role="list"><li>Web app</li><li>Authentication</li><li>Backend API</li><li>Data services</li><li>Hosting evaluation</li></ol>
+    <p class="plate-finding"><span>Project scope</span>
+      <strong>Local code + architecture research</strong></p>
+  </figure>
       </header>
     </div>
     <div class="shell case-layout">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#101412">
   <title>Orchestrating SAP transport imports around explicit stage boundaries | Sanket Verma</title>
   <meta name="description" content="This prototype documents a transport orchestration flow built around validation, handoff, status collection, and reporting. The case distinguishes a development prototype from evidence of production adoption.">
   <link rel="canonical" href="https://sanketverma.online/work/sap/">
@@ -21,7 +21,7 @@
 
 
 </head>
-<body>
+<body class="design-site">
 <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -42,11 +42,23 @@
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Automation</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">Automation <span aria-hidden="true">/</span> Mock-tested prototype</p>
-        <h1>Orchestrating SAP transport imports around explicit stage boundaries</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
-          <a href="#evidence">Run the experiment ↓</a></div>
-        <p class="decision-summary">Persist an uncertain operation and reconcile against a verified receipt before replay. The independent experiment tests response loss after commit. <a href="#results">See findings ↓</a></p>
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">Automation <span aria-hidden="true">/</span> Mock-tested prototype</p>
+            <h1>Orchestrating SAP transport imports around explicit stage boundaries</h1>
+            <p class="decision-summary">Persist an uncertain operation and reconcile against a verified receipt before replay. The independent experiment tests response loss after commit.</p>
+          </div>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>Built a Python orchestration core, mock adapters and operating documentation for approved transport imports.</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              <a href="#evidence">Run the experiment ↓</a></div>
+          </div>
+        </div>
+        <figure class="engineering-plate">
+    <figcaption class="eyebrow">Logical architecture</figcaption>
+    <ol class="plate-flow" role="list"><li>Approved ticket</li><li>Validate</li><li>Import adapter</li><li>Map return code</li><li>Record result</li></ol>
+    <p class="plate-finding"><span>Project scope</span>
+      <strong>5-ticket mock demo · reported</strong></p>
+  </figure>
       </header>
     </div>
     <div class="shell case-layout">

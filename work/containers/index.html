@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#101412">
   <title>Diagnosing failure boundaries in application container operations | Sanket Verma</title>
   <meta name="description" content="This operational case captures checks across deployment, configuration, startup, and connectivity. Its focus is on narrowing a failure to one boundary before making a configuration change.">
   <link rel="canonical" href="https://sanketverma.online/work/containers/">
@@ -21,7 +21,7 @@
 
 
 </head>
-<body>
+<body class="design-site">
 <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -42,11 +42,23 @@
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Platform engineering</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">Platform engineering <span aria-hidden="true">/</span> Operational engineering</p>
-        <h1>Diagnosing failure boundaries in application container operations</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
-          </div>
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">Platform engineering <span aria-hidden="true">/</span> Operational engineering</p>
+            <h1>Diagnosing failure boundaries in application container operations</h1>
 
+          </div>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>Supported multi-component Azure Container Apps releases, runtime troubleshooting and environment promotion design.</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              <a href="#architecture">Inspect the architecture ↓</a></div>
+          </div>
+        </div>
+        <figure class="engineering-plate">
+    <figcaption class="eyebrow">Logical architecture</figcaption>
+    <ol class="plate-flow" role="list"><li>Build image</li><li>Registry</li><li>Deploy revision</li><li>Probe + diagnose</li><li>Promote</li></ol>
+    <p class="plate-finding"><span>Project scope</span>
+      <strong>API · worker · scheduler · migration</strong></p>
+  </figure>
       </header>
     </div>
     <div class="shell case-layout">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#101412">
   <title>Tracing private data connectivity across network and identity controls | Sanket Verma</title>
   <meta name="description" content="This troubleshooting study describes tracing a private data access path through resolution, network reachability, and authorization. It records an operational diagnosis method and its environment-specific limits.">
   <link rel="canonical" href="https://sanketverma.online/work/data/">
@@ -22,7 +22,7 @@
   <script src="../../evidence/network/diagnose.js" defer></script>
   <script src="../../assets/path-lab.js" defer></script>
 </head>
-<body>
+<body class="design-site">
 <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -43,11 +43,23 @@
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Platform engineering</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">Platform engineering <span aria-hidden="true">/</span> Troubleshooting case study</p>
-        <h1>Tracing private data connectivity across network and identity controls</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
-          <a href="#evidence">Run the experiment ↓</a></div>
-        <p class="decision-summary">Probe private DNS, transport and data authorization from the failing runtime. The public lab shows why each boundary needs its own evidence. <a href="#results">See findings ↓</a></p>
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">Platform engineering <span aria-hidden="true">/</span> Troubleshooting case study</p>
+            <h1>Tracing private data connectivity across network and identity controls</h1>
+            <p class="decision-summary">Probe private DNS, transport and data authorization from the failing runtime. The public lab shows why each boundary needs its own evidence.</p>
+          </div>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>Investigated a cross-layer private analytics refresh failure using component isolation and diagnostic evidence.</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              <a href="#evidence">Run the experiment ↓</a></div>
+          </div>
+        </div>
+        <figure class="engineering-plate">
+    <figcaption class="eyebrow">Logical architecture</figcaption>
+    <ol class="plate-flow" role="list"><li>Reproduce</li><li>Isolate layer</li><li>Inspect DNS</li><li>Check identity</li><li>Validate hypothesis</li></ol>
+    <p class="plate-finding"><span>Project scope</span>
+      <strong>Cross-layer root-cause analysis</strong></p>
+  </figure>
       </header>
     </div>
     <div class="shell case-layout">

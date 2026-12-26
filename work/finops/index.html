@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#101412">
   <title>Reconciling Azure cost exports beyond aggregate agreement | Sanket Verma</title>
   <meta name="description" content="A multi-unit Azure estate needed a consistent view of actual and amortized spend. The implementation replaced interactive cost queries with scheduled exports, reconciled datasets, and a versioned serving cache. Project records report one workflow falling from 20.9 to 7.0 seconds. A separate synthetic experiment demonstrates why equal totals are insufficient evidence of record integrity.">
   <link rel="canonical" href="https://sanketverma.online/work/finops/">
@@ -22,7 +22,7 @@
   <script src="../../evidence/finops/reconcile.js" defer></script>
   <script src="../../assets/proof.js" defer></script>
 </head>
-<body>
+<body class="design-site">
 <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -43,11 +43,32 @@
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">FinOps &amp; data</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">FinOps &amp; data <span aria-hidden="true">/</span> Production · project-reported</p>
-        <h1>Reconciling Azure cost exports beyond aggregate agreement</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
-          <a href="#evidence">Run the experiment ↓</a></div>
-        <p class="decision-summary">Reconcile the exported records before publishing costs. The public fixture shows two changed amounts that cancel out in the aggregate. <a href="#results">See findings ↓</a></p>
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">FinOps &amp; data <span aria-hidden="true">/</span> Production · project-reported</p>
+            <h1>Reconciling Azure cost exports beyond aggregate agreement</h1>
+            <p class="decision-summary">Reconcile the exported records before publishing costs. The public fixture shows two changed amounts that cancel out in the aggregate.</p>
+          </div>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>Designed and built the cost platform, spanning ingestion, financial models, APIs, UI and production troubleshooting.</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              <a href="#evidence">Run the experiment ↓</a></div>
+          </div>
+        </div>
+        <figure class="engineering-plate">
+    <figcaption class="eyebrow">Synthetic reconciliation fixture</figcaption>
+    <div class="plate-ledger">
+      <table>
+        <thead><tr><th scope="col">Charge</th><th scope="col">Source</th><th scope="col">Ingested</th></tr></thead>
+        <tbody><tr><th scope="row">AZ-101</th>
+          <td>$125.00</td><td>$150.00</td></tr><tr><th scope="row">AZ-102</th>
+          <td>$75.00</td><td>$50.00</td></tr></tbody>
+      </table>
+      <p class="plate-verdict"><strong>$0.00</strong>
+        <span>Aggregate variance</span><b>Record check failed</b></p>
+    </div>
+    <p class="plate-finding"><span>Project-reported · One cost reporting workflow</span>
+      <strong>20.9 s → 7.0 s</strong></p>
+  </figure>
       </header>
     </div>
     <div class="shell case-layout">

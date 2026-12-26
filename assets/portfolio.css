@@ -1,20 +1,4 @@
-.portfolio-home {
-  --paper: #f4f3ed;
-  --surface: #fbfaf5;
-  --ink: #202722;
-  --muted: #465049;
-  --line: #cbd2c8;
-  --accent: #24543c;
-  --dark: #111714;
-  --dark-line: #465a4b;
-  --dark-muted: #c7d4ca;
-  --light: #f2f8ed;
-  --signal: #c8ed94;
-}
-.portfolio-home .site-header { background: #101412; border-color: #36433b; }
-.portfolio-home .wordmark, .portfolio-home .site-header nav a { color: var(--light); }
-.portfolio-home .site-header nav a:last-child { color: var(--signal); }
-.portfolio-home :is(.site-header,.hero-field) :focus-visible { outline-color: var(--signal); }
+.hero-field :focus-visible { outline-color: var(--signal); }
 
 .hero-field {
   position: relative;
@@ -89,8 +73,16 @@
 .portfolio-home .review-routes { border-top: 1px solid var(--line); }
 .portfolio-home .route-card { border-radius: 0; }
 .portfolio-home .experience-band { background: #e8eee3; }
-.portfolio-home .experience-list h3 { font-family: var(--display); font-size: clamp(1.2rem,2.4vw,2rem); }
-.portfolio-home .chronicle-callout { background: #e4eadc; border-radius: 0; }
+.experience-list li { display:grid; grid-template-columns:minmax(8rem,.55fr) minmax(0,1.45fr); gap:.35rem 1rem; }
+.portfolio-home .experience-list h3 { margin:0; font-family:var(--display); font-size:clamp(1.2rem,2.4vw,2rem); }
+.portfolio-home .experience-list .eyebrow { padding-top:.3rem; }
+.portfolio-home .chronicle-callout { background:#181d1a;color:var(--light);border-radius:0; }
+.chronicle-callout :is(p,a,.button) { color:var(--light); }
+.chronicle-callout .button:hover { background:#2c392f; }
+.chronicle-callout :focus-visible { outline-color:var(--signal); }
+@media(prefers-reduced-motion:no-preference) {
+  .hero .button,.card-evidence { transition:color .18s,background-color .18s; }
+}
 
 @media (max-width: 880px) {
   .hero h1 { font-size: clamp(3.5rem,8.5vw,5.3rem); }
@@ -112,6 +104,7 @@
   .hero-links { gap: 0 .7rem; }
   .hero-brief-link { font-size: .78rem; }
   .work-lead,.related-work { grid-template-columns: 1fr; }
+  .experience-list li { grid-template-columns:1fr; }
   .related-work .work-card + .work-card { border-inline-start: 0; border-top: 1px solid var(--line); }
 }
 @media print {

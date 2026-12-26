@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#101412">
   <title>Making VM snapshot retention and cleanup auditable | Sanket Verma</title>
   <meta name="description" content="This design study describes reviewable snapshot creation followed by policy-driven cleanup. It focuses on how metadata connects a request to a retention policy and a later cleanup decision.">
   <link rel="canonical" href="https://sanketverma.online/work/snapshot/">
@@ -21,7 +21,7 @@
 
 
 </head>
-<body>
+<body class="design-site">
 <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -42,11 +42,23 @@
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Automation</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">Automation <span aria-hidden="true">/</span> Implemented · documented</p>
-        <h1>Making VM snapshot retention and cleanup auditable</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
-          </div>
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">Automation <span aria-hidden="true">/</span> Implemented · documented</p>
+            <h1>Making VM snapshot retention and cleanup auditable</h1>
 
+          </div>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>Designed and built the governed snapshot request and lifecycle workflow.</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              <a href="#architecture">Inspect the architecture ↓</a></div>
+          </div>
+        </div>
+        <figure class="engineering-plate">
+    <figcaption class="eyebrow">Logical architecture</figcaption>
+    <ol class="plate-flow" role="list"><li>Authenticated intake</li><li>Validate</li><li>Discover VM</li><li>Snapshot + tags</li><li>Expire + report</li></ol>
+    <p class="plate-finding"><span>Project scope</span>
+      <strong>1–30 day retention policy · design</strong></p>
+  </figure>
       </header>
     </div>
     <div class="shell case-layout">

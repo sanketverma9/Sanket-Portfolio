@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#101412">
   <title>Federated deployment for repeatable Azure infrastructure | Sanket Verma</title>
   <meta name="description" content="This implementation study describes shared Terraform and GitHub Actions delivery patterns, workload identity federation, and diagnosis of private-network and startup failures in user acceptance testing. It separates the scope of the deployment contribution from claims about production reliability.">
   <link rel="canonical" href="https://sanketverma.online/work/delivery/">
@@ -21,7 +21,7 @@
 
 
 </head>
-<body>
+<body class="design-site">
 <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -42,11 +42,23 @@
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">Platform engineering</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">Platform engineering <span aria-hidden="true">/</span> Implementation · UAT reported</p>
-        <h1>Federated deployment for repeatable Azure infrastructure</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">Platform engineering <span aria-hidden="true">/</span> Implementation · UAT reported</p>
+            <h1>Federated deployment for repeatable Azure infrastructure</h1>
+            <p class="decision-summary">Federate the deployment identity and scope it to the Terraform environment. The available verification covers UAT.</p>
           </div>
-        <p class="decision-summary">Federate the deployment identity and scope it to the Terraform environment. The available verification covers UAT. <a href="#results">See findings ↓</a></p>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>Enhanced shared Terraform delivery patterns, contributed to UAT provisioning and diagnosed application infrastructure issues; not sole author of the team repository.</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              <a href="#architecture">Inspect the architecture ↓</a></div>
+          </div>
+        </div>
+        <figure class="engineering-plate">
+    <figcaption class="eyebrow">Logical architecture</figcaption>
+    <ol class="plate-flow" role="list"><li>Infrastructure code</li><li>Federated CI</li><li>Policy + network</li><li>Deploy workload</li><li>Health checks</li></ol>
+    <p class="plate-finding"><span>Federated Azure deployments</span>
+      <strong>Secretless deployment identity</strong></p>
+  </figure>
       </header>
     </div>
     <div class="shell case-layout">

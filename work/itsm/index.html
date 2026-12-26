@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#101412">
   <title>Catalog-constrained routing for uncertain service requests | Sanket Verma</title>
   <meta name="description" content="This prototype treats a proposed category and confidence score as inputs to an explicit catalog policy. The policy separates human triage, clarification, and automatic routing. Synthetic cases establish routing behavior at the thresholds and test abstention on unknown categories or missing fields. Classification quality and production latency remain unmeasured.">
   <link rel="canonical" href="https://sanketverma.online/work/itsm/">
@@ -21,7 +21,7 @@
 
 
 </head>
-<body>
+<body class="design-site">
 <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -42,11 +42,23 @@
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">AI &amp; service design</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">AI &amp; service design <span aria-hidden="true">/</span> Architecture · prototype</p>
-        <h1>Catalog-constrained routing for uncertain service requests</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
-          <a href="#evidence">Run the experiment ↓</a></div>
-        <p class="decision-summary">Constrain classifier proposals to approved catalog actions. The prototype defers requests that lack enough evidence to route. <a href="#results">See findings ↓</a></p>
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">AI &amp; service design <span aria-hidden="true">/</span> Architecture · prototype</p>
+            <h1>Catalog-constrained routing for uncertain service requests</h1>
+            <p class="decision-summary">Constrain classifier proposals to approved catalog actions. The prototype defers requests that lack enough evidence to route.</p>
+          </div>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>Designed the catalog-constrained classification and deterministic approval-routing architecture; prototype and production maturity are distinct.</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              <a href="#evidence">Run the experiment ↓</a></div>
+          </div>
+        </div>
+        <figure class="engineering-plate">
+    <figcaption class="eyebrow">Logical architecture</figcaption>
+    <ol class="plate-flow" role="list"><li>User intent</li><li>Constrained LLM</li><li>Catalog policy</li><li>Role resolution</li><li>Approval workflow</li></ol>
+    <p class="plate-finding"><span>Design choice; prototype stage</span>
+      <strong>1 LLM call per request · design</strong></p>
+  </figure>
       </header>
     </div>
     <div class="shell case-layout">

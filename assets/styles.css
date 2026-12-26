@@ -18,6 +18,11 @@
   --display: "Space Grotesk", Inter, "Segoe UI", Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
+.design-site {
+  --paper:#f4f3ed; --surface:#fbfaf5; --ink:#202722; --muted:#465049;
+  --line:#cbd2c8; --accent:#24543c; --dark:#111714; --dark-line:#465a4b;
+  --dark-muted:#c7d4ca; --light:#f2f8ed; --signal:#c8ed94;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 94px; }
@@ -96,6 +101,10 @@ button { font: inherit; cursor: pointer; }
 }
 .header-inner nav a:hover { text-decoration: underline; }
 .header-inner nav a:last-child { color: var(--accent); }
+.design-site .site-header { background:#101412; border-color:#36433b; }
+.design-site :is(.wordmark,.header-inner nav a) { color:var(--light); }
+.design-site .header-inner nav a:last-child { color:var(--signal); }
+.design-site .site-header :focus-visible { outline-color:var(--signal); }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem; }
 .button {

@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { studies } from './research.mjs';
+import reconciliation from '../evidence/finops/reconcile.js';
 
 const projects = JSON.parse(readFileSync(new URL('./projects.json', import.meta.url), 'utf8'));
 const benchmark = JSON.parse(readFileSync(new URL('../evidence/finops/benchmark-results.json', import.meta.url), 'utf8'));
@@ -107,7 +108,7 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="${overview ? '#101412' : '#f5f4ef'}">
+  <meta name="theme-color" content="#101412">
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   <link rel="canonical" href="${homepage + path}">
@@ -125,7 +126,7 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}
   ${scripts.map(src => `<script src="${prefix + src}" defer></script>`).join('\n  ')}
 </head>
-<body${overview ? ' class="portfolio-home"' : ''}>
+<body class="design-site${overview ? ' portfolio-home' : ''}">
 ${header(prefix, overview)}
 ${page}
 ${footer(prefix)}
@@ -206,6 +207,20 @@ const engineeringEvidence = `<section class="evidence-section" id="evidence" ari
     </div>
   </section>`;
 
+const career = `<section class="experience-band" id="experience" aria-labelledby="experience-title">
+    <div class="shell experience-grid">
+      <div><h2 id="experience-title">Experience</h2>
+      <p>Enterprise Azure operations, cloud consulting, and security engineering since 2022.</p>
+      <a class="text-link" href="brief/index.html#brief-career">Career brief ${arrow}</a></div>
+      <ol class="experience-list">
+        ${roleHistory.map(([dates, title, employer, summary]) => `<li>
+          <p class="eyebrow">${escape(dates)}</p><div><h3>${escape(title)}</h3>
+          <p class="company">${escape(employer)}</p><p>${escape(summary)}</p></div>
+        </li>`).join('\n        ')}
+      </ol>
+    </div>
+  </section>`;
+
 const home = `<main id="main" tabindex="-1">
   <section class="hero-field" aria-labelledby="hero-title">
     <picture class="hero-art" aria-hidden="true">
@@ -240,6 +255,8 @@ const home = `<main id="main" tabindex="-1">
     </div>
     <div class="related-work">${Object.keys(featured).filter(id => id !== 'finops').map(card).join('\n    ')}</div>
   </section>
+
+  ${career}
 
   <section class="shell review-routes" id="review" aria-labelledby="review-title">
     <div class="section-title"><h2 id="review-title">Review by discipline</h2></div>
@@ -277,20 +294,6 @@ const home = `<main id="main" tabindex="-1">
   </section>
 
   ${engineeringEvidence}
-
-  <section class="experience-band" id="experience" aria-labelledby="experience-title">
-    <div class="shell experience-grid">
-      <div><h2 id="experience-title">Experience</h2>
-      <p>Enterprise Azure operations, cloud consulting, and security engineering since 2022.</p>
-      <a class="text-link" href="${github}">View GitHub profile ${arrow}</a></div>
-      <ol class="experience-list">
-        ${roleHistory.map(([dates, title, employer, summary]) => `<li>
-          <p class="eyebrow">${escape(dates)}</p><h3>${escape(title)}</h3>
-          <p class="company">${escape(employer)}</p><p>${escape(summary)}</p>
-        </li>`).join('\n        ')}
-      </ol>
-    </div>
-  </section>
 
   <section class="shell archive" id="archive" aria-labelledby="archive-title">
     <div class="section-title">
@@ -412,6 +415,26 @@ const decisionsAtAGlance = {
   sap: 'Persist an uncertain operation and reconcile against a verified receipt before replay. The independent experiment tests response loss after commit.',
 };
 
+function engineeringPlate(project, headline, summaryLabel) {
+  const isFinOps = project.id === 'finops';
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const ledger = isFinOps ? reconciliation.demonstration() : null;
+  return `<figure class="engineering-plate">
+    <figcaption class="eyebrow">${isFinOps ? 'Synthetic reconciliation fixture' : 'Logical architecture'}</figcaption>
+    ${ledger ? `<div class="plate-ledger">
+      <table>
+        <thead><tr><th scope="col">Charge</th><th scope="col">Source</th><th scope="col">Ingested</th></tr></thead>
+        <tbody>${ledger.source.map(({ id, cents }, i) => `<tr><th scope="row">${escape(id)}</th>
+          <td>${money.format(cents / 100)}</td><td>${money.format(ledger.examples.offset[i].cents / 100)}</td></tr>`).join('')}</tbody>
+      </table>
+      <p class="plate-verdict"><strong>${money.format(reconciliation.reconcileLedger(ledger.source, ledger.examples.offset).varianceCents / 100)}</strong>
+        <span>Aggregate variance</span><b>Record check failed</b></p>
+    </div>` : `<ol class="plate-flow" role="list">${project.flow.map(step => `<li>${escape(step)}</li>`).join('')}</ol>`}
+    <p class="plate-finding"><span>${isFinOps ? 'Project-reported · One cost reporting workflow' : escape(summaryLabel)}</span>
+      <strong>${escape(headline)}</strong></p>
+  </figure>`;
+}
+
 function caseStudy(project) {
   const { id, kind, role, sections, flow, stageNotes, decision, chips } = project;
   const study = studies[id];
@@ -439,11 +462,18 @@ function caseStudy(project) {
         <span aria-hidden="true">/</span><a href="../../chronicle/index.html#systems">Engineering Chronicle</a>
         <span aria-hidden="true">/</span><span aria-current="page">${escape(kind)}</span></nav>
       <header class="paper-heading">
-        <p class="eyebrow">${escape(kind)} <span aria-hidden="true">/</span> ${escape(item?.status ?? project.status)}</p>
-        <h1>${escape(title)}</h1>
-        <div class="paper-byline"><strong>Sanket Verma</strong><span>Engineering case study</span>
-          ${detailedEvidence[id] ? '<a href="#evidence">Run the experiment ↓</a>' : ''}</div>
-        ${decisionsAtAGlance[id] ? `<p class="decision-summary">${escape(decisionsAtAGlance[id])} <a href="#results">See findings ↓</a></p>` : ''}
+        <div class="case-introduction">
+          <div>
+            <p class="eyebrow">${escape(kind)} <span aria-hidden="true">/</span> ${escape(item?.status ?? project.status)}</p>
+            <h1>${escape(title)}</h1>
+            ${decisionsAtAGlance[id] ? `<p class="decision-summary">${escape(decisionsAtAGlance[id])}</p>` : ''}
+          </div>
+          <div class="case-credit"><p class="eyebrow">Sanket Verma · Contribution</p><p>${escape(role)}</p>
+            <div class="paper-byline"><a href="#results">Findings ↓</a>
+              ${detailedEvidence[id] ? '<a href="#evidence">Run the experiment ↓</a>' : '<a href="#architecture">Inspect the architecture ↓</a>'}</div>
+          </div>
+        </div>
+        ${engineeringPlate(project, headline, summaryLabel)}
       </header>
     </div>
     <div class="shell case-layout">
