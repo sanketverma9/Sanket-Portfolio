@@ -32,7 +32,7 @@ with sync_playwright() as p:
         page=open_page(browser,"index.html",w,h)
         data=page.evaluate("""() => {
             const $=s=>document.querySelector(s), r=s=>$(s).getBoundingClientRect(), c=s=>getComputedStyle($(s));
-            return {card:Math.round(r('.work-card').top),headline:Math.round(r('h1').height),
+            return {work:Math.round(r('.work-index').top),headline:Math.round(r('h1').height),
             height:document.documentElement.scrollHeight,fonts:[...document.fonts].map(f=>[f.family,f.status]),
             footer:[c('.footer-inner p a').color,c('.site-footer').backgroundColor],nav:[...document.querySelectorAll('.header-inner nav a')].map(e=>Math.round(e.getBoundingClientRect().height))};
         }""")
@@ -41,15 +41,12 @@ with sync_playwright() as p:
         assert len(data["fonts"])==2,data
         assert contrast(*data["footer"])>=4.5,data
         assert min(data["nav"])>=44,data
-        if w==1440: assert data["card"]<850,data
+        if w==1440: assert data["work"]<880,data
         if w==390:
             assert page.locator('.hero-links a[href="chronicle/index.html"]').is_visible()
-            assert page.locator(".hero .primary").bounding_box()["y"]<720,data
+            assert page.locator(".hero-cta").bounding_box()["y"]<650,data
+        assert page.locator(".work-index a .work-name").count()==3
         assert page.locator(".hero-art img").evaluate("(img) => img.complete && img.naturalWidth > 0")
-        assert page.evaluate("Array.from(document.querySelectorAll('.work-card')).every(c=>c.querySelector('h3').getBoundingClientRect().top<c.querySelector('.study-visual').getBoundingClientRect().top)"),data
-        if w==1440:
-            starts=page.locator(".related-work .study-visual").evaluate_all("els=>els.map(e=>e.getBoundingClientRect().top)")
-            assert max(starts)-min(starts)<=2,starts
         print("DESIGN",w,json.dumps(data),flush=True)
         if w in (1440,390): capture(page,"home-"+str(w))
         page.close()

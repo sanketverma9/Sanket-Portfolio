@@ -11,26 +11,15 @@ const featured = {
   finops: {
     title: 'Governed Azure cost reporting',
     status: 'Production · project-reported',
-    summary: 'Designed and built a FinOps platform that gives finance and engineering reconciled actual and amortized spend.',
     result: '20.9 s → 7.0 s',
-    resultLabel: 'One reported workflow',
-    inspection: ['Reproduce the reconciliation check', 'evidence'],
   },
   itsm: {
     title: 'Making AI-driven decisions safe to automate',
     status: 'Architecture · prototype',
-    summary: 'Designed catalog-constrained AI classification, deterministic routing and approval policies that abstain when information is incomplete.',
-    result: 'Classify → constrain → abstain',
-    resultLabel: 'Policy-controlled automation',
-    inspection: ['Inspect the routing experiment', 'evidence'],
   },
   identity: {
     title: 'Approval controls for Azure access changes',
     status: 'Implemented · integration pending',
-    summary: 'Built an access workflow that binds approval to an exact plan and checks it again before execution.',
-    result: 'Plan → approve → verify',
-    resultLabel: 'Separate execution identity',
-    inspection: ['Test a stale access approval', 'evidence'],
   },
 };
 const labs = {
@@ -57,10 +46,7 @@ const projectById = id => projects.find(project => project.id === id);
 const caseFeatured = { finops: featured.finops, identity: featured.identity, delivery: {
     title: 'Federated Azure infrastructure delivery',
     status: 'Implementation · UAT reported',
-    summary: 'Improved shared Terraform delivery with federated credentials and diagnosed private connectivity and startup failures in UAT.',
-    result: 'OIDC + Terraform',
     resultLabel: 'Federated Azure deployments',
-    inspection: ['Inspect the deployment architecture', 'architecture'],
   } };
 const projectTitle = project => caseFeatured[project.id]?.title ?? project.title;
 const caseFile = id => 'work/' + id + '/index.html';
@@ -87,8 +73,8 @@ function header(prefix, overview) {
 function footer(prefix) {
   return `<footer class="site-footer" id="contact">
     <div class="shell footer-inner">
-      <div><h2>Get in touch</h2>
-      <p>For cloud engineering roles, connect on LinkedIn. For project work, see my <a href="${prefix}solutions/index.html">Azure consulting engagements</a>.</p></div>
+      <div><h2>Let’s talk Azure.</h2>
+      <p>Reach me about cloud engineering roles or <a href="${prefix}solutions/index.html">an Azure project</a>.</p></div>
       <div class="footer-links">
         <a class="button primary" href="${linkedIn}">Connect on LinkedIn ${arrow}</a>
         <a href="${github}">GitHub ${arrow}</a>
@@ -117,7 +103,7 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101412">
+  <meta name="theme-color" content="#f4f2ec">
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   <link rel="canonical" href="${homepage + path}">
@@ -181,18 +167,15 @@ const studyGraphics = {
   "identity": "<svg viewBox=\"0 0 320 94\" role=\"img\" aria-label=\"Approved and current plans must match before execution\"><g stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"><rect x=\"12\" y=\"14\" width=\"88\" height=\"28\" rx=\"4\"/><rect x=\"12\" y=\"52\" width=\"88\" height=\"28\" rx=\"4\"/><path d=\"M100 28h24v19m-24 19h24V47h13m46 0h33M160 24l23 23-23 23-23-23z\"/><rect x=\"216\" y=\"31\" width=\"92\" height=\"32\" rx=\"4\"/></g><g fill=\"currentColor\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\"><text x=\"56\" y=\"32\">APPROVED</text><text x=\"56\" y=\"70\">CURRENT</text><text x=\"160\" y=\"51\">=</text><text x=\"262\" y=\"51\">EXECUTE</text></g></svg>"
 };
 
-function card(id) {
+function workRow(id) {
   const project = projectById(id);
   const item = featured[id];
-  return `<article class="work-card" id="case-${id}">
-    <div class="card-top"><p class="eyebrow">${escape(project.kind)}</p>
-    <span class="status">${escape(item.status)}</span></div>
-    <h3><a href="${caseFile(id)}" data-legacy-case>${escape(item.title)} ${arrow}</a></h3>
-    <div class="study-visual">${studyGraphics[id]}</div>
-    <p>${escape(item.summary)}</p>
-    <div class="card-proof"><strong>${escape(item.result)}</strong><span>${escape(item.resultLabel)}</span></div>
-    <a class="card-evidence" href="${caseFile(id)}#${item.inspection[1]}">${escape(item.inspection[0])} ${arrow}</a>
-  </article>`;
+  return `<li id="case-${id}"><a href="${caseFile(id)}" data-legacy-case>
+    <span class="work-name">${escape(item.title)}</span>
+    <span class="work-context"><strong>${escape(project.kind)}</strong><small>${escape(item.status)}</small></span>
+    <span class="work-preview" aria-hidden="true">${studyGraphics[id]}</span>
+    <span class="work-arrow">${arrow}</span>
+  </a></li>`;
 }
 
 function archiveRow(id) {
@@ -232,37 +215,39 @@ const career = `<section class="experience-band" id="experience" aria-labelledby
 
 const home = `<main id="main" tabindex="-1">
   <section class="hero-field" aria-labelledby="hero-title">
-    <picture class="hero-art" aria-hidden="true">
-      <source media="(max-width:680px)" srcset="assets/platform-hero-small.webp">
-      <img src="assets/platform-hero.webp" alt="" width="1968" height="656" fetchpriority="high">
-    </picture>
     <div class="shell hero">
       <div class="hero-copy">
-        <h1 id="hero-title">Sanket Verma<span aria-hidden="true">.</span></h1>
         <p class="hero-role">Azure platform engineering</p>
-        <p class="hero-description">I build deployment, access and cost controls using Terraform, private networking, Entra ID and FinOps.</p>
-        <p class="hero-context"><a href="#experience">Cloud engineering since 2022</a> · Cloud Engineer at Godrej Industries Group</p>
-        <div class="actions">
-          <a class="button primary" href="#work">Review my work <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="solutions/index.html#engagements">Discuss a project ${arrow}</a>
-        </div>
-        <div class="hero-links">
-          <a class="hero-brief-link" href="brief/index.html">Professional brief ${arrow}</a>
-          <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a>
-          <a class="hero-brief-link" href="chronicle/index.html">Chronicle ${arrow}</a>
-        </div>
+        <h1 id="hero-title">Sanket <span>Verma<span aria-hidden="true">.</span></span></h1>
+        <p class="hero-description">I build the controls that govern how enterprise Azure is deployed, accessed and billed.</p>
+        <a class="hero-cta" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+      </div>
+      <picture class="hero-art">
+        <source media="(max-width:680px)" srcset="assets/platform-study-small.webp">
+        <img src="assets/platform-study.webp" alt="" width="1040" height="1300" fetchpriority="high">
+      </picture>
+      <div class="hero-links">
+        <a href="#experience">Cloud Engineer at Godrej Industries Group ${arrow}</a>
+        <a href="brief/index.html">Professional brief ${arrow}</a>
+        <a href="#review">Technical review ↓</a>
+        <a href="chronicle/index.html">Chronicle ${arrow}</a>
       </div>
     </div>
   </section>
 
   <section class="shell selected" id="work" aria-labelledby="work-title">
-    <div class="section-title"><h2 id="work-title">Selected engineering work</h2>
-      <a class="text-link" href="#archive">Investigations &amp; field notes <span aria-hidden="true">↓</span></a></div>
-    <div class="work-lead">
-      ${card('finops')}
+    <div class="section-title"><h2 id="work-title">Selected work</h2>
+      <a class="text-link" href="#archive">Investigations &amp; field notes ↓</a></div>
+    <ul class="work-index" role="list">${Object.keys(featured).map(workRow).join('')}</ul>
+    <div class="work-experiment">
+      <div>
+        <p class="eyebrow">From the FinOps study</p>
+        <h3>A balanced total can hide bad records.</h3>
+        <p>Change the ingestion scenario and compare the ledger total with the record-level result.</p>
+        <a class="text-link" href="chronicle/index.html#lab-fin">Open the full experiment ${arrow}</a>
+      </div>
       ${ledgerProof('')}
     </div>
-    <div class="related-work">${Object.keys(featured).filter(id => id !== 'finops').map(card).join('\n    ')}</div>
   </section>
 
   ${career}

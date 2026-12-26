@@ -55,7 +55,7 @@ with sync_playwright() as playwright:
             page.wait_for_url(f"**/index.html#{section}")
             assert page.locator(f"#{section}").is_visible()
         assert page.evaluate("document.documentElement.scrollWidth") <= width
-        assert page.locator(".study-visual").count() == 3
+        assert page.locator(".work-index a").count() == 3
         assert page.evaluate("document.fonts.ready.then(() => document.fonts.check('600 32px Space Grotesk') && document.fonts.check('400 16px Inter'))")
         assert page.evaluate("getComputedStyle(document.querySelector('.footer-inner p a')).color") == "rgb(242, 248, 237)"
         notes = page.locator("#field-notes")

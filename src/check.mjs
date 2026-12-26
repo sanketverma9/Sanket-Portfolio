@@ -62,7 +62,9 @@ assert.ok(solutions.includes('not claims of production experience'));
 assert.ok(readFileSync(new URL('sitemap.xml', root), 'utf8').includes('https://sanketverma.online/solutions/'));
 
 assert.ok(!/Microsoft ecosystem and beyond|Microsoft Ecosystem Solutions/i.test(homepage + solutions + brief), 'Brand positioning must be vendor-independent.');
-assert.deepEqual(matches(homepage, /<article class="work-card" id="case-([^"]+)"/g), ['finops','itsm','identity']);
+const workIndex = homepage.match(/<ul class="work-index"[\s\S]*?<\/ul>/)?.[0];
+assert.ok(workIndex, 'Selected work needs a project index.');
+assert.deepEqual(matches(workIndex, /id="case-([^"]+)"/g), ['finops','itsm','identity']);
 assert.ok(homepage.includes('Engineering field notes') && homepage.includes('Technical investigations'));
 assert.ok(homepage.includes('<details class="field-notes" id="field-notes">'));
 assert.ok(homepage.includes('Recovering safely from ambiguous API commits'));
@@ -72,7 +74,7 @@ assert.ok(workflowCase.includes('Independent experiment: the ambiguous commit'))
 assert.ok(workflowCase.includes('evidence/workflow/workflow.py') && workflowCase.includes('evidence/workflow/test_workflow.py'));
 assert.ok(workflowCase.includes('does not establish exactly-once behavior'));
 
-assert.equal((homepage.match(/class="study-visual"/g) ?? []).length,3);
+assert.equal((workIndex.match(/class="work-preview"/g) ?? []).length,3);
 assert.ok(homepage.includes('id="platform-proof"') && homepage.includes('href="solutions/index.html#engagements">Consulting</a>'));
 assert.equal((solutions.match(/id="domain-\d+"/g) ?? []).length,14);
 assert.equal((solutions.match(/class="technology-details"/g) ?? []).length,14);
@@ -95,7 +97,7 @@ for (const canonical of canonicals) assert.ok(sitemap.includes('<loc>'+canonical
 const critical = ['index.html', 'assets/styles.css', 'assets/portfolio.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
 assert.ok(rawBytes < 58_000, 'Homepage HTML + CSS + JS exceed 58 KB.');
-for (const [name, budget] of [['platform-hero.webp', 160_000], ['platform-hero-small.webp', 85_000]]) {
+for (const [name, budget] of [['platform-study.webp', 160_000], ['platform-study-small.webp', 85_000]]) {
   const image = readFileSync(new URL('assets/' + name, root));
   assert.equal(image.subarray(8, 12).toString(), 'WEBP', name + ' must be WebP');
   assert.ok(image.byteLength < budget, name + ' exceeds the image budget');
