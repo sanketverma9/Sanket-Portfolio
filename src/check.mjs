@@ -106,4 +106,12 @@ for (const [name, budget] of [['platform-study.webp', 160_000], ['platform-study
 const preview = readFileSync(new URL('assets/social-card.png', root));
 assert.equal(preview.readUInt32BE(16), 1200);
 assert.equal(preview.readUInt32BE(20), 630);
+const favicon = readFileSync(new URL('favicon.ico', root));
+assert.equal(favicon.readUInt16LE(2), 1, 'Fallback must be an ICO icon');
+assert.equal(favicon.readUInt16LE(4), 3, 'Fallback must include three tab sizes');
+for (const [i, size] of [16, 32, 48].entries()) {
+  const entry = 6 + i * 16;
+  assert.equal(favicon[entry], size);
+  assert.equal(favicon[entry + 1], size);
+}
 console.log(paths.length + ' pages, ' + links + ' local links/assets, ' + rawBytes + ' raw homepage bytes.');

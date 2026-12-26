@@ -162,8 +162,7 @@ button:disabled{opacity:.5}
 
 /* Chronicle shares the portfolio's interface typography and monogram; editorial titles remain serif. */
 :root{--display:"Space Grotesk",Inter,"Segoe UI",Arial,sans-serif}
-.chronicle-mark{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid #77655f;border-radius:6px;flex:none}
-.chronicle-mark svg{width:26px;height:26px}
+.chronicle-mark{width:32px;height:32px;background:url("favicon.svg?v=2") center/cover no-repeat;flex:none}
 .wordmark{min-height:44px;font-family:var(--display)}
 .motion-control,.experiment-controls button,.field-row select,.source-actions a{min-height:44px}
 .lab-heading h3,.index-grid strong,.library-grid strong{font:600 clamp(1.35rem,2.5vw,2rem)/1.15 var(--display);letter-spacing:-.035em}

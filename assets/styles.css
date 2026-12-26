@@ -406,7 +406,7 @@ button { font: inherit; cursor: pointer; }
 .archive-note { max-width: 75ch; color: var(--muted); margin: .4rem 0 .85rem; font-size: .9rem; }
 
 /* Shared visual system */
-.wordmark .monogram { background:var(--dark) url("favicon.svg") center/cover no-repeat; font-size:0; }
+.wordmark .monogram { background:var(--dark) url("favicon.svg?v=2") center/cover no-repeat; font-size:0; }
 .footer-inner p a { color:var(--light); }
 .domain-index { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem; margin-bottom:1.1rem; }
 .domain-index a { display:inline-flex; min-height:44px; align-items:center; padding:.3rem .7rem; border:1px solid #8fa59a; border-radius:.35rem; text-decoration:none; font-size:.82rem; font-weight:550; }

@@ -107,7 +107,8 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   <link rel="canonical" href="${homepage + path}">
-  <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${prefix}favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="${prefix}assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="${prefix}assets/styles.css">
   <link rel="stylesheet" href="${prefix}assets/${overview ? 'portfolio.css' : 'research.css'}">
   <meta property="og:type" content="${overview ? 'profile' : 'article'}">
