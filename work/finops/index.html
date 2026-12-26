@@ -88,12 +88,22 @@
         <section class="case-block" id="evidence">
     <h2>Reproduce the reconciliation check</h2>
     <p>Compare row IDs and integer cent amounts independently of the total. The same reference code runs both this example and the downloadable tests.</p>
-    <div class="proof-panel" data-ledger-proof>
+    <div class="proof-panel"  data-ledger-proof>
     <div class="proof-header">
-      <p class="eyebrow">FinOps · Synthetic ledger</p>
-      <h3>When $0 variance still fails</h3>
-      <p data-proof-description>Two amounts changed in opposite directions. The total still matches. Record-level reconciliation catches what a total-only check misses.</p>
+      <p class="eyebrow">Azure FinOps · Synthetic experiment</p>
+      <h3>Would you publish this ledger?</h3>
+      <p data-proof-description>Two charges changed by equal and opposite amounts. The total still matches.</p>
     </div>
+    <div class="proof-controls" role="group" aria-label="Ledger examples">
+      <button type="button" data-example="offset" aria-pressed="true" hidden>Offset errors</button>
+      <button type="button" data-example="duplicate" aria-pressed="false" hidden>Duplicate</button>
+      <button type="button" data-example="match" aria-pressed="false" hidden>Clean ledger</button>
+    </div>
+    <div class="proof-readout" aria-live="polite" aria-atomic="true">
+      <div><span>Monetary variance</span><strong data-variance>$0.00</strong></div>
+      <div><span>Record integrity</span><strong data-proof-result data-matched="false">FAILED · 2 amounts changed</strong></div>
+    </div>
+
     <table class="proof-table">
       <caption class="sr-only">Example source and ingested charges</caption>
       <thead><tr><th scope="col">Charge ID</th><th scope="col">Source</th><th scope="col">Ingested</th></tr></thead>
@@ -104,15 +114,6 @@
       </tbody>
       <tfoot><tr><th scope="row">Total</th><td>$200.00</td><td data-observed-total>$200.00</td></tr></tfoot>
     </table>
-    <div class="proof-readout" aria-live="polite" aria-atomic="true">
-      <div><span>Monetary variance</span><strong data-variance>$0.00</strong></div>
-      <div><span>Record integrity</span><strong data-proof-result data-matched="false">FAILED · 2 amounts changed</strong></div>
-    </div>
-    <div class="proof-controls" role="group" aria-label="Ledger examples">
-      <button type="button" data-example="offset" aria-pressed="true" hidden>Offsetting changes</button>
-      <button type="button" data-example="duplicate" aria-pressed="false" hidden>Duplicate charge</button>
-      <button type="button" data-example="match" aria-pressed="false" hidden>Clean ledger</button>
-    </div>
 
   </div>
     <div class="artifact"><h3>Reference implementation</h3>

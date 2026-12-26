@@ -17,7 +17,7 @@ with sync_playwright() as playwright:
         assert page.locator("html").get_attribute("data-motion") == "off"
         assert page.evaluate("document.documentElement.scrollWidth") <= width
         current_url = page.url
-        for panel in ("lab-fin", "lab-id", "lab-ai"):
+        for panel in ("lab-fin", "lab-id", "lab-ai", "lab-network"):
             details = page.locator(f"#{panel} .lab-source")
             details.locator("summary").click()
             assert details.locator("pre").is_visible()
@@ -27,16 +27,27 @@ with sync_playwright() as playwright:
         page.locator('[data-ledger="replace"]').click()
         assert page.locator("#ledger-variance").inner_text() == "$0.00"
         assert page.locator("#ledger-verdict").inner_text() == "Failed"
+        assert page.locator("#ledger-path li[data-state=fail] strong").inner_text() == "Mismatch"
         page.locator('[data-ledger="clean"]').click()
         assert page.locator("#ledger-verdict").inner_text() == "Verified"
+        assert page.locator("#ledger-path li").last.locator("strong").inner_text() == "Eligible to publish"
         page.locator('[data-access="plan"]').click()
         page.locator('[data-access="approve"]').click()
         page.select_option('[name="scope"]', 'operations')
         page.locator('[data-access="execute"]').click()
         assert page.locator("#identity-verdict").inner_text() == "Denied"
+        assert page.locator("#identity-steps li[data-state=fail] strong").inner_text() == "Stale approval"
         for confidence, verdict in [(59, "Human triage"), (60, "Clarify"), (84, "Clarify"), (85, "Route")]:
             page.locator(f'[data-confidence="{confidence}"]').click()
             assert page.locator("#route-verdict").inner_text() == verdict
+            assert page.locator("#routing-steps li").last.locator("strong").inner_text() == ("Identity operations" if confidence == 85 else verdict)
+        network = page.locator("#lab-network")
+        network.locator('[name="dns"]').select_option('unknown')
+        assert network.locator("[data-stage=transport] strong").inner_text() == "Not evaluated"
+        assert network.locator("[data-path-verdict]").inner_text() == "Insufficient evidence · Private DNS"
+        network.locator('[name="dns"]').select_option('pass')
+        network.locator('[name="authorization"]').select_option('pass')
+        assert network.locator(".trace li[data-state=pass]").count() == 3
         assert not faults, faults
         page.goto((ROOT / "index.html").as_uri())
         for section in ("work", "experience", "evidence"):

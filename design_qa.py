@@ -42,9 +42,8 @@ with sync_playwright() as p:
         assert min(data["nav"])>=44,data
         if w==1440: assert data["card"]<760,data
         if w==390:
-            assert page.locator(".mobile-chronicle").is_visible()
-            assert data["card"]<700,data
-            assert page.locator(".work-card h3").first.bounding_box()["y"]<844,data
+            assert page.locator('.hero-links a[href="chronicle/index.html"]').is_visible()
+            assert page.locator("#platform-proof [data-example='offset']").bounding_box()["y"]<760,data
         assert page.evaluate("Array.from(document.querySelectorAll('.work-card')).every(c=>c.querySelector('h3').getBoundingClientRect().top<c.querySelector('.study-visual').getBoundingClientRect().top)"),data
         if w==1440:
             starts=page.locator(".study-visual").evaluate_all("els=>els.map(e=>e.getBoundingClientRect().top)")
@@ -70,7 +69,8 @@ with sync_playwright() as p:
         page.close()
     for w,h in VIEWS:
         page=open_page(browser,"chronicle/index.html",w,h)
-        assert page.locator(".library-grid a").count()==3
+        assert page.locator(".library-grid a").count()==2
+        assert page.locator(".cloud-lanes a").count()==4
         assert page.locator(".chronicle-mark").is_visible()
         data=page.evaluate("""() => ({
           width:document.documentElement.scrollWidth,

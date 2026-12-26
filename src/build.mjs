@@ -135,12 +135,22 @@ ${footer(prefix)}
 
 function ledgerProof(prefix, expanded = false) {
   const proofHeading = expanded ? 'h3' : 'h2';
-  return `<div class="proof-panel" data-ledger-proof>
+  return `<div class="proof-panel" ${expanded ? '' : 'id="platform-proof"'} data-ledger-proof>
     <div class="proof-header">
-      <p class="eyebrow">FinOps · Synthetic ledger</p>
-      <${proofHeading}>When $0 variance still fails</${proofHeading}>
-      <p data-proof-description>Two amounts changed in opposite directions. The total still matches. Record-level reconciliation catches what a total-only check misses.</p>
+      <p class="eyebrow">Azure FinOps · Synthetic experiment</p>
+      <${proofHeading}>Would you publish this ledger?</${proofHeading}>
+      <p data-proof-description>Two charges changed by equal and opposite amounts. The total still matches.</p>
     </div>
+    <div class="proof-controls" role="group" aria-label="Ledger examples">
+      <button type="button" data-example="offset" aria-pressed="true" hidden>Offset errors</button>
+      <button type="button" data-example="duplicate" aria-pressed="false" hidden>Duplicate</button>
+      <button type="button" data-example="match" aria-pressed="false" hidden>Clean ledger</button>
+    </div>
+    <div class="proof-readout" aria-live="polite" aria-atomic="true">
+      <div><span>Monetary variance</span><strong data-variance>$0.00</strong></div>
+      <div><span>Record integrity</span><strong data-proof-result data-matched="false">FAILED · 2 amounts changed</strong></div>
+    </div>
+    ${expanded ? '' : '<details class="proof-records"><summary>Compare the charge records</summary>'}
     <table class="proof-table">
       <caption class="sr-only">Example source and ingested charges</caption>
       <thead><tr><th scope="col">Charge ID</th><th scope="col">Source</th><th scope="col">Ingested</th></tr></thead>
@@ -151,16 +161,7 @@ function ledgerProof(prefix, expanded = false) {
       </tbody>
       <tfoot><tr><th scope="row">Total</th><td>$200.00</td><td data-observed-total>$200.00</td></tr></tfoot>
     </table>
-    <div class="proof-readout" aria-live="polite" aria-atomic="true">
-      <div><span>Monetary variance</span><strong data-variance>$0.00</strong></div>
-      <div><span>Record integrity</span><strong data-proof-result data-matched="false">FAILED · 2 amounts changed</strong></div>
-    </div>
-    <div class="proof-controls" role="group" aria-label="Ledger examples">
-      <button type="button" data-example="offset" aria-pressed="true" hidden>Offsetting changes</button>
-      <button type="button" data-example="duplicate" aria-pressed="false" hidden>Duplicate charge</button>
-      <button type="button" data-example="match" aria-pressed="false" hidden>Clean ledger</button>
-    </div>
-    ${expanded ? '' : `<a class="proof-link" href="${prefix + caseFile('finops')}#evidence">Inspect the method and source ${arrow}</a>`}
+    ${expanded ? '' : `</details><a class="proof-link" href="${prefix + caseFile('finops')}#evidence">Inspect the method and source ${arrow}</a>`}
   </div>`;
 }
 
@@ -192,41 +193,25 @@ function archiveRow(id) {
 }
 
 const homeDescription = 'Sanket Verma builds Azure platforms, cost reporting and access controls. Explore case studies on Terraform and OIDC, private connectivity, FinOps and Entra ID.';
-const reviewBrief = `<aside class="review-brief" aria-labelledby="review-heading">
-    <p class="eyebrow">Azure platform / engineering decisions</p>
-    <h2 id="review-heading">Three controls in practice</h2>
-    <ul class="control-map">
-      <li><a href="${caseFile('delivery')}#architecture"><small>Delivery</small><strong>Federate the deployment identity</strong>${arrow}</a></li>
-      <li><a href="${caseFile('identity')}#evidence"><small>Access</small><strong>Bind approval to the exact plan</strong>${arrow}</a></li>
-      <li><a href="${caseFile('finops')}#evidence"><small>Cost</small><strong>Reconcile spend at record level</strong>${arrow}</a></li>
-    </ul>
-    <a class="chronicle-link" href="chronicle/index.html">Open the interactive Chronicle ${arrow}</a>
-  </aside>`;
-
 const engineeringEvidence = `<section class="evidence-section" id="evidence" aria-labelledby="evidence-title">
     <div class="shell">
       <div class="section-title"><h2 id="evidence-title">Architecture and evidence</h2></div>
-      <div class="evidence-grid">
-        <div>
-          <p class="evidence-intro">Run the reference experiments with synthetic inputs. Each study explains the decision, the evidence and what still needs to be tested.</p>
+      <p class="evidence-intro">Inspect the method, run the reference experiment, and see where the evidence ends.</p>
           <ul class="evidence-paths">
             <li><a href="${caseFile('finops')}#benchmark"><strong>Can the ledger be trusted?</strong> ${arrow}<small>Run the synthetic benchmark and compare totals with record-level checks.</small></a></li>
             <li><a href="${caseFile('delivery')}#architecture"><strong>How does deployment authenticate?</strong> ${arrow}<small>Inspect OIDC federation, Terraform boundaries, and what was verified in UAT.</small></a></li>
             <li><a href="${caseFile('identity')}#evidence"><strong>What makes an approval valid?</strong> ${arrow}<small>Reproduce a stale approval and see why execution is denied.</small></a></li>
-            <li><a href="${caseFile('data')}#architecture"><strong>Where did the private data path fail?</strong> ${arrow}<small>Trace DNS, network reachability, and data authorization as independent failure boundaries.</small></a></li>
+            <li><a href="chronicle/index.html#lab-network"><strong>Where does the private data path stop?</strong> ${arrow}<small>Change the DNS, transport, and data access probes.</small></a></li>
           </ul>
-        </div>
-        ${ledgerProof('')}
-      </div>
     </div>
   </section>`;
 
 const home = `<main id="main" tabindex="-1">
-  <section class="shell hero" aria-labelledby="hero-title">
+  <div class="hero-field"><section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow hero-kicker">Sanket Verma · Cloud Engineer</p>
       <h1 id="hero-title">Azure platform<br class="hero-break"> engineering<span>.</span></h1>
-      <p class="hero-description">I build deployment, access and cost controls for enterprise Azure. My work spans federated Terraform delivery, private connectivity, Entra ID approvals and reconciled FinOps reporting.</p>
+      <p class="hero-description">I build deployment, access and cost controls for enterprise Azure. My work spans Terraform, private networking, Entra ID and FinOps.</p>
       <p class="hero-context"><a href="#experience">Cloud engineering since 2022</a> · Cloud Engineer at Godrej Industries Group</p>
       <div class="actions">
         <a class="button primary" href="#work">Review my work <span aria-hidden="true">↓</span></a>
@@ -234,10 +219,10 @@ const home = `<main id="main" tabindex="-1">
       </div>
       <div class="hero-links"><a class="hero-brief-link" href="brief/index.html">Professional brief ${arrow}</a>
       <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a>
-      <a class="hero-brief-link mobile-chronicle" href="chronicle/index.html">Chronicle ${arrow}</a></div>
+      <a class="hero-brief-link" href="chronicle/index.html">Chronicle ${arrow}</a></div>
     </div>
-    ${reviewBrief}
-  </section>
+    ${ledgerProof('')}
+  </section></div>
 
   <section class="shell selected" id="work" aria-labelledby="work-title">
     <div class="section-title"><h2 id="work-title">Selected engineering work</h2>
@@ -315,6 +300,24 @@ const home = `<main id="main" tabindex="-1">
   </section>
 </main>`;
 
+function privatePathLab(chronicle = false) {
+  return `<div class="${chronicle ? 'network-lab' : 'path-lab'}" data-path-lab>
+      ${chronicle ? '' : '<p class="eyebrow">Interactive reference experiment</p>'}
+      <div class="${chronicle ? 'field-row network-fields' : 'path-inputs'}">
+        <label>Private DNS<select name="dns" disabled><option value="pass" selected>Expected private address</option><option value="fail">Unexpected or failed lookup</option><option value="unknown">Not measured</option></select></label>
+        <label>Transport<select name="transport" disabled><option value="pass" selected>TCP connection succeeds</option><option value="fail">Connection fails</option><option value="unknown">Not measured</option></select></label>
+        <label>Data authorization<select name="authorization" disabled><option value="pass">Operation allowed</option><option value="fail" selected>Operation denied</option><option value="unknown">Not measured</option></select></label>
+      </div>
+      <ol class="${chronicle ? 'trace' : 'path-stages'}" aria-label="Ordered evidence boundaries">
+        <li data-stage="dns" data-state="pass"><span>Private DNS</span><strong>Pass</strong></li>
+        <li data-stage="transport" data-state="pass"><span>Transport</span><strong>Pass</strong></li>
+        <li data-stage="authorization" data-state="fail"><span>Data access</span><strong>Fail</strong></li>
+      </ol>
+      <p class="${chronicle ? 'result' : 'path-verdict'}" role="status" data-path-verdict>Blocked · Data authorization</p>
+      <noscript><p>The example shows successful resolution and transport followed by denied data access. The controls require JavaScript.</p></noscript>
+    </div>`;
+}
+
 const detailedEvidence = {
   sap: `<section class="case-block" id="evidence">
     <h2>Independent experiment: the ambiguous commit</h2>
@@ -331,21 +334,7 @@ const detailedEvidence = {
   data: `<section class="case-block" id="evidence">
     <h2>Private-path fault isolation lab</h2>
     <p>Change the probe results to explore why a private DNS answer, successful TCP connection and authorized data operation are different evidence. This is a synthetic decision model, not a live Azure diagnostic.</p>
-    <div class="path-lab" data-path-lab>
-      <p class="eyebrow">Interactive reference experiment</p>
-      <div class="path-inputs">
-        <label>Private DNS<select name="dns" disabled><option value="pass" selected>Expected private address</option><option value="fail">Unexpected or failed lookup</option><option value="unknown">Not measured</option></select></label>
-        <label>Transport<select name="transport" disabled><option value="pass" selected>TCP connection succeeds</option><option value="fail">Connection fails</option><option value="unknown">Not measured</option></select></label>
-        <label>Data authorization<select name="authorization" disabled><option value="pass">Operation allowed</option><option value="fail" selected>Operation denied</option><option value="unknown">Not measured</option></select></label>
-      </div>
-      <ol class="path-stages" aria-label="Ordered evidence boundaries">
-        <li data-stage="dns" data-state="pass"><span>01 · Private DNS</span><strong>pass</strong></li>
-        <li data-stage="transport" data-state="pass"><span>02 · Transport</span><strong>pass</strong></li>
-        <li data-stage="authorization" data-state="fail"><span>03 · Authorization</span><strong>fail</strong></li>
-      </ol>
-      <p class="path-verdict" role="status" data-path-verdict>Blocked · Data authorization</p>
-      <noscript><p>The controls require JavaScript. The example above shows successful resolution and transport but denied data access.</p></noscript>
-    </div>
+    ${privatePathLab()}
     <div class="artifact"><h3>Reproduce the model</h3><p>All 27 combinations of the three probe states are covered, plus malformed input. The model stops at the first failed or unmeasured boundary; later probes are not interpreted as proof of a working path.</p>
       <pre><code>node --test diagnose.test.js</code></pre>
       <div class="actions"><a class="button secondary" download href="../../evidence/network/diagnose.js">Download model ↓</a><a class="button secondary" download href="../../evidence/network/diagnose.test.js">Download tests ↓</a></div>
@@ -541,6 +530,8 @@ for (const project of projects) {
 const embeddedSource = file => escape(readFileSync(new URL(file, root), 'utf8').trimEnd());
 write('chronicle/index.html', readFileSync(new URL('chronicle.html', import.meta.url), 'utf8')
   .replace('%%CASE_IDS%%', caseIds.join(' '))
+  .replace('%%PRIVATE_PATH%%', () => privatePathLab(true))
+  .replace('%%PATH_SOURCE%%', () => embeddedSource('evidence/network/diagnose.js'))
   .replace('%%RECONCILE_SOURCE%%', () => embeddedSource('evidence/finops/reconcile.js'))
   .replaceAll('%%MODEL_SOURCE%%', () => embeddedSource('evidence/chronicle/models.js')));
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

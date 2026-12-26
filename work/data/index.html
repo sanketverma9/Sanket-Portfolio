@@ -91,12 +91,12 @@
         <label>Data authorization<select name="authorization" disabled><option value="pass">Operation allowed</option><option value="fail" selected>Operation denied</option><option value="unknown">Not measured</option></select></label>
       </div>
       <ol class="path-stages" aria-label="Ordered evidence boundaries">
-        <li data-stage="dns" data-state="pass"><span>01 · Private DNS</span><strong>pass</strong></li>
-        <li data-stage="transport" data-state="pass"><span>02 · Transport</span><strong>pass</strong></li>
-        <li data-stage="authorization" data-state="fail"><span>03 · Authorization</span><strong>fail</strong></li>
+        <li data-stage="dns" data-state="pass"><span>Private DNS</span><strong>Pass</strong></li>
+        <li data-stage="transport" data-state="pass"><span>Transport</span><strong>Pass</strong></li>
+        <li data-stage="authorization" data-state="fail"><span>Data access</span><strong>Fail</strong></li>
       </ol>
       <p class="path-verdict" role="status" data-path-verdict>Blocked · Data authorization</p>
-      <noscript><p>The controls require JavaScript. The example above shows successful resolution and transport but denied data access.</p></noscript>
+      <noscript><p>The example shows successful resolution and transport followed by denied data access. The controls require JavaScript.</p></noscript>
     </div>
     <div class="artifact"><h3>Reproduce the model</h3><p>All 27 combinations of the three probe states are covered, plus malformed input. The model stops at the first failed or unmeasured boundary; later probes are not interpreted as proof of a working path.</p>
       <pre><code>node --test diagnose.test.js</code></pre>

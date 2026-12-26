@@ -17,8 +17,8 @@
   const scenes = [...document.querySelectorAll('[data-scene]')];
   const studiesLink = document.querySelector('.mast-inner a[href="#systems"]');
   const labLink = document.querySelector('.mast-inner a[href="#lab-fin"]');
-  const palettes = [[255, 161, 127], [254, 179, 128], [110, 194, 255], [173, 134, 255], [234, 160, 199]];
-  const form = [0.33, 0.64, 1.04, 1.36, 0.62];
+  const palettes = [[255, 161, 127], [254, 179, 128], [110, 194, 255], [173, 134, 255], [118, 227, 191], [234, 160, 199]];
+  const form = [0.33, 0.64, 1.04, 1.36, 0.83, 0.62];
   const TAU = Math.PI * 2;
   const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x));
   const lerp = (a, b, p) => a + (b - a) * p;
@@ -64,7 +64,7 @@
     root.style.setProperty('--read', (scrollY / maxScroll).toFixed(4));
     if (i === 1) studiesLink.setAttribute('aria-current', 'location');
     else studiesLink.removeAttribute('aria-current');
-    if (i >= 2 && i <= 4) labLink.setAttribute('aria-current', 'location');
+    if (scenes[i].classList.contains('chapter')) labLink.setAttribute('aria-current', 'location');
     else labLink.removeAttribute('aria-current');
   }
 
@@ -98,7 +98,7 @@
     if (!ctx || !width || !height) return;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const mobile = width < 740;
-    const i = Math.min(Math.floor(position), 3);
+    const i = Math.min(Math.floor(position), palettes.length - 2);
     const f = position - i;
     const color = palettes[i].map((value, channel) => Math.round(lerp(value, palettes[i + 1][channel], f)));
     const morph = lerp(form[i], form[i + 1], f);

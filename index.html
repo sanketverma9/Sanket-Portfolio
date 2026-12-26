@@ -39,11 +39,11 @@
     </div>
   </header>
 <main id="main" tabindex="-1">
-  <section class="shell hero" aria-labelledby="hero-title">
+  <div class="hero-field"><section class="shell hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow hero-kicker">Sanket Verma · Cloud Engineer</p>
       <h1 id="hero-title">Azure platform<br class="hero-break"> engineering<span>.</span></h1>
-      <p class="hero-description">I build deployment, access and cost controls for enterprise Azure. My work spans federated Terraform delivery, private connectivity, Entra ID approvals and reconciled FinOps reporting.</p>
+      <p class="hero-description">I build deployment, access and cost controls for enterprise Azure. My work spans Terraform, private networking, Entra ID and FinOps.</p>
       <p class="hero-context"><a href="#experience">Cloud engineering since 2022</a> · Cloud Engineer at Godrej Industries Group</p>
       <div class="actions">
         <a class="button primary" href="#work">Review my work <span aria-hidden="true">↓</span></a>
@@ -51,19 +51,37 @@
       </div>
       <div class="hero-links"><a class="hero-brief-link" href="brief/index.html">Professional brief <span aria-hidden="true">↗</span></a>
       <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a>
-      <a class="hero-brief-link mobile-chronicle" href="chronicle/index.html">Chronicle <span aria-hidden="true">↗</span></a></div>
+      <a class="hero-brief-link" href="chronicle/index.html">Chronicle <span aria-hidden="true">↗</span></a></div>
     </div>
-    <aside class="review-brief" aria-labelledby="review-heading">
-    <p class="eyebrow">Azure platform / engineering decisions</p>
-    <h2 id="review-heading">Three controls in practice</h2>
-    <ul class="control-map">
-      <li><a href="work/delivery/index.html#architecture"><small>Delivery</small><strong>Federate the deployment identity</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="work/identity/index.html#evidence"><small>Access</small><strong>Bind approval to the exact plan</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="work/finops/index.html#evidence"><small>Cost</small><strong>Reconcile spend at record level</strong><span aria-hidden="true">↗</span></a></li>
-    </ul>
-    <a class="chronicle-link" href="chronicle/index.html">Open the interactive Chronicle <span aria-hidden="true">↗</span></a>
-  </aside>
-  </section>
+    <div class="proof-panel" id="platform-proof" data-ledger-proof>
+    <div class="proof-header">
+      <p class="eyebrow">Azure FinOps · Synthetic experiment</p>
+      <h2>Would you publish this ledger?</h2>
+      <p data-proof-description>Two charges changed by equal and opposite amounts. The total still matches.</p>
+    </div>
+    <div class="proof-controls" role="group" aria-label="Ledger examples">
+      <button type="button" data-example="offset" aria-pressed="true" hidden>Offset errors</button>
+      <button type="button" data-example="duplicate" aria-pressed="false" hidden>Duplicate</button>
+      <button type="button" data-example="match" aria-pressed="false" hidden>Clean ledger</button>
+    </div>
+    <div class="proof-readout" aria-live="polite" aria-atomic="true">
+      <div><span>Monetary variance</span><strong data-variance>$0.00</strong></div>
+      <div><span>Record integrity</span><strong data-proof-result data-matched="false">FAILED · 2 amounts changed</strong></div>
+    </div>
+    <details class="proof-records"><summary>Compare the charge records</summary>
+    <table class="proof-table">
+      <caption class="sr-only">Example source and ingested charges</caption>
+      <thead><tr><th scope="col">Charge ID</th><th scope="col">Source</th><th scope="col">Ingested</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">AZ-101</th><td>$125.00</td><td data-observed="0" data-changed="true">$150.00</td></tr>
+        <tr><th scope="row">AZ-102</th><td>$75.00</td><td data-observed="1" data-changed="true">$50.00</td></tr>
+        <tr data-duplicate-row hidden><th scope="row">AZ-101 (copy)</th><td>—</td><td>$125.00</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>$200.00</td><td data-observed-total>$200.00</td></tr></tfoot>
+    </table>
+    </details><a class="proof-link" href="work/finops/index.html#evidence">Inspect the method and source <span aria-hidden="true">↗</span></a>
+  </div>
+  </section></div>
 
   <section class="shell selected" id="work" aria-labelledby="work-title">
     <div class="section-title"><h2 id="work-title">Selected engineering work</h2>
@@ -135,44 +153,13 @@
   <section class="evidence-section" id="evidence" aria-labelledby="evidence-title">
     <div class="shell">
       <div class="section-title"><h2 id="evidence-title">Architecture and evidence</h2></div>
-      <div class="evidence-grid">
-        <div>
-          <p class="evidence-intro">Run the reference experiments with synthetic inputs. Each study explains the decision, the evidence and what still needs to be tested.</p>
+      <p class="evidence-intro">Inspect the method, run the reference experiment, and see where the evidence ends.</p>
           <ul class="evidence-paths">
             <li><a href="work/finops/index.html#benchmark"><strong>Can the ledger be trusted?</strong> <span aria-hidden="true">↗</span><small>Run the synthetic benchmark and compare totals with record-level checks.</small></a></li>
             <li><a href="work/delivery/index.html#architecture"><strong>How does deployment authenticate?</strong> <span aria-hidden="true">↗</span><small>Inspect OIDC federation, Terraform boundaries, and what was verified in UAT.</small></a></li>
             <li><a href="work/identity/index.html#evidence"><strong>What makes an approval valid?</strong> <span aria-hidden="true">↗</span><small>Reproduce a stale approval and see why execution is denied.</small></a></li>
-            <li><a href="work/data/index.html#architecture"><strong>Where did the private data path fail?</strong> <span aria-hidden="true">↗</span><small>Trace DNS, network reachability, and data authorization as independent failure boundaries.</small></a></li>
+            <li><a href="chronicle/index.html#lab-network"><strong>Where does the private data path stop?</strong> <span aria-hidden="true">↗</span><small>Change the DNS, transport, and data access probes.</small></a></li>
           </ul>
-        </div>
-        <div class="proof-panel" data-ledger-proof>
-    <div class="proof-header">
-      <p class="eyebrow">FinOps · Synthetic ledger</p>
-      <h2>When $0 variance still fails</h2>
-      <p data-proof-description>Two amounts changed in opposite directions. The total still matches. Record-level reconciliation catches what a total-only check misses.</p>
-    </div>
-    <table class="proof-table">
-      <caption class="sr-only">Example source and ingested charges</caption>
-      <thead><tr><th scope="col">Charge ID</th><th scope="col">Source</th><th scope="col">Ingested</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">AZ-101</th><td>$125.00</td><td data-observed="0" data-changed="true">$150.00</td></tr>
-        <tr><th scope="row">AZ-102</th><td>$75.00</td><td data-observed="1" data-changed="true">$50.00</td></tr>
-        <tr data-duplicate-row hidden><th scope="row">AZ-101 (copy)</th><td>—</td><td>$125.00</td></tr>
-      </tbody>
-      <tfoot><tr><th scope="row">Total</th><td>$200.00</td><td data-observed-total>$200.00</td></tr></tfoot>
-    </table>
-    <div class="proof-readout" aria-live="polite" aria-atomic="true">
-      <div><span>Monetary variance</span><strong data-variance>$0.00</strong></div>
-      <div><span>Record integrity</span><strong data-proof-result data-matched="false">FAILED · 2 amounts changed</strong></div>
-    </div>
-    <div class="proof-controls" role="group" aria-label="Ledger examples">
-      <button type="button" data-example="offset" aria-pressed="true" hidden>Offsetting changes</button>
-      <button type="button" data-example="duplicate" aria-pressed="false" hidden>Duplicate charge</button>
-      <button type="button" data-example="match" aria-pressed="false" hidden>Clean ledger</button>
-    </div>
-    <a class="proof-link" href="work/finops/index.html#evidence">Inspect the method and source <span aria-hidden="true">↗</span></a>
-  </div>
-      </div>
     </div>
   </section>
 

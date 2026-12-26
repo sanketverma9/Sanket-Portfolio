@@ -73,7 +73,7 @@ assert.ok(workflowCase.includes('evidence/workflow/workflow.py') && workflowCase
 assert.ok(workflowCase.includes('does not establish exactly-once behavior'));
 
 assert.equal((homepage.match(/class="study-visual"/g) ?? []).length,3);
-assert.ok(homepage.includes('class="control-map"') && homepage.includes('href="solutions/index.html#engagements">Consulting</a>'));
+assert.ok(homepage.includes('id="platform-proof"') && homepage.includes('href="solutions/index.html#engagements">Consulting</a>'));
 assert.equal((solutions.match(/id="domain-\d+"/g) ?? []).length,14);
 assert.equal((solutions.match(/class="technology-details"/g) ?? []).length,14);
 for(const id of ['finops','itsm','identity']) assert.ok(html.get(new URL('work/'+id+'/index.html',root).pathname).includes('class="case-visual"'));
