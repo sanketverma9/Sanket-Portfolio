@@ -34,7 +34,7 @@
       return;
     }
     [greeting.lang, greeting.textContent] = greetings[index];
-    timer = setTimeout(() => show(index + 1), 235);
+    timer = setTimeout(() => show(index + 1), 330);
   }
 
   panel.querySelector('button').addEventListener('click', close, { signal });
