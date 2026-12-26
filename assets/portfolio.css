@@ -44,7 +44,6 @@
   display:inline-flex;gap:.58rem;align-items:center;min-height:48px;margin-top:.8rem;
   font-weight:700;text-decoration:none;border-bottom:1px solid var(--accent);
 }
-.hero-cta:hover span { transform:translateY(3px); }
 .portfolio-home .wordmark { min-width:44px;min-height:44px; }
 .system-preview {
   min-width:0;padding:clamp(.85rem,2vw,1.7rem);border:1px solid #3c5243;
@@ -117,7 +116,6 @@
 .work-preview { padding:.2rem;background:#eeefe7;color:var(--accent);border:1px solid var(--line); }
 .work-preview svg { display:block;width:100%;height:auto; }
 .work-arrow { justify-self:end;font-size:1.5rem;color:var(--accent); }
-.work-index a:is(:hover,:focus-visible) .work-arrow { transform:translate(3px,-3px); }
 .work-experiment {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;
   margin-top:clamp(2.5rem,7vw,5.25rem);background:#374339;border:1px solid #374339;color:var(--light);
@@ -147,7 +145,32 @@
 .chronicle-callout .button:hover { background:#2c392f; }
 .chronicle-callout :focus-visible { outline-color:var(--signal); }
 @media(prefers-reduced-motion:no-preference) {
-  .work-index a::before,.work-arrow,.hero-cta span { transition:transform .25s ease; }
+  .work-index a::before,.work-arrow,.work-preview,.work-name,.hero-cta span {
+    transition:transform .32s cubic-bezier(.2,.7,.25,1);
+  }
+  .work-index a:is(:hover,:focus-visible) .work-arrow { transform:translate(5px,-5px); }
+  .work-index a:is(:hover,:focus-visible) .work-preview { transform:scale(1.22) rotate(-3deg); }
+  .work-index a:is(:hover,:focus-visible) .work-name { transform:translateX(.25rem); }
+  .hero-cta:is(:hover,:focus-visible) span { transform:translateY(4px); }
+
+  @supports (animation-timeline:scroll()) and (animation-range:0px 320px) {
+    .portfolio-home .site-header::after {
+      content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+      background:#43754e;transform:scaleX(0);transform-origin:left;pointer-events:none;
+      animation:portfolio-progress linear both;animation-timeline:scroll(root block);
+    }
+    .hero h1 {
+      animation:portfolio-drift linear both;animation-timeline:scroll(root block);animation-range:0px 320px;
+    }
+    @keyframes portfolio-progress { to { transform:scaleX(1); } }
+    @keyframes portfolio-drift { to { transform:translateY(-18px); } }
+  }
+  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%) {
+    .portfolio-home :is(.section-title h2,.experience-band h2,.work-experiment h3) {
+      animation:portfolio-rise ease-out both;animation-timeline:view(block);animation-range:entry 0% entry 100%;
+    }
+    @keyframes portfolio-rise { from { opacity:.76;transform:translateY(16px); } }
+  }
 }
 @media(max-width:850px) {
   .work-preview { display:none; }

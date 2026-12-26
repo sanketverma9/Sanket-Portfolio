@@ -104,7 +104,8 @@
       point.dataset.tone = tone;
       if (animate && !reduced.matches && point.animate && tone !== 'held') {
         point.getAnimations().forEach(animation => animation.cancel());
-        point.animate([{ opacity: .52 }, { opacity: 1 }], { duration: 210, delay: 60 * index });
+        point.animate([{ opacity: .55, translate: '0 4px' }, { opacity: 1, translate: '0' }],
+          { duration: 260, delay: 85 * index, easing: 'ease-out', fill: 'backwards' });
       }
     });
     verdict.dataset.tone = report.tone;

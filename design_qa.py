@@ -58,6 +58,20 @@ with sync_playwright() as p:
         print("DESIGN",w,json.dumps(data),flush=True)
         if w in (1440,390): capture(page,"home-"+str(w))
         page.close()
+    page=open_page(browser,"index.html",1440,900)
+    project=page.locator(".work-index a").first
+    preview=project.locator(".work-preview")
+    project.hover()
+    assert preview.evaluate("(e) => getComputedStyle(e).transform")=="none"
+    page.emulate_media(reduced_motion="no-preference")
+    page.wait_for_function("getComputedStyle(document.querySelector('.work-preview')).transform !== 'none'")
+    if page.evaluate("CSS.supports('animation-timeline:scroll()') && CSS.supports('animation-range:0px 320px')"):
+        page.evaluate("window.scrollTo({top:240,behavior:'instant'})")
+        page.wait_for_function("""() => {
+          const transform = getComputedStyle(document.querySelector('.hero h1')).transform;
+          return transform !== 'none' && new DOMMatrixReadOnly(transform).m42 < -5;
+        }""")
+    page.close()
     for key,path,w,h in [("case-1440","work/finops/index.html",1440,900),("case-390","work/finops/index.html",390,844),("solutions-390","solutions/index.html",390,844),("brief-1440","brief/index.html",1440,900),("chronicle-1440","chronicle/index.html",1440,900)]:
         page=open_page(browser,path,w,h)
         print("PAGE",key,page.evaluate("document.documentElement.scrollHeight"),flush=True)

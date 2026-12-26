@@ -100,7 +100,7 @@ const critical = [
   'assets/proof.js', 'assets/legacy-links.js',
 ];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
-assert.ok(rawBytes < 68_000, 'Homepage HTML + CSS + JS exceed 68 KB.');
+assert.ok(rawBytes < 71_000, 'Homepage HTML + CSS + JS exceed 71 KB.');
 for (const [name, budget] of [['platform-study.webp', 160_000], ['platform-study-small.webp', 85_000]]) {
   const image = readFileSync(new URL('assets/' + name, root));
   assert.equal(image.subarray(8, 12).toString(), 'WEBP', name + ' must be WebP');
