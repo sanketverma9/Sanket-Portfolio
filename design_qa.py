@@ -37,6 +37,7 @@ with sync_playwright() as p:
             footer:[c('.footer-inner p a').color,c('.site-footer').backgroundColor],nav:[...document.querySelectorAll('.header-inner nav a')].map(e=>Math.round(e.getBoundingClientRect().height))};
         }""")
         assert all(x[1]=="loaded" for x in data["fonts"]),data
+        assert page.get_by_role("heading",name="Sanket Verma",exact=True).count()==1
         assert len(data["fonts"])==2,data
         assert contrast(*data["footer"])>=4.5,data
         assert min(data["nav"])>=44,data

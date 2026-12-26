@@ -45,7 +45,8 @@
   padding-block: clamp(2.4rem,3.3vw,3.65rem);
 }
 .hero-copy { max-width: 50rem; }
-.hero-kicker, .hero h1 span { color: var(--signal); }
+.hero h1 span, .hero-role { color:var(--signal); }
+.hero-role { margin-top:.8rem;font:560 clamp(1.1rem,2.5vw,2.15rem)/1.15 var(--display); }
 .hero h1 { margin-top: .65rem; font-size: clamp(3.1rem,7.2vw,7.05rem); font-weight: 520; letter-spacing: -.07em; line-height: .93; }
 .hero-description { max-width: 48ch; margin-top: 1.05rem; color: var(--dark-muted); font-size: clamp(1rem,1.45vw,1.18rem); line-height: 1.55; }
 .hero-context { max-width: 70ch; margin-top: .7rem; color: var(--dark-muted); font-size: .84rem; }

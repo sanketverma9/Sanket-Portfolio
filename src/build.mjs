@@ -128,7 +128,7 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${homepage + path}">
-  <meta property="og:site_name" content="Sanket Verma · Engineering Portfolio">
+  <meta property="og:site_name" content="Sanket Verma">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="${homepage}assets/social-card.png">
   <meta property="og:image:alt" content="Sanket Verma, Azure platform engineering, FinOps and cloud security">
@@ -238,9 +238,9 @@ const home = `<main id="main" tabindex="-1">
     </picture>
     <div class="shell hero">
       <div class="hero-copy">
-        <p class="eyebrow hero-kicker">Sanket Verma · Cloud Engineer</p>
-        <h1 id="hero-title">Azure platform<br> engineering<span>.</span></h1>
-        <p class="hero-description">I build deployment, access and cost controls for enterprise Azure. My work spans Terraform, private networking, Entra ID and FinOps.</p>
+        <h1 id="hero-title">Sanket Verma<span aria-hidden="true">.</span></h1>
+        <p class="hero-role">Azure platform engineering</p>
+        <p class="hero-description">I build deployment, access and cost controls using Terraform, private networking, Entra ID and FinOps.</p>
         <p class="hero-context"><a href="#experience">Cloud engineering since 2022</a> · Cloud Engineer at Godrej Industries Group</p>
         <div class="actions">
           <a class="button primary" href="#work">Review my work <span aria-hidden="true">↓</span></a>
