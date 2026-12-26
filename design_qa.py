@@ -40,13 +40,14 @@ with sync_playwright() as p:
         assert len(data["fonts"])==2,data
         assert contrast(*data["footer"])>=4.5,data
         assert min(data["nav"])>=44,data
-        if w==1440: assert data["card"]<760,data
+        if w==1440: assert data["card"]<850,data
         if w==390:
             assert page.locator('.hero-links a[href="chronicle/index.html"]').is_visible()
-            assert page.locator("#platform-proof [data-example='offset']").bounding_box()["y"]<760,data
+            assert page.locator(".hero .primary").bounding_box()["y"]<720,data
+        assert page.locator(".hero-art img").evaluate("(img) => img.complete && img.naturalWidth > 0")
         assert page.evaluate("Array.from(document.querySelectorAll('.work-card')).every(c=>c.querySelector('h3').getBoundingClientRect().top<c.querySelector('.study-visual').getBoundingClientRect().top)"),data
         if w==1440:
-            starts=page.locator(".study-visual").evaluate_all("els=>els.map(e=>e.getBoundingClientRect().top)")
+            starts=page.locator(".related-work .study-visual").evaluate_all("els=>els.map(e=>e.getBoundingClientRect().top)")
             assert max(starts)-min(starts)<=2,starts
         print("DESIGN",w,json.dumps(data),flush=True)
         if w in (1440,390): capture(page,"home-"+str(w))

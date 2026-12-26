@@ -107,12 +107,13 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="${overview ? '#101412' : '#f5f4ef'}">
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   <link rel="canonical" href="${homepage + path}">
   <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${prefix}assets/styles.css">${overview ? '' : `\n  <link rel="stylesheet" href="${prefix}assets/research.css">`}
+  <link rel="stylesheet" href="${prefix}assets/styles.css">
+  <link rel="stylesheet" href="${prefix}assets/${overview ? 'portfolio.css' : 'research.css'}">
   <meta property="og:type" content="${overview ? 'profile' : 'article'}">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
@@ -124,7 +125,7 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}
   ${scripts.map(src => `<script src="${prefix + src}" defer></script>`).join('\n  ')}
 </head>
-<body>
+<body${overview ? ' class="portfolio-home"' : ''}>
 ${header(prefix, overview)}
 ${page}
 ${footer(prefix)}
@@ -134,11 +135,10 @@ ${footer(prefix)}
 }
 
 function ledgerProof(prefix, expanded = false) {
-  const proofHeading = expanded ? 'h3' : 'h2';
   return `<div class="proof-panel" ${expanded ? '' : 'id="platform-proof"'} data-ledger-proof>
     <div class="proof-header">
       <p class="eyebrow">Azure FinOps · Synthetic experiment</p>
-      <${proofHeading}>Would you publish this ledger?</${proofHeading}>
+      <h3>Would you publish this ledger?</h3>
       <p data-proof-description>Two charges changed by equal and opposite amounts. The total still matches.</p>
     </div>
     <div class="proof-controls" role="group" aria-label="Ledger examples">
@@ -207,27 +207,38 @@ const engineeringEvidence = `<section class="evidence-section" id="evidence" ari
   </section>`;
 
 const home = `<main id="main" tabindex="-1">
-  <div class="hero-field"><section class="shell hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow hero-kicker">Sanket Verma · Cloud Engineer</p>
-      <h1 id="hero-title">Azure platform<br class="hero-break"> engineering<span>.</span></h1>
-      <p class="hero-description">I build deployment, access and cost controls for enterprise Azure. My work spans Terraform, private networking, Entra ID and FinOps.</p>
-      <p class="hero-context"><a href="#experience">Cloud engineering since 2022</a> · Cloud Engineer at Godrej Industries Group</p>
-      <div class="actions">
-        <a class="button primary" href="#work">Review my work <span aria-hidden="true">↓</span></a>
-        <a class="button secondary" href="solutions/index.html#engagements">Discuss a project ${arrow}</a>
+  <section class="hero-field" aria-labelledby="hero-title">
+    <picture class="hero-art" aria-hidden="true">
+      <source media="(max-width:680px)" srcset="assets/platform-hero-small.webp">
+      <img src="assets/platform-hero.webp" alt="" width="1968" height="656" fetchpriority="high">
+    </picture>
+    <div class="shell hero">
+      <div class="hero-copy">
+        <p class="eyebrow hero-kicker">Sanket Verma · Cloud Engineer</p>
+        <h1 id="hero-title">Azure platform<br> engineering<span>.</span></h1>
+        <p class="hero-description">I build deployment, access and cost controls for enterprise Azure. My work spans Terraform, private networking, Entra ID and FinOps.</p>
+        <p class="hero-context"><a href="#experience">Cloud engineering since 2022</a> · Cloud Engineer at Godrej Industries Group</p>
+        <div class="actions">
+          <a class="button primary" href="#work">Review my work <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="solutions/index.html#engagements">Discuss a project ${arrow}</a>
+        </div>
+        <div class="hero-links">
+          <a class="hero-brief-link" href="brief/index.html">Professional brief ${arrow}</a>
+          <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a>
+          <a class="hero-brief-link" href="chronicle/index.html">Chronicle ${arrow}</a>
+        </div>
       </div>
-      <div class="hero-links"><a class="hero-brief-link" href="brief/index.html">Professional brief ${arrow}</a>
-      <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a>
-      <a class="hero-brief-link" href="chronicle/index.html">Chronicle ${arrow}</a></div>
     </div>
-    ${ledgerProof('')}
-  </section></div>
+  </section>
 
   <section class="shell selected" id="work" aria-labelledby="work-title">
     <div class="section-title"><h2 id="work-title">Selected engineering work</h2>
       <a class="text-link" href="#archive">Investigations &amp; field notes <span aria-hidden="true">↓</span></a></div>
-    <div class="card-grid">${Object.keys(featured).map(card).join('\n    ')}</div>
+    <div class="work-lead">
+      ${card('finops')}
+      ${ledgerProof('')}
+    </div>
+    <div class="related-work">${Object.keys(featured).filter(id => id !== 'finops').map(card).join('\n    ')}</div>
   </section>
 
   <section class="shell review-routes" id="review" aria-labelledby="review-title">
