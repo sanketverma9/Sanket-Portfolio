@@ -24,45 +24,47 @@
     <nav aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="#engagements">Services</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav>
   </div></header>
   <main id="main" tabindex="-1">
-    <section class="shell professional-brief solutions-intro" aria-labelledby="solution-title">
-      <p class="eyebrow">Independent engineering engagements</p>
-      <h1 id="solution-title">Azure consulting with a clear handoff</h1>
-      <p class="brief-intro">I help teams understand Azure costs, diagnose private connectivity, and plan migrations. We agree on the scope and the checks first, so your team can review the result and carry it forward.</p>
-      <div class="actions"><a class="button primary" href="#contact">Discuss a project ↓</a><a class="button secondary" href="#engagements">See engagement options ↓</a></div>
-    </section>
-    <section class="shell review-routes" id="engagements" aria-labelledby="engagement-title">
-      <div class="section-title"><h2 id="engagement-title">Where I can help</h2><p>Choose an assessment, or agree on a separate implementation scope after reviewing the findings.</p></div>
-      <div class="route-grid">
-        <article class="route-card">
-          <h3>Azure cost and recovery review</h3>
-          <p>Review cost exports, dependencies, and backup readiness before downsizing or pausing a workload.</p>
-          <p><strong>You receive</strong> a cost baseline, a prioritized action list, and recovery checks for each proposed change.</p>
-          <a href="../work/finops/index.html#architecture">See the cost reconciliation architecture ↗</a>
-        </article>
-        <article class="route-card">
-          <h3>Private connectivity and deployment diagnosis</h3>
-          <p>Trace DNS, network reachability, workload identity, and data access across the failing path.</p>
-          <p><strong>You receive</strong> a dependency map, test results, and a prioritized remediation plan.</p>
-          <a href="../work/data/index.html#evidence">Explore a private data investigation ↗</a>
-        </article>
-        <article class="route-card">
-          <h3>Azure and Microsoft 365 migration planning</h3>
-          <p>Scope an AWS-to-Azure, on-premises-to-Azure, or Microsoft 365 migration. Past work includes IoT infrastructure and tenant-to-tenant transitions.</p>
-          <p><strong>You receive</strong> a target architecture, cutover sequence, acceptance checks, and rollback criteria.</p>
-          <a href="../brief/index.html#brief-career">See relevant migration experience ↗</a>
-        </article>
+    <section class="shell consultancy-hero" aria-labelledby="solution-title">
+      <div>
+        <p class="eyebrow">Sanket Verma · Independent Azure engineering</p>
+        <h1 id="solution-title">Find what your cloud is hiding.</h1>
+        <p>When billing totals agree but records are wrong, a workload reaches its endpoint but loses access to data, or a pipeline depends on a stored credential, I trace the failure and give your team a decision it can defend.</p>
+        <div class="actions"><a class="button primary" href="#contact">Discuss an engagement</a><a class="button secondary" href="#engagements">See the work and deliverables ↓</a></div>
       </div>
+      <aside class="consultancy-proof" aria-label="FinOps proof">
+        <p class="eyebrow">Runnable evidence / Cost reconciliation</p>
+        <strong>$0.00 variance</strong>
+        <span>Two charge records still changed.</span>
+        <p>Offsetting errors pass a totals-only check. The record-level reconciler catches both.</p>
+        <a href="../work/finops/index.html#benchmark">Inspect the benchmark and reproduce it ↗</a>
+      </aside>
     </section>
-    <section class="shell review-routes" aria-labelledby="migration-title">
-      <div class="section-title"><h2 id="migration-title">Selected client delivery</h2></div>
-      <ul class="evidence-paths">
-        <li><strong>Private Azure data platform.</strong> Configured infrastructure for ETL workloads using Azure Data Factory, Synapse, Data Lake Storage, VPN connectivity, private endpoints, and private DNS.</li>
-        <li><strong>AWS-to-Azure IoT migration.</strong> Worked on IoT workload migration and built Azure IoT Hub and Functions infrastructure for processing incoming device data.</li>
-        <li><strong>Microsoft 365 migrations.</strong> Delivered tenant and mailbox transitions, including AvePoint-based tenant migration and a Google Workspace to Microsoft 365 mailbox move.</li>
-      </ul>
+    <section class="shell consultancy-offers" id="engagements" aria-labelledby="engagement-title">
+      <div class="section-title"><h2 id="engagement-title">Three decisions I can help you make</h2></div>
+      <article class="consultancy-offer">
+        <div><p class="eyebrow">FinOps and recovery</p><h3>Can we cut this bill without losing the ability to restart?</h3></div>
+        <div><p>I reconcile the cost baseline, map dependencies and check what would survive a shutdown. The handoff explains which resources to retain, resize or pause, what charges remain, and what has to be verified before restart.</p>
+        <a href="../work/finops/index.html#architecture">Evidence: export reconciliation and versioned publication ↗</a></div>
+      </article>
+      <article class="consultancy-offer">
+        <div><p class="eyebrow">Private Azure connectivity</p><h3>Why does it work from a desktop but fail from the service?</h3></div>
+        <div><p>I trace the request from its actual runtime through DNS, private endpoints, network reachability, and data-plane identity. The handoff records each probe, the boundary where evidence stops, and the smallest change to validate next.</p>
+        <a href="../work/data/index.html#evidence">Evidence: private analytics fault isolation ↗</a></div>
+      </article>
+      <article class="consultancy-offer">
+        <div><p class="eyebrow">Deployment identity</p><h3>Can this pipeline deploy with short-lived Azure credentials?</h3></div>
+        <div><p>I review the Terraform delivery path and map which workflow, environment and Azure scope need trust. The handoff specifies the federation boundary, expected permission failures, and how your team can validate promotion in UAT.</p>
+        <a href="../work/delivery/index.html#architecture">Evidence: Terraform delivery and workload identity federation ↗</a></div>
+      </article>
+    </section>
+    <section class="shell consultancy-history" aria-labelledby="migration-title">
+      <h2 id="migration-title">Complex migrations behind the work</h2>
+      <p>At Intelegain, I scoped client migrations and worked on AWS-to-Azure IoT infrastructure, private Azure ETL with Data Factory and Synapse, and Microsoft 365 tenant transitions. Those projects connect infrastructure decisions to what users and workloads need at cutover.</p>
+      <a href="../brief/index.html#brief-career">Read the professional brief ↗</a>
     </section>
     <section class="shell review-routes" id="domains" aria-labelledby="domain-title">
-      <div class="section-title"><h2 id="domain-title">14 technology domains</h2><p>Examples of problem areas, not boundaries on the technologies I can investigate.</p></div>
+      <div class="section-title"><h2 id="domain-title">Additional capabilities</h2><p>A reference for broader discovery and integration work.</p></div>
+      <details class="capability-disclosure"><summary>Browse the technology catalog</summary>
       <p class="evidence-note">Technology examples in this catalog are not claims of production experience. The linked studies describe the work and its evidence.</p>
       <nav class="domain-index" aria-label="Jump to a capability"><a href="#domain-1">Cloud &amp; hybrid</a><a href="#domain-2">Modern work</a><a href="#domain-3">Identity &amp; endpoints</a><a href="#domain-4">Cybersecurity</a><a href="#domain-5">Automation</a><a href="#domain-6">ERP &amp; CRM</a><a href="#domain-7">AI &amp; ML</a><a href="#domain-8">Data &amp; analytics</a><a href="#domain-9">Software</a><a href="#domain-10">DevOps &amp; SRE</a><a href="#domain-11">IT operations</a><a href="#domain-12">FinOps &amp; licensing</a><a href="#domain-13">Integration</a><a href="#domain-14">Advisory</a></nav>
       <div class="route-grid">
@@ -165,6 +167,7 @@
         <a href="../work/data/index.html">Fault isolation case <span aria-hidden="true">↗</span></a>
       </article>
       </div>
+      </details>
     </section>
     <section class="shell review-routes" aria-labelledby="background-title">
       <div class="section-title"><h2 id="background-title">Additional professional experience</h2><p>Selected previously reported work; separate from proposed solution areas.</p></div>
@@ -187,7 +190,7 @@
       <div class="artifact"><h3>Reference architecture: reliable cross-system operations</h3><p>Illustrative design, not a completed client implementation. The same underlying problem appears in payments, ERP fulfillment, access provisioning and deployment automation: an external system may commit while the caller loses the response.</p><ol class="architecture"><li><h3>Intake and policy</h3><p>Validate the business request, identify the owner, bind approval to the specific change, and create a durable operation key.</p></li><li><h3>Durable state</h3><p>Use a transactional journal or outbox. Persist the intended operation before dispatch and retain payload identity across retries.</p></li><li><h3>External execution</h3><p>Choose the appropriate API, queue or integration adapter. Never assume a distributed transaction or universal idempotency contract.</p></li><li><h3>Reconciliation</h3><p>Compare authoritative receipts against the intended effect. Hold uncertain operations for investigation when safe replay cannot be established.</p></li><li><h3>Recovery and observability</h3><p>Expose exception states, audit events, retry policy, compensation limits, and operational recovery procedures.</p></li></ol><p>Acceptance checks: crash and acknowledgement loss preserve uncertainty, mismatched receipts cannot prove completion, and replay requires a stable key with atomic remote deduplication.</p><p><a class="text-link" href="../work/sap/index.html#evidence">Inspect the independent executable reference and failure tests ↗</a></p></div>
     </section>
     <section class="shell review-routes" id="contact" aria-labelledby="contact-title">
-      <div class="section-title"><h2 id="contact-title">Bring me a problem.</h2><p>Employment, consulting, troubleshooting or project-based collaboration, subject to agreed availability and scope.</p></div>
+      <div class="section-title"><h2 id="contact-title">Tell me what needs to change.</h2><p>Employment, consulting, troubleshooting or project-based collaboration, subject to agreed availability and scope.</p></div>
       <p>Share the business outcome, systems involved, current issue, deadline and constraints. I can help assess the approach, define deliverables and determine whether a prototype, implementation or specialist collaboration is appropriate.</p>
       <details class="engagement"><summary>Prepare a project brief</summary>
       <p>Optional local-only tool. Nothing is sent or stored by this website. Avoid passwords, credentials, personal records or confidential system details.</p>
