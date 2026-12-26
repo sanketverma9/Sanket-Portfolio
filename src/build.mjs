@@ -43,7 +43,7 @@ const roleHistory = [
   ['Aug 2025 – Oct 2025', 'Security Engineer II', 'Kroll',
     'Assessed cloud and application security, reviewed Zero Trust controls, and recommended remediation.'],
   ['2022 – Aug 2025', 'Cloud Engineer → Senior Cloud Engineer', 'Intelegain Technologies',
-    'Mentored five engineers while working on cloud modernization and infrastructure automation across client environments.'],
+    'Progressed from cloud intern to senior cloud engineer. Scoped client migrations, delivered Azure infrastructure, and mentored five engineers. Projects covered AWS-to-Azure IoT, private Azure data connectivity, and Microsoft 365 tenant migrations.'],
 ];
 const technicalOrder = ['delivery', 'data', 'sap'];
 const noteOrder = ['containers', 'sso', 'toolkit', 'snapshot', 'dns', 'remedy', 'aws'];
@@ -77,7 +77,7 @@ function header(prefix, overview) {
         <a href="${overview ? '' : prefix + 'index.html'}#work">Work</a>
         <a href="${overview ? '' : prefix + 'index.html'}#evidence">Evidence</a>
         <a href="${overview ? '' : prefix + 'index.html'}#experience">Experience</a>
-        ${overview ? '<a href="solutions/index.html">Capabilities</a>\n        ' : ''}<a href="#contact">Contact</a>
+        ${overview ? '<a href="solutions/index.html#engagements">Consulting</a>\n        ' : ''}<a href="#contact">Contact</a>
       </nav>
     </div>
   </header>`;
@@ -227,7 +227,7 @@ const home = `<main id="main" tabindex="-1">
       <p class="hero-context">Engineering since 2022 · Architecture, implementation and troubleshooting</p>
       <div class="actions">
         <a class="button primary" href="#work">Explore case studies <span aria-hidden="true">↓</span></a>
-        <a class="button secondary" href="solutions/index.html">Explore solution areas <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="solutions/index.html#engagements">Explore consulting <span aria-hidden="true">↗</span></a>
       </div>
       <p class="hero-proofline"><strong>6</strong> selected studies <span aria-hidden="true">·</span> <strong>5</strong> interactive labs <span aria-hidden="true">·</span> Source and tests available</p>
       <div class="hero-links"><a class="hero-brief-link" href="brief/index.html">Professional brief <span aria-hidden="true">↗</span></a>
