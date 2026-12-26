@@ -60,7 +60,11 @@ with sync_playwright() as p:
     page.goto(homepage)
     page.locator("#welcome").wait_for(state="detached")
     assert page.evaluate("welcomeLanguages")==["en","hi","es","fr","ar","ja","it"]
+    page.evaluate("window.scrollTo(0, 400)")
     page.reload()
+    page.locator("#welcome").wait_for(state="detached")
+    assert page.evaluate("welcomeLanguages")==["en","hi","es","fr","ar","ja","it"]
+    page.goto(homepage+"?return-visit")
     assert page.locator("#welcome").get_attribute("hidden") is not None
     page.close()
     page=browser.new_page(reduced_motion="no-preference")
@@ -71,5 +75,5 @@ with sync_playwright() as p:
     assert page.locator("#welcome").count()==0
     assert page.evaluate("document.activeElement.matches('a.skip')")
     page.close()
-    print("FIRST VISIT welcome, repeat visits, deep links and keyboard skip passed",flush=True)
+    print("Welcome on first visit and refresh, repeat navigation, deep links and keyboard skip passed",flush=True)
     browser.close()

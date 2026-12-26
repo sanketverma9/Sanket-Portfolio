@@ -34,9 +34,10 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || location.hash) return;
 
+  const reloading = performance.getEntriesByType('navigation')[0]?.type === 'reload';
   const key = 'portfolio-welcomed';
   try {
-    if (localStorage.getItem(key)) return;
+    if (!reloading && localStorage.getItem(key)) return;
     localStorage.setItem(key, '1');
   } catch {
     return;
@@ -72,7 +73,8 @@
   addEventListener('keydown', event => {
     if (event.key === 'Escape' || event.key === 'Tab') close();
   }, { signal });
-  addEventListener('scroll', close, { once: true, passive: true, signal });
+  addEventListener('wheel', close, { once: true, passive: true, signal });
+  addEventListener('touchmove', close, { once: true, passive: true, signal });
   addEventListener('pagehide', close, { once: true, signal });
   motion.addEventListener('change', close, { once: true, signal });
   panel.hidden = false;
