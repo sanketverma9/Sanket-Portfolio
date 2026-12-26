@@ -56,6 +56,7 @@ with sync_playwright() as p:
         page=open_page(browser,path,w,h)
         print("PAGE",key,page.evaluate("document.documentElement.scrollHeight"),flush=True)
         if key=="solutions-390":
+            page.locator(".capability-disclosure > summary").click()
             first=page.locator(".technology-details").first
             assert first.get_attribute("open") is None
             first.locator("summary").click()

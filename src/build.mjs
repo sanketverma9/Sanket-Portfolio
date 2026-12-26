@@ -233,7 +233,8 @@ const home = `<main id="main" tabindex="-1">
         <a class="button secondary" href="solutions/index.html#engagements">Discuss a project ${arrow}</a>
       </div>
       <div class="hero-links"><a class="hero-brief-link" href="brief/index.html">Professional brief ${arrow}</a>
-      <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a></div>
+      <a class="hero-brief-link" href="#review">Technical review <span aria-hidden="true">↓</span></a>
+      <a class="hero-brief-link mobile-chronicle" href="chronicle/index.html">Chronicle ${arrow}</a></div>
     </div>
     ${reviewBrief}
   </section>

@@ -102,7 +102,7 @@ button { font: inherit; cursor: pointer; }
   grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr);
   align-items: center;
   gap: clamp(1.5rem, 4vw, 3.5rem);
-  padding-block: clamp(2.1rem, 5vw, 4.75rem);
+  padding-block: clamp(2.1rem, 4.5vw, 4.2rem);
 }
 .hero h1 { font-size: clamp(2.75rem, 6.15vw, 5.8rem); margin-top:.55rem; }
 .hero-description {
@@ -475,6 +475,7 @@ button { font: inherit; cursor: pointer; }
 .hero h1 span { color:var(--accent); }
 .hero-links { display:flex; flex-wrap:wrap; gap:0 1.2rem; }
 .hero-brief-link { margin:0; gap:.25rem; }
+.hero-links .mobile-chronicle { display: none; }
 .review-brief {
   min-width: 0;
   padding: clamp(1rem, 2.4vw, 1.9rem);
@@ -517,7 +518,8 @@ button { font: inherit; cursor: pointer; }
 .solutions-intro .brief-role { font-size:1.1rem; }
 @media (max-width:680px) {
  .hero { padding-block:1.45rem 1.15rem; }
- .hero .hero-break { display:none; }
+ .hero .review-brief { display:none; }
+ .hero-links .mobile-chronicle { display:inline-flex; }
  .hero .actions .button { flex:1 1 auto; padding-inline:.65rem; }
  .header-inner nav { gap:.45rem; }
  .header-inner nav a { font-size:.76rem; }
