@@ -48,4 +48,28 @@ with sync_playwright() as p:
     page.reload()
     assert toggle.get_attribute("aria-pressed")=="false"
     print("MOTION preference and control passed",flush=True)
+    page.close()
+    homepage=(ROOT/"index.html").as_uri()
+    page=browser.new_page(reduced_motion="no-preference")
+    page.add_init_script("""window.welcomeLanguages = [];
+      new MutationObserver(records => {
+        for (const record of records) {
+          if (record.target.matches('[data-greeting]')) window.welcomeLanguages.push(record.target.lang);
+        }
+      }).observe(document, {subtree:true, attributes:true, attributeFilter:['lang']});""")
+    page.goto(homepage)
+    page.locator("#welcome").wait_for(state="detached")
+    assert page.evaluate("welcomeLanguages")==["en","hi","es","fr","ar","ja","it"]
+    page.reload()
+    assert page.locator("#welcome").get_attribute("hidden") is not None
+    page.close()
+    page=browser.new_page(reduced_motion="no-preference")
+    page.goto(homepage+"#work")
+    assert page.locator("#welcome").get_attribute("hidden") is not None
+    page.goto(homepage+"?intro-test", wait_until="domcontentloaded")
+    page.keyboard.press("Tab")
+    assert page.locator("#welcome").count()==0
+    assert page.evaluate("document.activeElement.matches('a.skip')")
+    page.close()
+    print("FIRST VISIT welcome, repeat visits, deep links and keyboard skip passed",flush=True)
     browser.close()

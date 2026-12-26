@@ -94,7 +94,7 @@ for (const canonical of canonicals) assert.ok(sitemap.includes('<loc>'+canonical
 
 const critical = ['index.html', 'assets/styles.css', 'assets/portfolio.css', 'evidence/finops/reconcile.js', 'assets/proof.js', 'assets/legacy-links.js'];
 const rawBytes = critical.reduce((total, path) => total + readFileSync(new URL(path, root)).byteLength, 0);
-assert.ok(rawBytes < 55_000, 'Homepage HTML + CSS + JS exceed 55 KB.');
+assert.ok(rawBytes < 58_000, 'Homepage HTML + CSS + JS exceed 58 KB.');
 for (const [name, budget] of [['platform-hero.webp', 160_000], ['platform-hero-small.webp', 85_000]]) {
   const image = readFileSync(new URL('assets/' + name, root));
   assert.equal(image.subarray(8, 12).toString(), 'WEBP', name + ' must be WebP');

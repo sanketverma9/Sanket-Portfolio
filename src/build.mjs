@@ -101,6 +101,15 @@ function footer(prefix) {
   </footer>`;
 }
 
+const welcome = `<div id="welcome" hidden>
+  <span class="welcome-signature" aria-hidden="true">Sanket Verma</span>
+  <div class="welcome-line" aria-hidden="true"><span data-greeting dir="auto"></span></div>
+  <button type="button">Skip intro <span aria-hidden="true">↘</span></button>
+</div>
+<script>
+${readFileSync(new URL('./welcome.js', import.meta.url), 'utf8').trimEnd()}
+</script>`;
+
 function document({ title, description, path = '', prefix = '', page, scripts = [], schema }) {
   const overview = !path;
   return `<!doctype html>
@@ -127,7 +136,7 @@ function document({ title, description, path = '', prefix = '', page, scripts = 
   ${scripts.map(src => `<script src="${prefix + src}" defer></script>`).join('\n  ')}
 </head>
 <body class="design-site${overview ? ' portfolio-home' : ''}">
-${header(prefix, overview)}
+${overview ? welcome + '\n' : ''}${header(prefix, overview)}
 ${page}
 ${footer(prefix)}
 </body>
